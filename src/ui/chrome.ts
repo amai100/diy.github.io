@@ -50,8 +50,8 @@ export function renderTopbar(): string {
       <button type="button" class="tb-btn tb-btn--overview" data-action="overview" data-ref="overviewBtn" aria-label="回到全景，重置视角" title="回到全景 · 重置视角（拖动过镜头也可以点这里归位）">
         ${icon("home")}<span class="tb-btn__text">回全景</span>
       </button>
-      <button type="button" class="tb-btn tb-btn--sound" data-action="sound-toggle" data-ref="soundBtn" aria-pressed="false" aria-label="打开环境声音">
-        <span data-ref="soundIcon">${icon("soundOff")}</span><span class="tb-btn__text" data-ref="soundLabel">声音：关</span>
+<button type="button" class="tb-btn tb-btn--sound" data-action="sound-toggle" data-ref="soundBtn" aria-pressed="true" aria-label="关闭环境声音">
+<span data-ref="soundIcon">${icon("soundOn")}</span><span class="tb-btn__text" data-ref="soundLabel">声音：开</span>
       </button>
       <button type="button" class="tb-btn tb-btn--menu" data-action="menu-toggle" data-ref="menuBtn" aria-expanded="false" aria-controls="site-menu" aria-label="打开站点目录">
         ${icon("menu")}<span>目录</span>
@@ -140,8 +140,8 @@ export function renderMenu(): string {
       <nav class="menu__list" aria-label="站点导航">${menuLinks()}</nav>
       <div class="menu__foot">
         <button type="button" class="menu__foot-btn" data-action="overview">${icon("home")}<span>回全景</span></button>
-        <button type="button" class="menu__foot-btn" data-action="sound-toggle" data-ref="menuSoundBtn" aria-pressed="false">
-          <span data-ref="menuSoundIcon">${icon("soundOff")}</span><span data-ref="menuSoundLabel">声音：关</span>
+<button type="button" class="menu__foot-btn" data-action="sound-toggle" data-ref="menuSoundBtn" aria-pressed="true">
+<span data-ref="menuSoundIcon">${icon("soundOn")}</span><span data-ref="menuSoundLabel">声音：开</span>
         </button>
       </div>
     </div>

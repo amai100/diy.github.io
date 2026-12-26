@@ -359,12 +359,14 @@ const state = (page) =>
 
   // sound toggle
   if (await page.locator('[data-ref="soundBtn"]').isVisible()) {
-    await page.locator('[data-ref="soundBtn"]').click();
-    await page.waitForTimeout(300);
-    check("sound toggle turns on", (await page.locator('[data-ref="soundBtn"]').getAttribute("aria-pressed")) === "true");
+    const sound0 = await page.evaluate(() => ({ pressed: document.querySelector('[data-ref="soundBtn"]')?.getAttribute("aria-pressed"), label: document.querySelector('[data-ref="soundLabel"]')?.textContent ?? "" }));
+    check("sound is ON by default (starts on first gesture)", sound0.pressed === "true" && sound0.label.includes("开"), JSON.stringify(sound0));
     await page.locator('[data-ref="soundBtn"]').click();
     await page.waitForTimeout(300);
     check("sound toggle turns off", (await page.locator('[data-ref="soundBtn"]').getAttribute("aria-pressed")) === "false");
+    await page.locator('[data-ref="soundBtn"]').click();
+    await page.waitForTimeout(300);
+    check("sound toggle turns back on", (await page.locator('[data-ref="soundBtn"]').getAttribute("aria-pressed")) === "true");
   }
 
   check("desktop run: zero console errors/warnings", logs.length === 0, logs.slice(0, 4).join(" | "));

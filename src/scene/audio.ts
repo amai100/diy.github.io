@@ -16,6 +16,39 @@ export function createRoomAudio(): RoomAudio {
   let enabled = false;
   let built = false;
   let melodyTimer = 0;
+  let unlockHandler: ((ev: Event) => void) | null = null;
+
+  function startPlayback(): void {
+    const c = ensure();
+    if (!c || !master) return;
+    void c.resume();
+    master.gain.cancelScheduledValues(c.currentTime);
+    master.gain.setTargetAtTime(0.48, c.currentTime, 0.2);
+  }
+
+  function disarmUnlock(): void {
+    if (!unlockHandler) return;
+    window.removeEventListener("pointerdown", unlockHandler, true);
+    window.removeEventListener("keydown", unlockHandler, true);
+    window.removeEventListener("touchstart", unlockHandler, true);
+    unlockHandler = null;
+  }
+
+  // Browsers forbid autoplay: build/resume the AudioContext on the first real
+  // gesture instead of at load (that also avoids a console warning).
+  function armUnlock(): void {
+    if (unlockHandler) return;
+    unlockHandler = (ev: Event) => {
+      const target = ev.target as Element | null;
+      // Let the sound button's own click decide (a first click there mutes).
+      if (target && target.closest && target.closest('[data-action="sound-toggle"]')) return;
+      disarmUnlock();
+      if (enabled) startPlayback();
+    };
+    window.addEventListener("pointerdown", unlockHandler, true);
+    window.addEventListener("keydown", unlockHandler, true);
+    window.addEventListener("touchstart", unlockHandler, true);
+  }
 
   function ensure(): AudioContext | null {
     if (ctx) return ctx;
@@ -165,11 +198,13 @@ export function createRoomAudio(): RoomAudio {
         master.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
         return;
       }
-      const c = ensure();
-      if (!c || !master) return;
-      void c.resume();
-      master.gain.cancelScheduledValues(c.currentTime);
-      master.gain.setTargetAtTime(0.48, c.currentTime, 0.18);
+      const activated = (navigator as unknown as { userActivation?: { hasBeenActive?: boolean } }).userActivation?.hasBeenActive === true;
+      if (activated) {
+        disarmUnlock();
+        startPlayback();
+      } else {
+        armUnlock();
+      }
     },
     click() {
       blip(660, 0.09, 0.045);
@@ -222,6 +257,7 @@ export function createRoomAudio(): RoomAudio {
       tick.stop(t + 0.09);
     },
     dispose() {
+      disarmUnlock();
       window.clearTimeout(melodyTimer);
       if (!ctx) return;
       try {

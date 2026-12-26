@@ -71,7 +71,7 @@ const state: UiState = {
   launchMode: "flat",
   headPitch: 0,
   yaw: 0,
-  muted: true,
+  muted: false,
   menuOpen: false,
   lightboxOpen: false,
   fp: false,
