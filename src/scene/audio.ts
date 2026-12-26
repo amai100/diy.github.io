@@ -199,7 +199,14 @@ export function createRoomAudio(): RoomAudio {
         return;
       }
       const activated = (navigator as unknown as { userActivation?: { hasBeenActive?: boolean } }).userActivation?.hasBeenActive === true;
-      if (activated) {
+      let policyAllowed = false;
+      try {
+        const navPolicy = navigator as unknown as { getAutoplayPolicy?: (type: string) => string };
+        policyAllowed = typeof navPolicy.getAutoplayPolicy === "function" && navPolicy.getAutoplayPolicy("audiocontext") === "allowed";
+      } catch {
+        policyAllowed = false;
+      }
+      if (activated || policyAllowed) {
         disarmUnlock();
         startPlayback();
       } else {
