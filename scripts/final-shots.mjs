@@ -96,7 +96,19 @@ for (const mode of ["topspin", "flat", "backspin"]) {
   await page.evaluate((m) => window.__workshopDebug.setLaunchMode(m), mode);
   await page.waitForTimeout(420);
   await page.evaluate(() => window.__workshopDebug.triggerLaunch());
-  await page.waitForTimeout(540);
+  // deterministic sample: stop when the new ball reaches the same horizontal
+  // distance for all three modes (so the up/flat/down gap is comparable)
+  await page
+    .waitForFunction(
+      () => {
+        const d = window.__workshopDebug;
+        const bs = d.scene.getObjectsByProperty("name", "launch-ball");
+        const b = bs[bs.length - 1];
+        return !!b && b.position.z >= 2.82;
+      },
+      { timeout: 5000 }
+    )
+    .catch(() => {});
   await page.evaluate(() => window.__workshopDebug.pause());
   const info = await page.evaluate(() => {
     const d = window.__workshopDebug;
@@ -109,7 +121,7 @@ for (const mode of ["topspin", "flat", "backspin"]) {
   await page.screenshot({ path: shot });
   modeShots.push(shot);
   await page.evaluate(() => window.__workshopDebug.resume());
-  await page.waitForTimeout(1200);
+  await page.waitForTimeout(900);
 }
 await page.evaluate(() => {
   for (const sel of ["#ui-root", ".hotspot-layer"]) {

@@ -113,7 +113,7 @@ root.innerHTML = [
   `<div class="fp-hud" data-ref="fpHud" aria-hidden="true">
     <div class="fp-hud__bar">
       <span class="fp-hud__tag">第一人称 · 工房漫游</span>
-      <span class="fp-hud__hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 走动 · 按住拖动环视 · <kbd>Shift</kbd> 快走 · <kbd>Space</kbd> 跳跃 · 点击物件或标签打开档案</span>
+      <span class="fp-hud__hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向键 走动 · 按住拖动环视 · <kbd>Shift</kbd> 快走 · <kbd>Space</kbd> 跳跃 · <kbd>C</kbd> 蹲下 · 点击物件或标签打开档案</span>
       <button type="button" class="fp-hud__exit" data-action="fp-exit" data-ref="fpExit">${icon("close")}<span>回到全景</span><kbd>Esc</kbd></button>
     </div>
     <div class="fp-hud__launcher" data-ref="fpLauncher">
@@ -681,9 +681,11 @@ function showPanelUI(): void {
   el.drawer.classList.toggle("is-open", open);
   el.drawer.setAttribute("aria-hidden", String(!open));
   el.drawer.toggleAttribute("inert", !open);
-  el.hero.classList.toggle("is-hidden", open);
-  el.hero.setAttribute("aria-hidden", String(open));
-  el.hero.toggleAttribute("inert", open);
+  const heroHidden = open || state.fp;
+  el.hero.classList.toggle("is-hidden", heroHidden);
+  el.hero.setAttribute("aria-hidden", String(heroHidden));
+  el.hero.toggleAttribute("inert", heroHidden);
+  el.fpHud.setAttribute("aria-hidden", String(open || !state.fp));
   el.scrim.classList.toggle("is-hidden", open);
   if (open) {
     syncInset();
@@ -771,7 +773,7 @@ function openZone(
   state.detailId = detailId;
   state.detailOrigin = origin;
 
-  if (focusScene) callScene("focusZone", zone);
+  if (focusScene && !state.fp) callScene("focusZone", zone);
   if (push) pushRoute(zone, detailId);
 
   renderDrawerContent();
@@ -838,16 +840,24 @@ function closePanel(opts: CloseOptions = {}): void {
 
   showPanelUI();
   if (updateHistory) clearHash();
-  if (focusScene) callScene("focusZone", "overview");
+  // In first-person, closing an archive just lifts the drawer: keep the
+  // visitor exactly where they were standing and let them keep walking.
+  if (focusScene && !state.fp) callScene("focusZone", "overview");
   callScene("setPanelInset", { open: false });
   syncNav();
   updateDocumentTitle();
-  if (restore) restoreFocus();
-  announce("已合上档案，回到全景。");
+  if (restore && !state.fp) restoreFocus();
+  if (state.fp) {
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    announce("已合上档案，继续第一人称漫游。");
+  } else {
+    announce("已合上档案，回到全景。");
+  }
 }
 
 function goOverview(): void {
   if (state.fp) {
+    if (state.panel) closePanel({ focusScene: false, restore: false });
     exitFirstPerson();
     return;
   }
@@ -1052,13 +1062,6 @@ function trapTab(event: KeyboardEvent, container: HTMLElement): void {
 }
 
 function onKeydown(event: KeyboardEvent): void {
-  if (state.fp) {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      exitFirstPerson();
-    }
-    return;
-  }
   if (event.key === "Escape") {
     if (state.lightboxOpen) {
       event.preventDefault();
@@ -1075,6 +1078,11 @@ function onKeydown(event: KeyboardEvent): void {
       closePanel();
       return;
     }
+    if (state.fp) {
+      event.preventDefault();
+      exitFirstPerson();
+      return;
+    }
     return;
   }
   if (event.key === "Tab") {
@@ -1088,6 +1096,7 @@ function onKeydown(event: KeyboardEvent): void {
     }
     if (state.panel) trapTab(event, el.drawer);
   }
+  if (state.fp && !state.panel) return;
 }
 
 /* --------------------------------------------------------------------------

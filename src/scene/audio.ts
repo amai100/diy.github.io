@@ -15,6 +15,7 @@ export function createRoomAudio(): RoomAudio {
   let ambience: GainNode | null = null;
   let enabled = false;
   let built = false;
+  let melodyTimer = 0;
 
   function ensure(): AudioContext | null {
     if (ctx) return ctx;
@@ -33,65 +34,58 @@ export function createRoomAudio(): RoomAudio {
   }
 
   function buildAmbience(c: AudioContext, out: GainNode) {
-    // Warm low room tone: filtered brown-ish noise.
-    const len = Math.floor(c.sampleRate * 4);
-    const buf = c.createBuffer(1, len, c.sampleRate);
-    const data = buf.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < len; i++) {
-      const white = Math.random() * 2 - 1;
-      last = (last + 0.018 * white) / 1.018;
-      data[i] = last * 3.2;
-    }
-    const noise = c.createBufferSource();
-    noise.buffer = buf;
-    noise.loop = true;
+    // Sparse, gentle music-box / electric-piano melody over near-silence.
+    // No drones, no low hum, no noise bed — those read as "嗯嗯嗯" hum rather
+    // than music. Synthesised live, no audio files.
     const lp = c.createBiquadFilter();
     lp.type = "lowpass";
-    lp.frequency.value = 260;
+    lp.frequency.value = 3200;
     lp.Q.value = 0.4;
-    const ng = c.createGain();
-    ng.gain.value = 0.32;
-    noise.connect(lp).connect(ng).connect(out);
-    noise.start();
+    lp.connect(out);
 
-    // Distant transformer hum: two quiet detuned sines.
-    const humGain = c.createGain();
-    humGain.gain.value = 0.035;
-    humGain.connect(out);
-    for (const [freq, gain] of [
-      [55, 0.55],
-      [82.5, 0.28],
-      [110.4, 0.16],
-    ] as const) {
+    // gentle echo tail
+    const delay = c.createDelay(1.2);
+    delay.delayTime.value = 0.36;
+    const feedback = c.createGain();
+    feedback.gain.value = 0.22;
+    delay.connect(feedback).connect(delay);
+    const wet = c.createGain();
+    wet.gain.value = 0.28;
+    delay.connect(wet).connect(out);
+
+    // C-major music-box motif (Hz), with the occasional rest at phrase ends.
+    const motif = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0, 493.88, 523.25, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25, 392.0];
+    let noteIdx = 0;
+    const playNote = () => {
+      if (!ctx) return;
+      const f = motif[noteIdx % motif.length];
+      noteIdx += 1;
+      const t = c.currentTime + 0.03;
       const osc = c.createOscillator();
       osc.type = "sine";
-      osc.frequency.value = freq;
+      osc.frequency.value = f;
+      const osc2 = c.createOscillator();
+      osc2.type = "sine";
+      osc2.frequency.value = f * 2.0;
       const g = c.createGain();
-      g.gain.value = gain;
-      osc.connect(g).connect(humGain);
-      osc.start();
-    }
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.065, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+      const g2 = c.createGain();
+      g2.gain.value = 0.14;
+      osc.connect(g);
+      osc2.connect(g2).connect(g);
+      g.connect(lp);
+      g.connect(delay);
+      osc.start(t);
+      osc2.start(t);
+      osc.stop(t + 1.8);
+      osc2.stop(t + 1.8);
+      // ~0.62s between notes, a longer breath every phrase of 8
+      melodyTimer = window.setTimeout(playNote, (noteIdx % 8 === 0 ? 1250 : 620));
+    };
 
-    // Slow, soft flicker in the upper partials
-    const padGain = c.createGain();
-    padGain.gain.value = 0.018;
-    padGain.connect(out);
-    for (const freq of [220, 330.6, 441.2]) {
-      const osc = c.createOscillator();
-      osc.type = "sine";
-      osc.frequency.value = freq;
-      const g = c.createGain();
-      g.gain.value = 0.3;
-      const lfo = c.createOscillator();
-      lfo.frequency.value = 0.07 + Math.random() * 0.08;
-      const lg = c.createGain();
-      lg.gain.value = 0.22;
-      lfo.connect(lg).connect(g.gain);
-      osc.connect(g).connect(padGain);
-      osc.start();
-      lfo.start();
-    }
+    melodyTimer = window.setTimeout(playNote, 750);
   }
 
   function blip(freq: number, dur: number, vol: number, type: OscillatorType = "sine") {
@@ -126,7 +120,7 @@ export function createRoomAudio(): RoomAudio {
       if (!c || !master) return;
       void c.resume();
       master.gain.cancelScheduledValues(c.currentTime);
-      master.gain.setTargetAtTime(0.55, c.currentTime, 0.18);
+      master.gain.setTargetAtTime(0.48, c.currentTime, 0.18);
     },
     click() {
       blip(660, 0.09, 0.045);
@@ -179,6 +173,7 @@ export function createRoomAudio(): RoomAudio {
       tick.stop(t + 0.09);
     },
     dispose() {
+      window.clearTimeout(melodyTimer);
       if (!ctx) return;
       try {
         void ctx.close();

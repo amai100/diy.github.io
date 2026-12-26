@@ -90,7 +90,7 @@ export function createPost(
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
 
-  const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), opts.mobile ? 0.24 : 0.38, 0.6, 0.82);
+const bloom = new UnrealBloomPass(new THREE.Vector2(w, h), opts.mobile ? 0.18 : 0.28, 0.5, 0.88);
   composer.addPass(bloom);
 
   composer.addPass(new OutputPass());

@@ -420,19 +420,21 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     runSpeed: 2.9,
     jumpSpeed: 5.9,
     gravity: 13.5,
-    radius: 0.28,
+    radius: 0.2,
     fov: 60,
     entry: new THREE.Vector3(0.55, 1.62, 3.05),
     yaw: 0.34,
     pitch: -0.02,
-    bounds: { minX: -5.25, maxX: 5.32, minZ: -3.45, maxZ: 3.55 },
+    // Open right/front edges can be walked right up to the plinth lip; only the
+    // plaster walls (left/back) keep a small margin.
+    bounds: { minX: -5.44, maxX: 5.92, minZ: -3.64, maxZ: 3.9 },
   };
   // [minX, maxX, minZ, maxZ] footprints of furniture the visitor cannot walk through.
   const FP_OBSTACLES: Array<[number, number, number, number]> = [
     [-4.75, 1.2, -3.55, -2.5], // long workbench + drawer pedestal
     [-5.38, -4.46, 0.05, 2.75], // tall shelving unit
     [2.72, 4.12, -3.62, -2.72], // 3D printer station only
-    [3.15, 5.28, 0.12, 1.78], // rolling test bench + robot arm
+    [3.15, 5.2, 0.12, 1.78], // rolling test bench + robot arm (slightly inset: camera may lean over the low rim)
     // NOTE: small floor props (stool, carton, cables) and the catch-zone tape
     // square are deliberately walkable. Oversized boxes for them used to seal
     // off the right-front catch area and the back-right corner by the printer.
@@ -453,6 +455,8 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     moveAmt: 0,
     fireHeld: false,
     fireCooldown: 0,
+    eye: 1.62,
+    crouching: false,
   };
 
   function fpBlocked(x: number, z: number): boolean {
@@ -476,6 +480,8 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     fp.active = true;
     fp.pos.copy(FP.entry);
     fp.y = FP.eye;
+    fp.eye = FP.eye;
+    fp.crouching = false;
     fp.vy = 0;
     fp.airborne = false;
     fp.yaw = FP.yaw;
@@ -581,7 +587,9 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
 
   function onHotspotSelect(zone: ZoneId) {
     audio.click();
-    focusZoneInternal(zone);
+    // In first-person the archive opens OVER the current view; only the orbit
+    // diorama flies the camera to the zone.
+    if (!fp.active) focusZoneInternal(zone);
     options.onZoneChange?.(zone);
   }
 
@@ -686,7 +694,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     const zone = pickAt(ev.clientX, ev.clientY, interactiveObjects);
     if (zone) {
       audio.click();
-      focusZoneInternal(zone);
+      if (!fp.active) focusZoneInternal(zone);
       options.onZoneChange?.(zone);
     }
   });
@@ -741,9 +749,10 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     "KeyK",
     "KeyJ",
     "KeyL",
+    "KeyC",
   ]);
   const onFpKeyDown = (ev: KeyboardEvent) => {
-    if (!fp.active || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (!fp.active || panelOpen || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const target = ev.target as HTMLElement | null;
     if (target && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
     if (ev.code === "KeyF") {
@@ -767,7 +776,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     }
     if (ev.code === "Space") {
       ev.preventDefault();
-      if (!ev.repeat && !fp.airborne) {
+      if (!ev.repeat && !fp.airborne && !fp.keys.has("KeyC")) {
         fp.vy = FP.jumpSpeed;
         fp.airborne = true;
       }
@@ -803,10 +812,19 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     panelOpen = inset.open;
     container.dataset.panelOpen = String(inset.open);
     if (inset.open) {
-      targetShiftX = Math.max(0, (inset.right ?? 0) / 2);
-      // On phones, put the subject in the middle of the strip above the sheet
-      // (a hair lower than half the sheet, so high arcs stay clear of the top bar).
-      targetShiftY = Math.max(0, (inset.bottom ?? 0) * 0.44);
+      if (fp.active) {
+        // Freeze the walk-in view behind the drawer: no pan, no movement keys.
+        fp.keys.clear();
+        fp.fireHeld = false;
+        fp.dragging = false;
+        targetShiftX = 0;
+        targetShiftY = 0;
+      } else {
+        targetShiftX = Math.max(0, (inset.right ?? 0) / 2);
+        // On phones, put the subject in the middle of the strip above the sheet
+        // (a hair lower than half the sheet, so high arcs stay clear of the top bar).
+        targetShiftY = Math.max(0, (inset.bottom ?? 0) * 0.44);
+      }
     } else {
       targetShiftX = 0;
       targetShiftY = 0;
@@ -894,6 +912,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
   let debugPaused = false;
 
   function updateFirstPerson(dt: number): void {
+    if (panelOpen) return;
     const k = fp.keys;
     const fwd = (k.has("KeyW") || k.has("ArrowUp") ? 1 : 0) - (k.has("KeyS") || k.has("ArrowDown") ? 1 : 0);
     const strafe = (k.has("KeyD") ? 1 : 0) - (k.has("KeyA") ? 1 : 0);
@@ -910,8 +929,14 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
       triggerLaunch();
       fp.fireCooldown = 0.55;
     }
+    // Hold C to crouch (eye 1.62 → 1.02 m); stand back up on release.
+    const crouching = k.has("KeyC") && !fp.airborne;
+    fp.crouching = crouching;
+    const targetEye = crouching ? 1.02 : FP.eye;
+    fp.eye += (targetEye - fp.eye) * Math.min(1, dt * 9);
+    if (!fp.airborne) fp.y = fp.eye;
     const len = Math.hypot(fwd, strafe);
-    const speed = k.has("ShiftLeft") || k.has("ShiftRight") ? FP.runSpeed : FP.speed;
+    const speed = (k.has("ShiftLeft") || k.has("ShiftRight") ? FP.runSpeed : FP.speed) * (crouching ? 0.62 : 1);
     if (len > 0) {
       const nf = fwd / len;
       const ns = strafe / len;
@@ -1062,6 +1087,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
   const handle: WorkshopHandle = {
     focusZone(zone, opts = {}) {
       if (opts.notify) options.onZoneChange?.(zone);
+      if (fp.active) return; // stay in first-person; the drawer overlays the room
       focusZoneInternal(zone, opts.immediate ?? false);
     },
     setPanelInset,

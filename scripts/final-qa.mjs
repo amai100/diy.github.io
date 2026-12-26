@@ -159,6 +159,29 @@ const state = (page) =>
   }));
   check("first-person: 1/2/3 + F fires a topspin ball without opening the drawer", fpLaunch.mode === "topspin" && fpLaunch.count === 1 && !fpLaunch.drawer && (fpLaunch.hud ?? "").includes("1 球") && fpLaunch.active === "topspin", JSON.stringify(fpLaunch));
   await shot(page, "01c-first-person-fire-1440");
+  // open an archive from FP, close it -> must stay in FP at the same spot
+  const fpBeforePanel = await page.evaluate(() => window.__workshopDebug.camera.position.toArray().map((v) => +v.toFixed(2)));
+  await page.locator('[data-nav="archive"]').click();
+  await page.waitForTimeout(1700);
+  const fpPanel = await page.evaluate(() => ({
+    fp: window.__workshopDebug.firstPerson,
+    body: document.body.classList.contains("is-fp"),
+    open: document.getElementById("drawer")?.classList.contains("is-open"),
+    hud: getComputedStyle(document.querySelector(".fp-hud")).display,
+    heroHidden: document.querySelector('[data-ref="hero"]')?.classList.contains("is-hidden"),
+  }));
+  check("first-person: archive opens OVER the room without leaving FP", fpPanel.fp && fpPanel.body && fpPanel.open && fpPanel.hud === "none" && fpPanel.heroHidden === true, JSON.stringify(fpPanel));
+  await page.locator('[data-ref="drawerClose"]').click();
+  await page.waitForTimeout(900);
+  const fpAfterPanel = await page.evaluate(() => ({
+    fp: window.__workshopDebug.firstPerson,
+    body: document.body.classList.contains("is-fp"),
+    open: document.getElementById("drawer")?.classList.contains("is-open"),
+    hud: getComputedStyle(document.querySelector(".fp-hud")).display,
+    heroHidden: document.querySelector('[data-ref="hero"]')?.classList.contains("is-hidden"),
+    pos: window.__workshopDebug.camera.position.toArray().map((v) => +v.toFixed(2)),
+  }));
+  check("first-person: closing the archive returns to the same FP spot", fpAfterPanel.fp && fpAfterPanel.body && !fpAfterPanel.open && fpAfterPanel.hud !== "none" && fpAfterPanel.heroHidden === true && Math.hypot(fpAfterPanel.pos[0] - fpBeforePanel[0], fpAfterPanel.pos[2] - fpBeforePanel[2]) < 0.4, JSON.stringify({ before: fpBeforePanel, after: fpAfterPanel }));
   await page.keyboard.down("w");
   await page.waitForTimeout(500);
   await page.keyboard.up("w");

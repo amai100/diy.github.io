@@ -16,9 +16,9 @@ def font(path, size):
 
 
 modes = [
-    ("topspin", "上旋", "TOPSPIN · 先水平，再向上弯", "与下旋关于直球线对称"),
-    ("flat", "直球", "FLAT · 水平出射，不压不飘", "保持水平，飞出前缘"),
-    ("backspin", "下旋", "BACKSPIN · 先水平，再向下弯", "与上旋关于直球线对称"),
+    ("topspin", "上旋", "TOPSPIN · LEVEL, THEN UP", "先直飞约 0.18s，再逐渐上弯；与下旋对称"),
+    ("flat", "直球", "FLAT · LEVEL FLIGHT", "保持水平飞出前缘；不压不飘"),
+    ("backspin", "下旋", "BACKSPIN · LEVEL, THEN DOWN", "先直飞约 0.18s，再逐渐下弯；与上旋对称"),
 ]
 crops = []
 for key, zh, en, note in modes:

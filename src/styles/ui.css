@@ -3554,6 +3554,11 @@ body.is-fp .fp-hud {
   display: block;
 }
 
+/* Drawer open over first-person: hide the HUD, keep the frozen room view. */
+body.is-fp #ui-root.has-panel .fp-hud {
+  display: none;
+}
+
 body.is-fp .hero {
   opacity: 0;
   visibility: hidden;

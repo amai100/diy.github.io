@@ -190,9 +190,10 @@ export function createRoom(): RoomBuild {
   // --- Walls -------------------------------------------------------------------
   const wallMat = standard(0xffffff, { map: plasterTexture("#4d4538", 5), roughness: 0.94, metalness: 0 });
   const wallMatL = standard(0xffffff, { map: plasterTexture("#484135", 8), roughness: 0.95, metalness: 0 });
-  const wainscotMat = woodMaterial("walnut", { seed: 15, roughness: 0.8, repeat: [2, 1] });
-  // Slightly matte so grazing light doesn't sparkle along the thin rail edges.
-  const capMat = woodMaterial("walnut", { seed: 22, roughness: 0.74 });
+  // Fully matte: the thin rail top was catching grazing point-light speculars
+  // and breaking into bright dashes (bloom made them look like light leaks).
+  const wainscotMat = woodMaterial("walnut", { seed: 15, roughness: 1.0, repeat: [2, 1] });
+  const capMat = woodMaterial("walnut", { seed: 22, roughness: 1.0 });
   const steelTrim = metal(0x262321, 0.42, 0.82);
 
   const wallH = ROOM.wallTop;
@@ -248,6 +249,8 @@ export function createRoom(): RoomBuild {
   root.add(backWains);
   root.add(box(ROOM.right - ROOM.left, 0.055, 0.11, capMat, { position: [0, wainH + 0.02, ROOM.back + 0.02] }));
   root.add(box(ROOM.right - ROOM.left, 0.13, 0.11, capMat, { position: [0, 0.065, ROOM.back + 0.02] }));
+  // dark shadow-gap reveal hiding the wall / cap-rail intersection line
+  root.add(box(ROOM.right - ROOM.left, 0.02, 0.03, matte(0x1c1610, 0.98), { position: [0, wainH + 0.048, ROOM.back + 0.012], cast: false }));
 
   const leftWains = box(0.05, wainH, 7.6, wainscotMat, {
     position: [ROOM.left + 0.01, wainH / 2, 0],
@@ -257,6 +260,7 @@ export function createRoom(): RoomBuild {
   root.add(leftWains);
   root.add(box(0.11, 0.055, 7.6, capMat, { position: [ROOM.left + 0.02, wainH + 0.02, 0] }));
   root.add(box(0.11, 0.13, 7.6, capMat, { position: [ROOM.left + 0.02, 0.065, 0] }));
+  root.add(box(0.03, 0.02, 7.6, matte(0x1c1610, 0.98), { position: [ROOM.left + 0.012, wainH + 0.048, 0], cast: false }));
 
   // Cutaway caps: walnut tops + front/right edges
   // Caps overlap the plaster by ~10 mm at the top and ~45 mm at the open edges
@@ -265,9 +269,20 @@ export function createRoom(): RoomBuild {
   root.add(box(0.36, 0.11, 7.95, capMat, { position: [leftX, wallH + 0.045, 0], name: "left-wall-cap" }));
   root.add(box(0.36, wallH, 0.09, capMat, { position: [leftX, wallH / 2, 3.8], name: "left-wall-front-cap" }));
   root.add(box(0.09, wallH, 0.36, capMat, { position: [5.6, wallH / 2, backZ], name: "back-wall-end-cap" }));
-  // thin brass reveal on cut edges
-  root.add(box(11.62, 0.016, 0.38, inlayMat, { position: [0, wallH - 0.012, backZ], cast: false }));
-  root.add(box(0.38, 0.016, 7.97, inlayMat, { position: [leftX, wallH - 0.012, 0], cast: false }));
+  // Thin reveal under the cutaway caps. It used to be polished brass and
+  // caught grazing light as a bright white sliver along the top seam; now it
+  // is a matte dark bronze strip recessed behind the cap face (shadow line).
+  const revealMat = standard(0x4a3a28, { roughness: 0.94, metalness: 0.08 });
+  root.add(box(11.62, 0.014, 0.34, revealMat, { position: [0, wallH - 0.02, backZ], cast: false }));
+  root.add(box(0.34, 0.014, 7.97, revealMat, { position: [leftX, wallH - 0.02, 0], cast: false }));
+  // Solid crown fascia across the wall / cap junction: physically covers that
+  // seam line from every inside angle (no light sliver possible at the top).
+  root.add(box(11.5, 0.15, 0.07, capMat, { position: [0, wallH - 0.04, ROOM.back + 0.015], name: "back-wall-crown" }));
+  root.add(box(0.07, 0.15, 7.9, capMat, { position: [ROOM.left + 0.02, wallH - 0.04, 0], name: "left-wall-crown" }));
+  // Solid upper frieze band, proud of the wall/cap/reveal stack: covers the
+  // whole top 45 cm so no seam or sliver remains visible from any angle.
+  root.add(box(11.8, 0.46, 0.05, wallMat, { position: [0, 4.11, ROOM.back + 0.03], name: "back-wall-frieze" }));
+  root.add(box(0.05, 0.46, 7.92, wallMatL, { position: [ROOM.left + 0.03, 4.11, 0], name: "left-wall-frieze" }));
 
   // --- Window ------------------------------------------------------------------
   const winGroup = new THREE.Group();
@@ -298,7 +313,7 @@ export function createRoom(): RoomBuild {
   winGroup.add(box(wx1 - wx0 - fT, fT, frameDepth, frameMat, { position: [midX, wy0 - fT / 2, frameZ], name: "window-frame-bottom" }));
 
   // mullions
-  const mullMat = metal(0x23211f, 0.48, 0.7);
+  const mullMat = metal(0x23211f, 0.8, 0.45); // matte: avoids bright specular streaks on rotation
   winGroup.add(box(0.05, wy1 - wy0, 0.07, mullMat, { position: [(wx0 + wx1) / 2, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
   winGroup.add(box(wx1 - wx0, 0.05, 0.07, mullMat, { position: [(wx0 + wx1) / 2, wy0 + (wy1 - wy0) * 0.56, ROOM.back + 0.02] }));
   const mull2x = wx0 + (wx1 - wx0) * 0.28;
@@ -306,19 +321,8 @@ export function createRoom(): RoomBuild {
   winGroup.add(box(0.035, wy1 - wy0, 0.06, mullMat, { position: [mull2x, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
   winGroup.add(box(0.035, wy1 - wy0, 0.06, mullMat, { position: [mull2x2, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
 
-  // glass
-  const glassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xb9d2d2,
-    transparent: true,
-    opacity: 0.07,
-    roughness: 0.08,
-    metalness: 0,
-    clearcoat: 1,
-    clearcoatRoughness: 0.08,
-    depthWrite: false,
-    side: THREE.DoubleSide,
-  });
-  winGroup.add(plane(wx1 - wx0, wy1 - wy0, glassMat, { position: [(wx0 + wx1) / 2, (wy0 + wy1) / 2, ROOM.back - 0.01], name: "window-glass" }));
+  // (No glass sheet: the old clearcoat plane caught the window fill light as
+  // bright shimmering bands along the bottom pane when rotating the view.)
 
   // sill
   winGroup.add(
