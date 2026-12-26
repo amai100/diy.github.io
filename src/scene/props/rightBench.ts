@@ -743,7 +743,9 @@ function buildLauncher(M: MatSet): THREE.Group {
     // Open motor mount: a small rear bracket + two arms. Deliberately NOT a
     // big side plate, so the rubber wheels stay visible around the motor cans.
     head.add(rbox(0.036, 0.16, 0.036, 0.008, charcoal, { position: [0.084, 0, 0.088], name: "launcher-motor-bracket" }));
-    head.add(box(0.03, 0.012, 0.036, orange, { position: [0.086, 0, 0.088], cast: false }));
+    // orange marker sits 2 mm proud of the bracket's front face (same depth as
+    // the bracket used to make the two front faces coplanar → z-fighting)
+    head.add(box(0.03, 0.012, 0.036, orange, { position: [0.086, 0, 0.09], cast: false }));
     for (const [yS, zM] of [
       [1, 0.2],
       [-1, 0.2],

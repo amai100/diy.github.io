@@ -317,12 +317,16 @@ export function createRoom(): RoomBuild {
 
   // mullions
   const mullMat = metal(0x23211f, 0.8, 0.45); // matte: avoids bright specular streaks on rotation
-  winGroup.add(box(0.05, wy1 - wy0, 0.07, mullMat, { position: [(wx0 + wx1) / 2, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
+  // Vertical mullions run 4 cm INTO the top/bottom frames (hidden inside their
+  // volume): previously their top/bottom faces were exactly coplanar with the
+  // frame's inner faces at y=wy1/wy0 and shimmered as z-fighting on movement.
+  const mullH = wy1 - wy0 + 0.08;
+  winGroup.add(box(0.05, mullH, 0.07, mullMat, { position: [(wx0 + wx1) / 2, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
   winGroup.add(box(wx1 - wx0, 0.05, 0.07, mullMat, { position: [(wx0 + wx1) / 2, wy0 + (wy1 - wy0) * 0.56, ROOM.back + 0.02] }));
   const mull2x = wx0 + (wx1 - wx0) * 0.28;
   const mull2x2 = wx0 + (wx1 - wx0) * 0.74;
-  winGroup.add(box(0.035, wy1 - wy0, 0.06, mullMat, { position: [mull2x, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
-  winGroup.add(box(0.035, wy1 - wy0, 0.06, mullMat, { position: [mull2x2, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
+  winGroup.add(box(0.035, mullH, 0.06, mullMat, { position: [mull2x, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
+  winGroup.add(box(0.035, mullH, 0.06, mullMat, { position: [mull2x2, (wy0 + wy1) / 2, ROOM.back + 0.02] }));
 
   // (No glass sheet: the old clearcoat plane caught the window fill light as
   // bright shimmering bands along the bottom pane when rotating the view.)

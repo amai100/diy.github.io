@@ -429,10 +429,12 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     // plaster walls (left/back) keep a small margin.
     bounds: { minX: -5.44, maxX: 5.92, minZ: -3.64, maxZ: 3.9 },
   };
-  // [minX, maxX, minZ, maxZ] footprints of furniture the visitor cannot walk through.
-  const FP_OBSTACLES: Array<[number, number, number, number]> = [
+  // [minX, maxX, minZ, maxZ, clearance?] footprints of furniture. `clearance`
+  // is the open height under an elevated piece: you can duck under it while
+  // crouched (head ≈ 1.18 m), but standing up / walking in upright is blocked.
+  const FP_OBSTACLES: Array<[number, number, number, number, number?]> = [
     [-4.75, 1.2, -3.55, -2.5], // long workbench + drawer pedestal
-    [-5.6, -5.02, -3.42, -0.56], // parts shelf with labelled bins along the left wall
+    [-5.6, -5.02, -3.42, -0.56, 1.3], // parts shelf along left wall: open underneath — crouch to enter
     [-5.38, -4.46, 0.05, 2.75], // tall shelving unit
     [2.72, 4.12, -3.62, -2.72], // 3D printer station only
     [3.15, 5.2, 0.12, 1.78], // rolling test bench + robot arm (slightly inset: camera may lean over the low rim)
@@ -460,9 +462,22 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     crouching: false,
   };
 
+  // True when the visitor is inside an elevated obstacle's footprint (used to
+  // keep them crouched while under it, so they cannot stand through the shelf).
+  function underLowCover(x: number, z: number): boolean {
+    for (const [x0, x1, z0, z1, clearance] of FP_OBSTACLES) {
+      if (clearance === undefined) continue;
+      if (x > x0 - FP.radius && x < x1 + FP.radius && z > z0 - FP.radius && z < z1 + FP.radius) return true;
+    }
+    return false;
+  }
+
   function fpBlocked(x: number, z: number): boolean {
     if (x < FP.bounds.minX || x > FP.bounds.maxX || z < FP.bounds.minZ || z > FP.bounds.maxZ) return true;
-    for (const [x0, x1, z0, z1] of FP_OBSTACLES) {
+    // head height while standing/crouching (eye + skull); crouch fits under 1.3 m
+    const head = fp.eye + 0.16;
+    for (const [x0, x1, z0, z1, clearance] of FP_OBSTACLES) {
+      if (clearance !== undefined && head <= clearance) continue;
       if (x > x0 - FP.radius && x < x1 + FP.radius && z > z0 - FP.radius && z < z1 + FP.radius) return true;
     }
     return false;
@@ -777,7 +792,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     }
     if (ev.code === "Space") {
       ev.preventDefault();
-      if (!ev.repeat && !fp.airborne && !fp.keys.has("KeyC")) {
+      if (!ev.repeat && !fp.airborne && !fp.keys.has("KeyC") && !underLowCover(fp.pos.x, fp.pos.z)) {
         fp.vy = FP.jumpSpeed;
         fp.airborne = true;
       }
@@ -930,8 +945,10 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
       triggerLaunch();
       fp.fireCooldown = 0.55;
     }
-    // Hold C to crouch (eye 1.62 → 1.02 m); stand back up on release.
-    const crouching = k.has("KeyC") && !fp.airborne;
+    // Hold C to crouch (eye 1.62 → 1.02 m); stand back up on release. Under the
+    // parts shelf the low ceiling keeps you ducked until you step back out.
+    const forcedDuck = underLowCover(fp.pos.x, fp.pos.z);
+    const crouching = (k.has("KeyC") || forcedDuck) && !fp.airborne;
     fp.crouching = crouching;
     const targetEye = crouching ? 1.02 : FP.eye;
     fp.eye += (targetEye - fp.eye) * Math.min(1, dt * 9);

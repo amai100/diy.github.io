@@ -191,6 +191,38 @@ const state = (page) =>
     y: +window.__workshopDebug.camera.position.y.toFixed(2),
   }));
   check("first-person: WASD walks and lands back at eye height", Math.hypot(fpMove.pos[0] - fp0.pos[0], fpMove.pos[2] - fp0.pos[2]) > 0.3 && Math.abs(fpMove.y - 1.62) < 0.06, JSON.stringify(fpMove));
+  // parts shelf: standing blocked, crouch can duck under; releasing C under it
+  // keeps you ducked, stepping back out stands up again.
+  await page.evaluate(() => window.__workshopDebug.setFirstPersonView([-4.55, 0, -2.0], 0, 0));
+  await page.waitForTimeout(350);
+  await page.keyboard.down("a");
+  await page.waitForTimeout(1000);
+  await page.keyboard.up("a");
+  await page.waitForTimeout(200);
+  const standBlocked = await page.evaluate(() => +window.__workshopDebug.camera.position.x.toFixed(2));
+  await page.keyboard.down("c");
+  await page.waitForTimeout(550);
+  await page.keyboard.down("a");
+  await page.waitForTimeout(1100);
+  await page.keyboard.up("a");
+  await page.waitForTimeout(250);
+  const duckIn = await page.evaluate(() => ({
+    x: +window.__workshopDebug.camera.position.x.toFixed(2),
+    y: +window.__workshopDebug.camera.position.y.toFixed(2),
+  }));
+  await page.keyboard.up("c");
+  await page.waitForTimeout(700);
+  const stayDuck = await page.evaluate(() => +window.__workshopDebug.camera.position.y.toFixed(2));
+  await page.keyboard.down("d");
+  await page.waitForTimeout(1100);
+  await page.keyboard.up("d");
+  await page.waitForTimeout(900);
+  const stoodUp = await page.evaluate(() => +window.__workshopDebug.camera.position.y.toFixed(2));
+  check("parts shelf: standing walk is blocked at the edge", standBlocked > -4.9 && standBlocked < -4.7, `x=${standBlocked}`);
+  check("parts shelf: crouching ducks under it (eye ~1.02 m)", duckIn.x < -5.0 && duckIn.y < 1.15, JSON.stringify(duckIn));
+  check("parts shelf: releasing C under it keeps you ducked; stepping out stands up", stayDuck < 1.12 && stoodUp > 1.5, JSON.stringify({ stayDuck, stoodUp }));
+  await page.evaluate(() => window.__workshopDebug.setFirstPersonView([0.55, 0, 3.05], 0.34, -0.02));
+  await page.waitForTimeout(300);
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
   await page
