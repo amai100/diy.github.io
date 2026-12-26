@@ -275,14 +275,17 @@ export function createRoom(): RoomBuild {
   const revealMat = standard(0x4a3a28, { roughness: 0.94, metalness: 0.08 });
   root.add(box(11.62, 0.014, 0.34, revealMat, { position: [0, wallH - 0.02, backZ], cast: false }));
   root.add(box(0.34, 0.014, 7.97, revealMat, { position: [leftX, wallH - 0.02, 0], cast: false }));
-  // Solid crown fascia across the wall / cap junction: physically covers that
-  // seam line from every inside angle (no light sliver possible at the top).
-  root.add(box(11.5, 0.15, 0.07, capMat, { position: [0, wallH - 0.04, ROOM.back + 0.015], name: "back-wall-crown" }));
-  root.add(box(0.07, 0.15, 7.9, capMat, { position: [ROOM.left + 0.02, wallH - 0.04, 0], name: "left-wall-crown" }));
-  // Solid upper frieze band, proud of the wall/cap/reveal stack: covers the
-  // whole top 45 cm so no seam or sliver remains visible from any angle.
-  root.add(box(11.8, 0.46, 0.05, wallMat, { position: [0, 4.11, ROOM.back + 0.03], name: "back-wall-frieze" }));
-  root.add(box(0.05, 0.46, 7.92, wallMatL, { position: [ROOM.left + 0.03, 4.11, 0], name: "left-wall-frieze" }));
+  // One tall, single-plane crown board covers the wall / cap / reveal junction
+  // (bottom 3.95 → top 4.32, above the cap). The old extra frieze + short
+  // crown created near-coplanar stepped faces that z-fought/flickered on
+  // rotation; one continuous front face has no seam and no step.
+  root.add(box(11.5, 0.37, 0.065, capMat, { position: [0, 4.135, ROOM.back + 0.0175], name: "back-wall-crown" }));
+  root.add(box(0.065, 0.37, 7.9, capMat, { position: [ROOM.left + 0.0325, 4.135, 0], name: "left-wall-crown" }));
+  // Unlit dark cap over the crown's top face: from the high orbit view the lit
+  // wood top edge read as a glowing/flickering "light leak" seam.
+  const crownTopMat = standard(0x120f0c, { roughness: 1, metalness: 0 });
+  root.add(box(11.52, 0.022, 0.085, crownTopMat, { position: [0, 4.33, ROOM.back + 0.0125], cast: false, receive: false, name: "back-wall-crown-top" }));
+  root.add(box(0.085, 0.022, 7.92, crownTopMat, { position: [ROOM.left + 0.0425, 4.33, 0], cast: false, receive: false, name: "left-wall-crown-top" }));
 
   // --- Window ------------------------------------------------------------------
   const winGroup = new THREE.Group();

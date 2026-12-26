@@ -45,21 +45,63 @@ export function createRoomAudio(): RoomAudio {
 
     // gentle echo tail
     const delay = c.createDelay(1.2);
-    delay.delayTime.value = 0.36;
+    delay.delayTime.value = 0.52;
     const feedback = c.createGain();
-    feedback.gain.value = 0.22;
+    feedback.gain.value = 0.28;
     delay.connect(feedback).connect(delay);
     const wet = c.createGain();
-    wet.gain.value = 0.28;
+    wet.gain.value = 0.34;
     delay.connect(wet).connect(out);
 
-    // C-major music-box motif (Hz), with the occasional rest at phrase ends.
-    const motif = [523.25, 659.25, 783.99, 659.25, 587.33, 523.25, 440.0, 493.88, 523.25, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25, 392.0];
-    let noteIdx = 0;
+    // Improvised, lonely late-night music-box: A-minor pentatonic random walk,
+    // long silences, notes that hang (1.8–4.4 s), occasional high lonely note
+    // and a soft low root that fades away. Nothing repeats on a fixed cycle.
+    const scale = [220.0, 261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25];
+    const highLonely = [880.0, 1046.5, 783.99];
+    const roots = [110.0, 130.81, 146.83, 164.81, 98.0];
+    let lastIdx = 5;
+    let step = 0;
+    let nextLowIn = 7 + Math.floor(Math.random() * 5);
+    const lowNote = (freq: number, t: number) => {
+      const osc = c.createOscillator();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(0.045, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 2.6);
+      osc.connect(g);
+      g.connect(lp);
+      g.connect(delay);
+      osc.start(t);
+      osc.stop(t + 2.7);
+    };
     const playNote = () => {
       if (!ctx) return;
-      const f = motif[noteIdx % motif.length];
-      noteIdx += 1;
+      step += 1;
+      // long, uneven silences — the gaps are part of the loneliness
+      if (Math.random() < 0.34) {
+        melodyTimer = window.setTimeout(playNote, 1300 + Math.random() * 3200);
+        return;
+      }
+      let f: number;
+      let level = 0.052 + Math.random() * 0.022;
+      let tail = 1.9 + Math.random() * 1.5;
+      const roll = Math.random();
+      if (roll < 0.14) {
+        // a single high note floating far away
+        f = highLonely[Math.floor(Math.random() * highLonely.length)];
+        level *= 0.72;
+        tail += 0.9;
+      } else {
+        // gentle random walk: steps of ±1/±2, occasionally a leap
+        const delta = Math.random() < 0.62 ? (Math.random() < 0.5 ? -1 : 1) : Math.random() < 0.5 ? -2 : 2;
+        const jump = Math.random() < 0.12 ? (Math.random() < 0.5 ? -3 : 3) : 0;
+        let idx = Math.max(0, Math.min(scale.length - 1, lastIdx + delta + jump));
+        if (idx === lastIdx) idx = Math.max(0, Math.min(scale.length - 1, idx + (idx === 0 ? 1 : -1)));
+        lastIdx = idx;
+        f = scale[idx];
+      }
       const t = c.currentTime + 0.03;
       const osc = c.createOscillator();
       osc.type = "sine";
@@ -69,8 +111,8 @@ export function createRoomAudio(): RoomAudio {
       osc2.frequency.value = f * 2.0;
       const g = c.createGain();
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.linearRampToValueAtTime(0.065, t + 0.012);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.7);
+      g.gain.linearRampToValueAtTime(level, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + tail);
       const g2 = c.createGain();
       g2.gain.value = 0.14;
       osc.connect(g);
@@ -79,10 +121,17 @@ export function createRoomAudio(): RoomAudio {
       g.connect(delay);
       osc.start(t);
       osc2.start(t);
-      osc.stop(t + 1.8);
-      osc2.stop(t + 1.8);
-      // ~0.62s between notes, a longer breath every phrase of 8
-      melodyTimer = window.setTimeout(playNote, (noteIdx % 8 === 0 ? 1250 : 620));
+      osc.stop(t + tail + 0.1);
+      osc2.stop(t + tail + 0.1);
+      nextLowIn -= 1;
+      if (nextLowIn <= 0) {
+        lowNote(roots[Math.floor(Math.random() * roots.length)], t);
+        nextLowIn = 7 + Math.floor(Math.random() * 6);
+      }
+      // rhythm: short clusters, then long hangs and breaths
+      const r = Math.random();
+      const gap = r < 0.3 ? 620 + Math.random() * 260 : r < 0.62 ? 1250 + Math.random() * 900 : 2300 + Math.random() * 2300;
+      melodyTimer = window.setTimeout(playNote, gap);
     };
 
     melodyTimer = window.setTimeout(playNote, 750);

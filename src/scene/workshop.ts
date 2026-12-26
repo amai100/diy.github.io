@@ -432,6 +432,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
   // [minX, maxX, minZ, maxZ] footprints of furniture the visitor cannot walk through.
   const FP_OBSTACLES: Array<[number, number, number, number]> = [
     [-4.75, 1.2, -3.55, -2.5], // long workbench + drawer pedestal
+    [-5.6, -5.02, -3.42, -0.56], // parts shelf with labelled bins along the left wall
     [-5.38, -4.46, 0.05, 2.75], // tall shelving unit
     [2.72, 4.12, -3.62, -2.72], // 3D printer station only
     [3.15, 5.2, 0.12, 1.78], // rolling test bench + robot arm (slightly inset: camera may lean over the low rim)
