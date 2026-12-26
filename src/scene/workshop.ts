@@ -460,6 +460,9 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     fireCooldown: 0,
     eye: 1.62,
     crouching: false,
+    touchFwd: 0,
+    touchStrafe: 0,
+    touchCrouch: false,
   };
 
   // True when the visitor is inside an elevated obstacle's footprint (used to
@@ -489,6 +492,13 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     camera.rotation.set(fp.pitch, fp.yaw, 0, "YXZ");
   }
 
+  function tryJump(): void {
+    if (!fp.active || panelOpen || fp.airborne) return;
+    if (fp.keys.has("KeyC") || fp.touchCrouch || underLowCover(fp.pos.x, fp.pos.z)) return;
+    fp.vy = FP.jumpSpeed;
+    fp.airborne = true;
+  }
+
   function enterFirstPerson(): void {
     if (fp.active) return;
     tween = null;
@@ -508,6 +518,9 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     fp.dragging = false;
     fp.fireHeld = false;
     fp.fireCooldown = 0;
+    fp.touchFwd = 0;
+    fp.touchStrafe = 0;
+    fp.touchCrouch = false;
     camera.fov = FP.fov;
     camera.updateProjectionMatrix();
     camera.rotation.order = "YXZ";
@@ -527,6 +540,9 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     fp.keys.clear();
     fp.dragging = false;
     fp.fireHeld = false;
+    fp.touchFwd = 0;
+    fp.touchStrafe = 0;
+    fp.touchCrouch = false;
     // OrbitControls should start from where the visitor was looking.
     const fx = -Math.sin(fp.yaw) * Math.cos(fp.pitch);
     const fy = Math.sin(fp.pitch);
@@ -792,10 +808,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     }
     if (ev.code === "Space") {
       ev.preventDefault();
-      if (!ev.repeat && !fp.airborne && !fp.keys.has("KeyC") && !underLowCover(fp.pos.x, fp.pos.z)) {
-        fp.vy = FP.jumpSpeed;
-        fp.airborne = true;
-      }
+      if (!ev.repeat) tryJump();
       return;
     }
     if (!FP_KEY_CODES.has(ev.code)) return;
@@ -833,6 +846,8 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
         fp.keys.clear();
         fp.fireHeld = false;
         fp.dragging = false;
+        fp.touchFwd = 0;
+        fp.touchStrafe = 0;
         targetShiftX = 0;
         targetShiftY = 0;
       } else {
@@ -930,8 +945,8 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
   function updateFirstPerson(dt: number): void {
     if (panelOpen) return;
     const k = fp.keys;
-    const fwd = (k.has("KeyW") || k.has("ArrowUp") ? 1 : 0) - (k.has("KeyS") || k.has("ArrowDown") ? 1 : 0);
-    const strafe = (k.has("KeyD") ? 1 : 0) - (k.has("KeyA") ? 1 : 0);
+    const fwd = clamp((k.has("KeyW") || k.has("ArrowUp") ? 1 : 0) - (k.has("KeyS") || k.has("ArrowDown") ? 1 : 0) + fp.touchFwd, -1, 1);
+    const strafe = clamp((k.has("KeyD") ? 1 : 0) - (k.has("KeyA") ? 1 : 0) + fp.touchStrafe, -1, 1);
     const turn = (k.has("ArrowLeft") ? 1 : 0) - (k.has("ArrowRight") ? 1 : 0);
     if (turn) fp.yaw += turn * 1.9 * dt;
     if (k.has("KeyI")) adjustHeadPitch(-0.55 * dt);
@@ -948,7 +963,7 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     // Hold C to crouch (eye 1.62 → 1.02 m); stand back up on release. Under the
     // parts shelf the low ceiling keeps you ducked until you step back out.
     const forcedDuck = underLowCover(fp.pos.x, fp.pos.z);
-    const crouching = (k.has("KeyC") || forcedDuck) && !fp.airborne;
+    const crouching = (k.has("KeyC") || fp.touchCrouch || forcedDuck) && !fp.airborne;
     fp.crouching = crouching;
     const targetEye = crouching ? 1.02 : FP.eye;
     fp.eye += (targetEye - fp.eye) * Math.min(1, dt * 9);
@@ -1117,6 +1132,16 @@ export async function createWorkshop(options: WorkshopOptions): Promise<Workshop
     },
     enterFirstPerson,
     exitFirstPerson,
+    setTouchMove(forward: number, strafe: number) {
+      fp.touchFwd = clamp(forward, -1, 1);
+      fp.touchStrafe = clamp(strafe, -1, 1);
+    },
+    setTouchCrouch(crouch: boolean) {
+      fp.touchCrouch = !!crouch;
+    },
+    jump() {
+      tryJump();
+    },
     setMuted(muted: boolean) {
       audio.setEnabled(!muted);
     },

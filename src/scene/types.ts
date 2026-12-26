@@ -47,6 +47,12 @@ export interface WorkshopHandle {
   enterFirstPerson: () => void;
   /** Leave first-person mode and glide back to the overview diorama. */
   exitFirstPerson: () => void;
+  /** Touch controls: movement axes in [-1, 1] (forward, right) from the joystick. */
+  setTouchMove: (forward: number, strafe: number) => void;
+  /** Touch controls: hold/toggle crouch. */
+  setTouchCrouch: (crouch: boolean) => void;
+  /** Touch controls: jump (ignored when airborne / crouched / under low cover). */
+  jump: () => void;
   /** Optional mute toggle for the small procedural room-tone layer. */
   setMuted?: (muted: boolean) => void;
   dispose: () => void;

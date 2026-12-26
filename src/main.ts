@@ -56,6 +56,7 @@ interface UiState {
   menuOpen: boolean;
   lightboxOpen: boolean;
   fp: boolean;
+  touchCrouch: boolean;
   scene: SceneState;
 }
 
@@ -75,6 +76,7 @@ const state: UiState = {
   menuOpen: false,
   lightboxOpen: false,
   fp: false,
+  touchCrouch: false,
   scene: "loading",
 };
 
@@ -82,6 +84,7 @@ let workshop: WorkshopHandle | null = null;
 let readyDelivered = false;
 let loadTimer: number | null = null;
 let readyFlushTimer: number | null = null;
+let suppressFireClick = false;
 let copyResetTimer: number | null = null;
 let lastTrigger: HTMLElement | null = null;
 let lightboxTrigger: HTMLElement | null = null;
@@ -125,6 +128,23 @@ root.innerHTML = [
       <span class="fp-hud__pitch" data-fp-pitch>俯仰 0°</span>
       <span class="fp-hud__pitch" data-fp-yaw>左右 0°</span>
       <span class="fp-hud__count" data-fp-launch-count>已发 0 球</span>
+    </div>
+    <div class="fp-touch" data-ref="fpTouch">
+      <button type="button" class="fp-touch__exit" data-action="fp-exit" data-ref="fpTouchExit">${icon("close")}<span>回全景</span></button>
+      <div class="fp-stick" data-ref="fpStick" aria-label="移动摇杆">
+        <span class="fp-stick__ring"></span>
+        <span class="fp-stick__knob" data-ref="fpKnob"></span>
+        <span class="fp-stick__label">移动</span>
+      </div>
+      <div class="fp-touch__actions">
+        <span class="fp-touch__count" data-fp-launch-count>已发 0 球</span>
+        <button type="button" class="fp-tbtn fp-tbtn--mode" data-action="fp-mode" data-ref="fpModeBtn">模式 · <span data-fp-mode-label>直球</span></button>
+        <div class="fp-touch__row">
+          <button type="button" class="fp-tbtn" data-action="fp-jump">跳</button>
+          <button type="button" class="fp-tbtn" data-action="fp-crouch" data-ref="fpCrouchBtn" aria-pressed="false">蹲</button>
+          <button type="button" class="fp-tbtn fp-tbtn--fire" data-action="fp-fire" data-ref="fpFireBtn">发球</button>
+        </div>
+      </div>
     </div>
   </div>`,
   `<div class="ui-toast" data-ref="uiToast" role="status" aria-live="polite" aria-atomic="true"></div>`,
@@ -216,7 +236,17 @@ function focusablesIn(container: HTMLElement): HTMLElement[] {
    -------------------------------------------------------------------------- */
 
 function callScene(
-  name: "focusZone" | "setPanelInset" | "triggerLaunch" | "setLaunchMode" | "setMuted" | "enterFirstPerson" | "exitFirstPerson",
+  name:
+    | "focusZone"
+    | "setPanelInset"
+    | "triggerLaunch"
+    | "setLaunchMode"
+    | "setMuted"
+    | "enterFirstPerson"
+    | "exitFirstPerson"
+    | "setTouchMove"
+    | "setTouchCrouch"
+    | "jump",
   ...args: unknown[]
 ): void {
   const entry: SceneCall = { name, args, at: Date.now(), delivered: false };
@@ -251,6 +281,9 @@ function syncLaunchModeUI(): void {
   });
   root.querySelectorAll<HTMLElement>("[data-fp-mode]").forEach((node) => {
     node.classList.toggle("is-active", node.dataset.fpMode === state.launchMode);
+  });
+  root.querySelectorAll<HTMLElement>("[data-fp-mode-label]").forEach((node) => {
+    node.textContent = LAUNCH_MODE_LABEL[state.launchMode];
   });
 }
 
@@ -357,6 +390,7 @@ function handleFirstPersonChange(active: boolean): void {
   state.fp = active;
   document.body.classList.toggle("is-fp", active);
   root.classList.toggle("is-fp", active);
+  resetTouchUI();
   if (active) {
     if (state.menuOpen) closeMenu(false);
     if (state.lightboxOpen) closeLightbox(false);
@@ -368,7 +402,8 @@ function handleFirstPersonChange(active: boolean): void {
     requestAnimationFrame(() => {
       if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     });
-    announce("已走进工房。WASD 或方向键走动，按住拖动环视，Esc 回到全景。");
+    const touch = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 900;
+    announce(touch ? "已走进工房。左下摇杆走动，右侧拖动环视，右下可跳、蹲、切模式、发球。" : "已走进工房。WASD 或方向键走动，按住拖动环视，Esc 回到全景。");
   } else {
     el.fpHud.setAttribute("aria-hidden", "true");
     if (!state.panel && !state.menuOpen) {
@@ -377,6 +412,20 @@ function handleFirstPersonChange(active: boolean): void {
       el.hero.toggleAttribute("inert", false);
     }
   }
+}
+
+/** Reset joystick / crouch-button visuals + scene touch inputs. */
+function resetTouchUI(): void {
+  state.touchCrouch = false;
+  const knob = root.querySelector<HTMLElement>('[data-ref="fpKnob"]');
+  if (knob) knob.style.transform = "translate(-50%, -50%)";
+  const crouchBtn = root.querySelector<HTMLButtonElement>('[data-ref="fpCrouchBtn"]');
+  if (crouchBtn) {
+    crouchBtn.setAttribute("aria-pressed", "false");
+    crouchBtn.classList.remove("is-active");
+  }
+  callScene("setTouchMove", 0, 0);
+  callScene("setTouchCrouch", false);
 }
 
 function enterFirstPerson(): void {
@@ -686,6 +735,7 @@ function showPanelUI(): void {
   el.hero.setAttribute("aria-hidden", String(heroHidden));
   el.hero.toggleAttribute("inert", heroHidden);
   el.fpHud.setAttribute("aria-hidden", String(open || !state.fp));
+  if (open && state.fp) resetTouchUI();
   el.scrim.classList.toggle("is-hidden", open);
   if (open) {
     syncInset();
@@ -1139,6 +1189,36 @@ function onRootClick(event: MouseEvent): void {
       exitFirstPerson();
       break;
     }
+    case "fp-jump": {
+      event.preventDefault();
+      callScene("jump");
+      break;
+    }
+    case "fp-crouch": {
+      event.preventDefault();
+      state.touchCrouch = !state.touchCrouch;
+      const btn = actionEl as HTMLButtonElement;
+      btn.setAttribute("aria-pressed", String(state.touchCrouch));
+      btn.classList.toggle("is-active", state.touchCrouch);
+      callScene("setTouchCrouch", state.touchCrouch);
+      break;
+    }
+    case "fp-mode": {
+      event.preventDefault();
+      const order: LaunchMode[] = ["topspin", "flat", "backspin"];
+      const next = order[(order.indexOf(state.launchMode) + 1) % order.length];
+      selectLaunchMode(next);
+      break;
+    }
+    case "fp-fire": {
+      event.preventDefault();
+      if (suppressFireClick) {
+        suppressFireClick = false;
+        break;
+      }
+      launchOnce();
+      break;
+    }
     case "nav": {
       event.preventDefault();
       rememberTrigger(actionEl);
@@ -1284,6 +1364,83 @@ function wireEvents(): void {
   window.addEventListener("resize", () => {
     if (state.panel) syncInset();
   });
+
+  // --- Mobile first-person touch controls ---------------------------------
+  // Left joystick → movement axes; dragging the scene looks around; the
+  // right-hand buttons jump / crouch (toggle) / cycle mode / fire (hold = auto).
+  const stick = root.querySelector<HTMLElement>('[data-ref="fpStick"]');
+  const knob = root.querySelector<HTMLElement>('[data-ref="fpKnob"]');
+  if (stick && knob) {
+    let stickPointer: number | null = null;
+    const applyStick = (ev: PointerEvent) => {
+      const rect = stick.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const max = rect.width * 0.32;
+      let dx = ev.clientX - cx;
+      let dy = ev.clientY - cy;
+      const len = Math.hypot(dx, dy);
+      if (len > max) {
+        dx = (dx / len) * max;
+        dy = (dy / len) * max;
+      }
+      knob.style.transform = `translate(-50%, -50%) translate(${dx}px, ${dy}px)`;
+      callScene("setTouchMove", -dy / max, dx / max);
+    };
+    const endStick = () => {
+      if (stickPointer === null) return;
+      stickPointer = null;
+      knob.style.transform = "translate(-50%, -50%)";
+      callScene("setTouchMove", 0, 0);
+    };
+    stick.addEventListener("pointerdown", (ev) => {
+      if (!state.fp) return;
+      ev.preventDefault();
+      stickPointer = ev.pointerId;
+      try {
+        stick.setPointerCapture(ev.pointerId);
+      } catch {
+        /* noop */
+      }
+      applyStick(ev);
+    });
+    stick.addEventListener("pointermove", (ev) => {
+      if (stickPointer !== ev.pointerId) return;
+      ev.preventDefault();
+      applyStick(ev);
+    });
+    stick.addEventListener("pointerup", endStick);
+    stick.addEventListener("pointercancel", endStick);
+    stick.addEventListener("lostpointercapture", endStick);
+  }
+  const fireBtn = root.querySelector<HTMLButtonElement>('[data-ref="fpFireBtn"]');
+  if (fireBtn) {
+    let holdDelay = 0;
+    let holdInterval = 0;
+    const stopHold = () => {
+      window.clearTimeout(holdDelay);
+      window.clearInterval(holdInterval);
+      holdDelay = 0;
+      holdInterval = 0;
+    };
+    fireBtn.addEventListener("pointerdown", (ev) => {
+      if (!state.fp) return;
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      suppressFireClick = false;
+      stopHold();
+      holdDelay = window.setTimeout(() => {
+        suppressFireClick = true;
+        launchOnce();
+        holdInterval = window.setInterval(() => launchOnce(), 550);
+      }, 420);
+    });
+    fireBtn.addEventListener("pointerup", stopHold);
+    fireBtn.addEventListener("pointercancel", stopHold);
+    fireBtn.addEventListener("lostpointercapture", stopHold);
+    fireBtn.addEventListener("pointerleave", () => {
+      if (holdInterval) stopHold();
+    });
+  }
 }
 
 function initStateFromLocation(): void {

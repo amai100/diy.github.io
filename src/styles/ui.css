@@ -3788,15 +3788,202 @@ body.is-fp .ui-toast {
 
 @media (max-width: 899px) {
   .hero__cta-fp {
-    display: none;
-  }
-
-  .hero__cta-about {
     display: inline-flex;
   }
 
-  .fp-hud {
-    display: none !important;
+  .hero__cta-about {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Touch first-person controls (phones + coarse pointers)
+   -------------------------------------------------------------------------- */
+
+.fp-touch {
+  display: none;
+}
+
+.fp-touch__exit {
+  position: fixed;
+  top: calc(72px + env(safe-area-inset-top, 0px));
+  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgba(242, 177, 95, 0.55);
+  border-radius: 10px;
+  background: rgba(15, 12, 9, 0.78);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(9px);
+  color: var(--amber);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fp-touch__exit .icon {
+  width: 12px;
+  height: 12px;
+}
+
+.fp-touch__exit:active {
+  background: rgba(242, 177, 95, 0.24);
+}
+
+.fp-stick {
+  position: fixed;
+  left: 18px;
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 116px;
+  height: 116px;
+  border: 1px solid rgba(242, 177, 95, 0.34);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(22, 17, 12, 0.5), rgba(12, 9, 7, 0.78));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(9px);
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.fp-stick__ring {
+  position: absolute;
+  inset: 16px;
+  border: 1px dashed rgba(241, 231, 213, 0.24);
+  border-radius: 50%;
+}
+
+.fp-stick__knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ffd09a, #f2b15f 62%, #c8863a);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: translate(-50%, -50%);
+}
+
+.fp-stick__label {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  color: rgba(241, 231, 213, 0.58);
+  white-space: nowrap;
+}
+
+.fp-touch__actions {
+  position: fixed;
+  right: 16px;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.fp-touch__count {
+  padding: 3px 8px;
+  border: 1px solid rgba(242, 177, 95, 0.3);
+  border-radius: 99px;
+  background: rgba(12, 9, 7, 0.72);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--amber);
+  white-space: nowrap;
+}
+
+.fp-touch__row {
+  display: flex;
+  gap: 8px;
+}
+
+.fp-tbtn {
+  min-width: 56px;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid rgba(241, 231, 213, 0.26);
+  border-radius: 12px;
+  background: rgba(15, 12, 9, 0.78);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(9px);
+  color: var(--paper);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s ease, transform 0.1s ease, color 0.15s ease;
+}
+
+.fp-tbtn:active {
+  transform: scale(0.96);
+  background: rgba(242, 177, 95, 0.26);
+}
+
+.fp-tbtn.is-active,
+.fp-tbtn[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #1a120c;
+}
+
+.fp-tbtn--mode {
+  min-width: 136px;
+  height: 38px;
+  font-size: 12px;
+}
+
+.fp-tbtn--fire {
+  min-width: 64px;
+  border-color: var(--orange);
+  background: var(--orange);
+  color: #1a120c;
+  font-weight: 700;
+}
+
+.fp-tbtn--fire:active {
+  background: #ffc27a;
+}
+
+@media (max-width: 899px), (pointer: coarse) {
+  body.is-fp {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body.is-fp canvas {
+    touch-action: none;
+  }
+
+  body.is-fp .fp-hud__bar,
+  body.is-fp .fp-hud__launcher {
+    display: none;
+  }
+
+  body.is-fp .fp-touch {
+    display: block;
+  }
+
+  body.is-fp .ui-toast {
+    bottom: calc(158px + env(safe-area-inset-bottom, 0px));
   }
 }
 

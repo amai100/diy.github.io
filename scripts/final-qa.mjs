@@ -481,6 +481,63 @@ for (const [w, h, tag] of [
   await shot(page, "mobile-05-contact");
   const contactText = await page.locator("#drawer").innerText();
   check("mobile contact has email + QR", contactText.includes("1323280131@qq.com") && (await page.locator('[data-action="qr-open"]').count()) === 1);
+
+  // mobile first-person: hero CTA, touch joystick, jump/crouch/mode/fire, exit
+  await page.locator('[data-ref="drawerClose"]').click();
+  await page.waitForTimeout(1100);
+  const mHero = await page.evaluate(() => ({
+    fp: getComputedStyle(document.querySelector(".hero__cta-fp")).display,
+    about: getComputedStyle(document.querySelector(".hero__cta-about")).display,
+  }));
+  check("mobile: hero offers first-person entry", mHero.fp !== "none" && mHero.about === "none", JSON.stringify(mHero));
+  await page.locator('[data-action="fp-enter"]').click();
+  await page.waitForTimeout(1100);
+  const mFp = await page.evaluate(() => ({
+    fp: window.__workshopDebug.firstPerson,
+    body: document.body.classList.contains("is-fp"),
+    touch: getComputedStyle(document.querySelector(".fp-touch")).display,
+    bar: getComputedStyle(document.querySelector(".fp-hud__bar")).display,
+    exit: getComputedStyle(document.querySelector(".fp-touch__exit")).display,
+  }));
+  check("mobile: enters FP with joystick + buttons (keyboard bar hidden)", mFp.fp && mFp.body && mFp.touch !== "none" && mFp.bar === "none" && mFp.exit !== "none", JSON.stringify(mFp));
+  const mStick = await page.locator('[data-ref="fpStick"]').boundingBox();
+  const mBefore = await page.evaluate(() => window.__workshopDebug.camera.position.toArray().map((v) => +v.toFixed(2)));
+  await page.mouse.move(mStick.x + mStick.width / 2, mStick.y + mStick.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(mStick.x + mStick.width / 2, mStick.y + mStick.height / 2 - 42, { steps: 5 });
+  await page.waitForTimeout(850);
+  await page.mouse.up();
+  await page.waitForTimeout(250);
+  const mAfter = await page.evaluate(() => window.__workshopDebug.camera.position.toArray().map((v) => +v.toFixed(2)));
+  check("mobile: joystick walks forward", Math.hypot(mAfter[0] - mBefore[0], mAfter[2] - mBefore[2]) > 0.4, JSON.stringify({ before: mBefore, after: mAfter }));
+  await page.locator('[data-ref="fpCrouchBtn"]').click();
+  await page.waitForTimeout(650);
+  const mCrouch = await page.evaluate(() => +window.__workshopDebug.camera.position.y.toFixed(2));
+  await page.locator('[data-ref="fpCrouchBtn"]').click();
+  await page.waitForTimeout(650);
+  const mStand = await page.evaluate(() => +window.__workshopDebug.camera.position.y.toFixed(2));
+  check("mobile: crouch toggle lowers/raises the eye", mCrouch < 1.12 && mStand > 1.5, JSON.stringify({ mCrouch, mStand }));
+  const mMode0 = await page.locator("[data-fp-mode-label]").innerText();
+  await page.locator('[data-ref="fpModeBtn"]').click();
+  await page.waitForTimeout(350);
+  const mMode1 = await page.locator("[data-fp-mode-label]").innerText();
+  const mFireBefore = await page.evaluate(() => window.__workshopDebug.launchCount);
+  await page.locator('[data-ref="fpFireBtn"]').click();
+  await page.waitForTimeout(450);
+  const mFire = await page.evaluate(() => ({ n: window.__workshopDebug.launchCount, txt: document.querySelector(".fp-touch__count")?.textContent ?? "" }));
+  check("mobile: mode button + fire button work", mMode0 !== mMode1 && mFire.n === mFireBefore + 1 && mFire.txt.includes(`${mFire.n} 球`), JSON.stringify({ mMode0, mMode1, mFireBefore, mFire }));
+  await page.locator('[data-action="fp-jump"]').click();
+  await page.waitForTimeout(330);
+  const mJump = await page.evaluate(() => +window.__workshopDebug.camera.position.y.toFixed(2));
+  check("mobile: jump button hops", mJump > 2.1, `y=${mJump}`);
+  await page.locator(".fp-touch__exit").click();
+  await page.waitForTimeout(1100);
+  const mExit = await page.evaluate(() => ({
+    fp: window.__workshopDebug.firstPerson,
+    body: document.body.classList.contains("is-fp"),
+    hero: !document.querySelector(".hero").classList.contains("is-hidden"),
+  }));
+  check("mobile: exit button returns to the 3D overview", !mExit.fp && !mExit.body && mExit.hero, JSON.stringify(mExit));
   check("mobile run: zero console errors/warnings", logs.length === 0, logs.slice(0, 4).join(" | "));
   await ctx.close();
 }
