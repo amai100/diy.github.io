@@ -14,7 +14,7 @@
 | --- | --- |
 | ![机头结构](docs/screenshots/13-launcher-mechanism.png) | ![球路对比](docs/screenshots/21-modes-compare.jpg) |
 
-> 当前状态：本地完整可运行；GitHub 目标仓库 `amai100/diy.github.io`，旧 `main` 已备份到远端 `backup/legacy-jekyll`；新站推送待补 `workflow` 权限（详见 §5）。旧自定义域名 `diyjqrgf.bbroot.com` 保留在 `public/CNAME`。
+> 当前状态：**已上线** —— 源码在 `amai100/diy.github.io` 的 `main`（与本地一致），GitHub Actions 自动构建部署；线上入口 https://amai100.github.io/diy.github.io/（跳到 http://diyjqrgf.bbroot.com/）。旧站备份在 `backup/legacy-jekyll`。旧自定义域名 `diyjqrgf.bbroot.com` 保留在 `public/CNAME`。
 
 ---
 
@@ -100,7 +100,7 @@ site/
 - push 到 `main`（或手动 `workflow_dispatch`）→ `npm ci && npm run build` → 上传 `dist/` → 部署 Pages；`base: "./"`，用户页/项目页都适用。
 - 目标仓库：`https://github.com/amai100/diy.github.io`。旧 `main`（Jekyll 旧站）已备份到远端分支 **`backup/legacy-jekyll`**；新站覆盖 `main` 时用 `git push --force-with-lease origin main`。
 - 自定义域名：旧站 `CNAME` 为 `diyjqrgf.bbroot.com`，已放入 `public/CNAME`；旧站 canonical/og:url 为 `http://diyjqrgf.bbroot.com/`，新站已对齐（`src/data/site.ts` 的 `brand.url`、`index.html` 的 canonical / og:url / og:image）。若以后启用 HTTPS 或换域名，再统一改这三处。
-- **推送当前受阻**：本机保存的 GitHub 凭据只有 `repo` 权限，无法创建/更新 `.github/workflows/deploy.yml`（GitHub 要求 `workflow` scope）；SSH 22 端口被网络拒绝、443 端口本机公钥未授权。给 token 加 `workflow` 权限或添加本机 SSH 公钥后即可推送（命令见工作区根目录 `README.md`）。旧站备份分支已成功推送。
+- **已部署**：通过 SSH 443（`ssh://git@ssh.github.com:443/amai100/diy.github.io.git`，本地公钥已加入 GitHub）强制推送 `main`（`5df887d`）；Actions run `51998437717` 构建部署成功；线上资源哈希与本地一致。旧站备份分支 `backup/legacy-jekyll` 保留；临时分支 `gh-pages` / `v2-source` 已清理。
 - 旧 `robots.txt`、站点验证文件、备案号等未迁移；ICP / 公安备案号在 `site.ts` 的 `brand.legal` 中留空，有值再显示，不编造。
 - 若不想用 Actions，也可以 `npm run build` 后把 `dist/` 的内容直接发到 Pages 分支（需保证 `.nojekyll` 一起发）。
 
@@ -121,9 +121,10 @@ site/
 
 ## 8. 待确认 / 已知项
 
-- [x] 推送目标：`amai100/diy.github.io`；旧站已备份到 `backup/legacy-jekyll`，新站覆盖 `main`（待补 `workflow` 权限 / SSH 公钥后执行）。
+- [x] 推送目标：`amai100/diy.github.io`；旧站备份在 `backup/legacy-jekyll`；新站已覆盖 `main` 并部署上线。
 - [x] 域名 / `CNAME`：沿用旧站 `diyjqrgf.bbroot.com`（`public/CNAME`），canonical / `og:url` 对齐为 `http://diyjqrgf.bbroot.com/`。
 - [ ] ICP 备案号、公安备案号（原站是占位符，现留空）。
+- [ ] 自定义域名 HTTPS 证书（`https://diyjqrgf.bbroot.com/` 当前握手失败，HTTP 正常；旧站同样问题，需在 Pages 设置/DNS 处理）。
 - [ ] 手机端是否也要第一人称（目前仅桌面；手机用全景 + 抽屉 + 热点）。若需要，可加虚拟摇杆 / 触摸视角。
 - [ ] 第一人称目前是「拖动环视」，没有锁定鼠标；如果需要更像 FPS 的鼠标锁定 + E 交互，可下一步加。
 - [ ] 微信/QQ 群二维码沿用原站图片；过期后在 `site.ts` 的 `community.qr` 替换。

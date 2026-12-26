@@ -435,4 +435,4 @@
 ### 14.7 本地整理与仓库准备
 - 顶层整理为 `site/`（源码，唯一推送对象）、`deliverables/`（交付物）、`archive/`（旧站 + 参考 + Sculta 工具）三分；`需求.txt` 已按用户要求删除。
 - `site/`：移除未使用的旧图（`pingpong-panel.webp`、`platform-*.webp`）；精选 5 张效果图入 `docs/screenshots/` 供 README 展示；`public/CNAME` 保留旧站域名 `diyjqrgf.bbroot.com`；canonical/og 对齐为 `http://diyjqrgf.bbroot.com/`。
-- 远端：旧 `main` 备份到 `backup/legacy-jekyll`；新站 `main` 推送待补 `workflow` 权限（token 仅 `repo`）或 SSH 公钥。
+- 远端：旧 `main` 备份到 `backup/legacy-jekyll`；新站已通过 SSH 443 强制推送 `main`（`5df887d`），Actions run `51998437717` 成功部署；临时 `gh-pages`/`v2-source` 分支已清理。线上资源哈希与本地一致（`index-BNYRyzyu.css` / `index-CJN4Tsz2.js`）。
