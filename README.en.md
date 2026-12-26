@@ -18,7 +18,7 @@ A walk-in 3D night maker workshop: click objects in the room to flip through the
 
 ![Mobile first-person: joystick on the left, mode / jump / crouch / fire on the right, exit top-right](docs/screenshots/24-mobile-first-person.png)
 
-> Status: **live** — source on `amai100/diy.github.io` `main` (matches local), built and deployed by GitHub Actions. Public URL: https://amai100.github.io/diy.github.io/ → http://diyjqrgf.bbroot.com/ . The legacy site is preserved on branch `backup/legacy-jekyll`; the old custom domain is kept in `public/CNAME`.
+> Status: **live** — source on `amai100/diy.github.io` `main` (matches local), built and deployed by GitHub Actions. Public URL: [https://amai100.github.io/diy.github.io/](https://amai100.github.io/diy.github.io/) → [http://diyjqrgf.bbroot.com/](http://diyjqrgf.bbroot.com/). The legacy site is preserved on branch `backup/legacy-jekyll`; the old custom domain is kept in `public/CNAME`.
 
 ---
 

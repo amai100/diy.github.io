@@ -18,7 +18,7 @@
 
 ![手机第一人称：左下摇杆、右下模式/跳/蹲/发球、右上回全景](docs/screenshots/24-mobile-first-person.png)
 
-> 当前状态：**已上线** —— 源码在 `amai100/diy.github.io` 的 `main`（与本地一致），GitHub Actions 自动构建部署；线上入口 https://amai100.github.io/diy.github.io/（跳到 http://diyjqrgf.bbroot.com/）。旧站备份在 `backup/legacy-jekyll`。旧自定义域名 `diyjqrgf.bbroot.com` 保留在 `public/CNAME`。
+> 当前状态：**已上线** —— 源码在 `amai100/diy.github.io` 的 `main`（与本地一致），GitHub Actions 自动构建部署。线上入口：[https://amai100.github.io/diy.github.io/](https://amai100.github.io/diy.github.io/)（会跳转到 [http://diyjqrgf.bbroot.com/](http://diyjqrgf.bbroot.com/)）。旧站备份在 `backup/legacy-jekyll`；旧自定义域名保留在 `public/CNAME`。
 
 ---
 
