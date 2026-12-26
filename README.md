@@ -1,0 +1,114 @@
+# DIY机器人工房 · 网站
+
+把想法，做成会动的机器。
+
+一个可走进去的 3D 夜间创客工房：点房间里的物件翻档案，也可以切到第一人称，用 WASD 在屋里走一圈、空格跳起来看高架，顺手在发球机控制台上试发上旋 / 下旋 / 直球。
+
+> 当前状态：本地完整可运行；尚未推送到 GitHub。推送目标、正式域名、ICP / 公安备案号待确认（见文末）。
+
+---
+
+## 1. 本地运行
+
+环境：Node.js ≥ 20（开发时用的 v24），npm（没有用 pnpm）。
+
+```bash
+cd site
+npm install
+npm run dev        # 开发：http://127.0.0.1:4188/
+npm run build      # 类型检查 + Vite 构建到 dist/
+npm run preview    # 构建产物预览：http://127.0.0.1:4188/
+```
+
+`vite.config.ts` 里 `base: "./"`，`build.outDir: "dist"`；`npm run dev/preview` 固定 4188 端口。
+最终交付以 `npm run preview`（稳定构建产物）为准。
+
+## 2. 主要功能
+
+- **3D 工房剖面**：左侧洞洞板 / 高架 / 收音机、后墙长工作台（电烙铁、示波器、显示器）、右侧 3D 打印机与滚动试验台（发球机 + Sculta 机械臂）、窗边夜色与实时时钟；六个可点的地点。
+- **第一人称漫游**（桌面端 ≥ 900px）：首页橙色主按钮「走进工房 · 第一人称」或顶部「回全景」旁进入。
+  - `W A S D` / 方向键：走动；`Shift`：快走；`Space`：跳跃（跳起来能看高架顶层、洞洞板上排、招牌）。
+  - 按住鼠标左键拖动：环视；`Esc`：回到全景。
+  - 点击场景里的物件或悬浮标签：打开对应档案；顶部导航仍然可用。
+  - 碰撞体只挡真实家具（工作台、货架、打印机台、试验台），踢脚线/接球区/前后空地都能走进去； stools、纸箱等小物件不设空气墙。
+- **发球机三模式**（第一人称里可直接玩）：
+  - 顺序为 **上旋 → 直球 → 下旋**（直球居中）：`1` 上旋 / `2` 直球 / `3` 下旋，`Q` / `E` 循环，`F` 试发；**长按 `F` 连发**（约每 0.55s 一发，松开即停）。
+  - 3D 控制台是游戏手柄式布局：十字方向键 `↑↓` 调俯仰、`←→` 调左右（每次约 6°，左右可 360° 连续转），旁边是 `MODE ▲/▼` 和凸起的 `FIRE` 大键。第一人称键盘对应：`I` 抬头 / `K` 低头、`J` 右转 / `L` 左转（按操作手感校正），也可以直接点控制台按键。
+  - 俯仰范围 −25°（抬头）… +18°（低头）；左右转台**无限制连续旋转**（可转满 360°，HUD 按 −180°…+180° 归一显示）；**手动调到哪里就停在哪里，不自动回正**；切换上旋/直球/下旋不会动机头/转台。球按炮管当前实际方向出射；转到侧面/后面就朝那边飞，不再自动瞄回接球区。
+  - **出球轨迹（按用户要求重做）**：三种模式都从圆形炮口**水平**出射（vy = 0），先直飞约 0.18s：直球保持水平、飞出工房前缘；上旋随后逐渐向上弯、下旋随后逐渐向下弯，两条弧线关于直球线对称；不强行让它们落在同一个点。球飞出开放前缘后由场景清理（不弹空气墙）。
+  - 这是按“上旋=向上、下旋=向下”的命名做的**风格化自旋弧线**，不是真实马格努斯效应方向；直球/上旋不需要展示落地，下旋在近前缘下压。
+  - 切换模式时：机头/转台固定不动（换模式只是摩擦轮转速差/自旋不同）；摩擦轮短暂差速转动，屏幕/面板/HUD 同步高亮；俯仰/左右只由 PITCH / YAW 键控制，保持当前角度，不穿模。
+  - 控制台小屏只高亮当前模式，和档案面板、第一人称 HUD 同步；发球计数跨两种入口累计。
+- **作品档案**：001 乒乓球发球机（持续迭代）、002 4G + GPS 防丢定位器（已开源 · V1.0，实物照 + B 站两个视频 + 嘉立创开源工程）、003 UWB、004 二代发球机、005 定位器 V2（基站 + WiFi / 低功耗 / 电子围栏 / OTA）。
+- **其它细节**：加载幕官方圆形 LOGO；顶部一套导航（工房 / 作品 / 发球机 / 资料 / 联络）取代旧底部栏；墙上时钟使用访客本地时间实时走动；3D 打印机耗材线绑定移动中的打印头；窗户/墙缝封边；分享图 `og-cover.jpg` 与 WebGL 降级图 `fallback-room.jpg`；`prefers-reduced-motion`；键盘焦点与 `Esc` 返回。
+- **手机端**（< 900px）：保留全景 + 六区抽屉 + 顶部「目录」；第一人称按钮仅桌面显示，手机仍可点热点、翻档案、发球、看 002 实物照。
+
+## 3. 怎么加 / 改项目
+
+唯一事实源：`src/data/site.ts`。
+
+- 加新项目：在 `projects` 末尾追加一项，`index` 顺延；`kind: "released"` 进「已发布」，`"wip"` 进「在研」；填 `title` / `summary` / `description` / `tags` / `specs` / `links` / `note`。
+- 项目实物照：把图放到 `public/assets/img/projects/<slug>.jpg`，在项目里加 `cover: "assets/img/projects/<slug>.jpg"`、`coverAlt`、可选 `coverCaption`（档案卡与详情页会自动贴成纸边相片）。
+- 改 3D 显示器里的项目清单：`src/scene/textures.ts` 的 `archiveScreenTexture()`（当前列出 001–004）。
+- 改文字 / 链接 / 社群 / 原则 / 方向：都在 `src/data/site.ts`；`docs/content-audit.md` 记录了原站每条信息的迁移去向。
+- 发球机数值：`src/scene/launch.ts` 的 `MODE_SPECS`（水平初速、直飞时长、弯曲线加速度、摩擦轮差速、自旋）；几何与碰撞在 `src/scene/workshop.ts` 的 `FP_OBSTACLES`；机头结构在 `src/scene/props/rightBench.ts`。
+- 加照片后建议再跑一次分享图：`python scripts/make-share.py`（需先由 `make-share-raw.mjs` 生成 raw 图）。
+
+## 4. 目录结构
+
+```
+site/
+  index.html              入口 + 加载幕 + 无 JS 兜底
+  src/
+    main.ts               UI 状态机、事件、场景桥接
+    data/site.ts          全部内容（唯一事实源）
+    ui/                   topbar / hero / 抽屉 / 菜单 / 图标 / HTML 工具
+    styles/               tokens / base / scene / ui
+    scene/                渲染器、相机、后处理、房间、工作台、左右墙、发球物理、音频
+      props/              leftWall.ts / rightBench.ts / rightBench-aux.ts
+      launch.ts           发球（三模式）、球、机头气浪、接球区
+      workshop.ts         渲染循环、第一人称、碰撞、可点物件、调试钩子
+    data/types.ts         内容类型
+  public/
+    assets/img/           LOGO（logo.webp / logo-mark-192.webp）、项目照片、OG、降级图、蓝图
+    assets/brand/seal.svg 次级红印（辅助归档章）
+    models/desk-robot-arm.glb
+  scripts/                最终 QA、截图、录屏、分享图脚本
+  docs/                   DESIGN.md / content-audit.md / forma-usage.md
+  .github/workflows/deploy.yml   GitHub Pages 自动构建部署
+```
+
+## 5. 部署到 GitHub Pages
+
+仓库里已经准备好 `.github/workflows/deploy.yml`：
+
+- push 到 `main`（或手动 `workflow_dispatch`）→ `npm ci && npm run build` → 上传 `dist/` → 部署 Pages。
+- 目标仓库默认指向 `https://github.com/amai100/diy.github.io`（旧站仓库，之后确认再推）；项目页/用户页都适用，因为 `base: "./"`。
+- 旧站若使用自定义域名（原 `CNAME` 为 `diyjqrgf.bbroot.com`），需要把 `CNAME` 放到 `public/CNAME` 并在仓库 Pages 设置里保留自定义域名；同时同步改 `src/data/site.ts` 的 `brand.url`、`index.html` / `site.webmanifest` 的 canonical 与 `og:url`。目前没有写入 CNAME，等确认。
+- 旧站 `robots.txt`、原站点验证文件、备案号等未迁移；ICP / 公安备案号在 `site.ts` 的 `brand.legal` 中留空，有值再显示，不编造。
+- 若不想用 Actions，也可以 `npm run build` 后把 `dist/` 的内容直接发到 Pages 分支（需保证 `.nojekyll` 一起发）。
+
+## 6. 素材与署名
+
+- 官方 LOGO：用户提供（蓝色机器人实验室圆标），现在仍在全平台使用；UI 使用透明底 `logo-mark-192.webp`，避免圆形裁切出现黑圈。
+- 红印「工房」：本站辅助归档章，不替代主 LOGO。
+- 002 定位器实物照：来自用户自己的嘉立创开源工程主图（`oshwhub.com/amai100/ding-wei-qi-xiang-mu-v1-0`），已转成站内 JPEG，不依赖外链（CC BY-NC-SA 4.0）。
+- Sculta 0.4.6（用户提供的 `forma/` 目录）：生成机械臂 GLB、蓝图与验证图；说明见 `docs/forma-usage.md`。
+- 字体：优先系统 Noto Serif/Sans SC、IBM Plex Mono，缺失时回退到 Songti / 微软雅黑 / Consolas；未打包字体文件。
+- 旧乒乓球发球机图片、旧平台 logo 图、旧 AI 风格概念图均未在站内使用。
+
+## 7. 测试与验收
+
+- `node scripts/final-qa.mjs`：59 项自动检查（桌面全流程、1280/1024/768、390 手机、第一人称与跳跃/发球、002 照片与链接、WebGL 降级、reduced-motion、console 零报错）。报告写到 `deliverables/qa/qa-report.json`。
+- 人工验收截图和视频在 `deliverables/`（不在站点仓库内）。
+- 本地调试钩子：`window.__workshopDebug`（相机、第一人称、模式、计数、暂停等）与 `window.__workshopUi`（仅开发模式）。
+
+## 8. 待确认 / 已知项
+
+- [ ] 是否推送到 `amai100/diy.github.io`，还是新仓库；保留旧站历史还是 force 覆盖。
+- [ ] 正式域名 / `CNAME`、canonical / `og:url` 是否继续用 `https://amai100.github.io/diy.github.io/`。
+- [ ] ICP 备案号、公安备案号（原站是占位符，现留空）。
+- [ ] 手机端是否也要第一人称（目前仅桌面；手机用全景 + 抽屉 + 热点）。若需要，可加虚拟摇杆 / 触摸视角。
+- [ ] 第一人称目前是「拖动环视」，没有锁定鼠标；如果需要更像 FPS 的鼠标锁定 + E 交互，可下一步加。
+- [ ] 微信/QQ 群二维码沿用原站图片；过期后在 `site.ts` 的 `community.qr` 替换。
+- 已知非阻塞：主 JS 约 860 KB（Three.js 未拆包）；系统字体在不同系统下字形略有差别；较老集成显卡上后处理可能掉帧。

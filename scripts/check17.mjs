@@ -1,0 +1,25 @@
+﻿import { chromium } from 'playwright-core';
+import { mkdirSync } from 'node:fs';
+const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-angle=d3d11','--enable-gpu','--ignore-gpu-blocklist'] });
+const out = '../deliverables/screenshots/check17'; mkdirSync(out, { recursive: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const logs = []; page.on('console', m => { if (['error','warning'].includes(m.type())) logs.push(`[${m.type()}] ${m.text()}`); }); page.on('pageerror', e => logs.push('[pageerror] ' + e.message));
+await page.goto('http://127.0.0.1:4190/', { waitUntil: 'load' });
+await page.waitForFunction(() => document.getElementById('loader')?.hidden, { timeout: 30000 }).catch(() => {});
+await page.waitForTimeout(3400);
+await page.locator('[data-action="fp-enter"]').click(); await page.waitForTimeout(900);
+await page.evaluate(() => window.__workshopDebug.setFirstPersonView([4.28, 0, 2.15], 0, -0.35)); await page.waitForTimeout(500);
+await page.screenshot({ path: `${out}/console-dpad.png` });
+await page.keyboard.down('j'); await page.waitForTimeout(420); await page.keyboard.up('j'); await page.waitForTimeout(550);
+const yj = await page.evaluate(() => ({ yaw: window.__workshopDebug.yaw, hud: document.querySelector('[data-fp-yaw]')?.textContent }));
+await page.keyboard.down('l'); await page.waitForTimeout(460); await page.keyboard.up('l'); await page.waitForTimeout(550);
+const yl = await page.evaluate(() => ({ yaw: window.__workshopDebug.yaw, hud: document.querySelector('[data-fp-yaw]')?.textContent }));
+console.log('J then L', JSON.stringify({ yj, yl }));
+// hold F for ~2.2 s
+const before = await page.evaluate(() => window.__workshopDebug.launchCount);
+await page.keyboard.down('f'); await page.waitForTimeout(2200); await page.keyboard.up('f'); await page.waitForTimeout(300);
+const after = await page.evaluate(() => ({ count: window.__workshopDebug.launchCount, hud: document.querySelector('[data-fp-launch-count]')?.textContent }));
+console.log('hold F', JSON.stringify({ before, after }));
+await page.screenshot({ path: `${out}/auto-fire.png` });
+console.log('logs:', logs.join(' | ') || 'none');
+await browser.close();

@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Reset, document shell, loader, fallback, noscript
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--on-dark);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+body.is-loading {
+  cursor: progress;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure,
+blockquote,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-dark);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Root UI layer: sits above the 3D stage but only interactive bits catch pointers. */
+#ui-root {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+#ui-root a,
+#ui-root button,
+#ui-root [data-action] {
+  pointer-events: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Loader — a sheet of paper over the dark room, lifted once the first frame is lit.
+   (Critical inline styles in index.html avoid a flash before CSS loads.)
+   ========================================================================== */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px;
+  background:
+    var(--grain),
+    radial-gradient(90% 70% at 50% 42%, #f8f1e3 0%, #f1e7d5 55%, #e6d8c0 100%);
+  background-size: 180px 180px, auto;
+  background-blend-mode: multiply, normal;
+  color: var(--ink-on-paper);
+  text-align: center;
+  transition: opacity 620ms var(--ease-soft), visibility 0s linear 620ms;
+}
+
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader__logo {
+  flex: none;
+  width: 80px;
+  height: 80px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: hidden;
+  filter: drop-shadow(0 12px 24px rgba(39, 31, 23, 0.2));
+  animation: loader-seal 5.2s ease-in-out infinite;
+}
+
+.loader__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.loader__title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+}
+
+.loader__sub {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.28em;
+  color: var(--ink-on-paper-faint);
+}
+
+.loader__dots {
+  display: inline-flex;
+  gap: 7px;
+  margin-top: 2px;
+}
+
+.loader__dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--orange);
+  animation: loader-dot 1.2s ease-in-out infinite;
+}
+
+.loader__dots i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+
+.loader__dots i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+
+.loader__bar {
+  width: 168px;
+  height: 2px;
+  background: rgba(39, 31, 23, 0.16);
+  overflow: hidden;
+}
+
+.loader__bar span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--orange);
+  animation: loader-sweep 1.5s var(--ease-soft) infinite;
+}
+
+@keyframes loader-seal {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes loader-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes loader-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+/* ==========================================================================
+   Fallback still (when WebGL / scene failed). Injected into #stage by main.ts.
+   ========================================================================== */
+
+.stage-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(80% 70% at 62% 48%, #3a2c20 0%, #1d1712 58%, #0e0c0a 100%);
+}
+
+.stage-fallback__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(0.92) brightness(0.84);
+}
+
+.stage-fallback__note {
+  position: absolute;
+  top: calc(var(--topbar-h) + 14px);
+  left: 50%;
+  transform: translateX(-50%) rotate(-0.6deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 7px 12px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.22);
+  color: var(--ink-on-paper);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.stage-fallback__note::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  background: var(--red);
+}
+
+@media (max-width: 899px) {
+  .stage-fallback__note {
+    top: calc(var(--topbar-h) + 10px);
+    font-size: 9.5px;
+    white-space: normal;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .loader__bar span {
+    width: 100%;
+    transform: none;
+  }
+}

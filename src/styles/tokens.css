@@ -1,0 +1,87 @@
+/* ==========================================================================
+   DIY机器人工房 · design tokens
+   Night workshop + paper archive folder. Keep scene/palette.ts in sync.
+   ========================================================================== */
+
+:root {
+  /* Ink & paper */
+  --ink: #17130f;
+  --ink-2: #241c15;
+  --ink-3: #0d0b09;
+  --paper: #f1e7d5;
+  --paper-2: #e5d6bd;
+  --paper-3: #f8f2e6;
+  --paper-edge: #c8b28c;
+  --paper-deep: #d9c7a9;
+  --ink-on-paper: #271f17;
+  --ink-on-paper-soft: #58493a;
+  --ink-on-paper-faint: #8b7963;
+
+  /* Accents */
+  --amber: #f2b15f;
+  --orange: #d8612a;
+  --orange-bright: #e8763a;
+  --orange-deep: #b04a1d;
+  --red: #b33a2a;
+  --red-deep: #8d2a1e;
+  --teal: #3f8b82;
+  --teal-deep: #224d49;
+  --brass: #b68a4e;
+  --night: #0d1820;
+  --muted: #a89880;
+
+  /* Text on dark */
+  --on-dark: #f1e7d5;
+  --on-dark-soft: rgba(241, 231, 213, 0.76);
+  --on-dark-faint: rgba(241, 231, 213, 0.48);
+  --line-dark: rgba(241, 231, 213, 0.2);
+  --line-dark-soft: rgba(241, 231, 213, 0.1);
+
+  /* Text on paper */
+  --on-paper: #271f17;
+  --on-paper-soft: #58493a;
+  --on-paper-faint: #8b7963;
+  --line-paper: rgba(39, 31, 23, 0.22);
+  --line-paper-soft: rgba(39, 31, 23, 0.11);
+
+  /* Type */
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", "Consolas", "Courier New", monospace;
+  --font-hand: "LXGW WenKai", "Kaiti SC", "KaiTi", "STKaiti", "SimKai", cursive;
+
+  /* Layout */
+  --topbar-h: 78px;
+  --zonebar-h: 0px;
+  --drawer-w: clamp(420px, 38vw, 560px);
+  --drawer-gap: 20px;
+  --page-pad: clamp(20px, 4.2vw, 62px);
+  /* Mobile/tablet bottom sheet height — leaves the room visible above it. */
+  --mobile-drawer-h: 68dvh;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-panel: 460ms;
+
+  /* Paper grain (inline SVG turbulence, no external asset) */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+
+  /* Paper surface */
+  --paper-surface:
+    linear-gradient(152deg, rgba(255, 252, 244, 0.72) 0%, rgba(255, 252, 244, 0) 46%),
+    radial-gradient(120% 70% at 100% 0%, rgba(182, 138, 78, 0.16) 0%, transparent 62%),
+    repeating-linear-gradient(0deg, rgba(39, 31, 23, 0.024) 0 1px, transparent 1px 3px),
+    linear-gradient(158deg, #f5eddd 0%, #efe4d1 56%, #e9dcc6 100%);
+
+  --focus-dark: #f2b15f;
+  --focus-paper: #b04a1d;
+}
+
+@media (max-width: 899px) {
+  :root {
+    --topbar-h: 62px;
+  --zonebar-h: 0px;
+    --page-pad: 20px;
+  }
+}

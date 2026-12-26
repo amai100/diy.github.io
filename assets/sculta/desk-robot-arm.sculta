@@ -1,0 +1,269 @@
+# ============================================================================
+# DIY机器人工房 · 桌面机械臂 R-01  (desk-robot-arm)
+# ----------------------------------------------------------------------------
+# Sculta-Pipe source for the 3D workshop prop.  Model: Sculta 0.4.6 (WASM).
+#
+# Coordinate convention (authoring): Sculta is Z-up, metres.
+#   +Z = up, -Y = arm reach / "front", +X = right.
+# GLB export converts to glTF Y-up by [x, z, -y], so in the exported GLB:
+#   +Y = up, +Z = arm reach / front, +X = right.
+# Origin = centre of the base, base underside at y = 0.  Overall height 0.480 m,
+# base flange diameter 0.230 m, reach ~0.30 m in +Z (GLB).
+#
+# Scene graph: static base parts are root nodes; every moving part is parented
+# to the empty node "arm" (origin at the base centre). Rotating "arm" around
+# GLB +Y yaws the whole arm over the base. See site/docs/forma-usage.md for the
+# joint pivots (in GLB metres): shoulder (0, 0.175, 0), elbow (0, 0.435, -0.035),
+# wrist (0, 0.430, 0.170).
+#
+# Palette (DESIGN.md): safety orange #d8612a, cream #f1e7d5, deep steel #2b2f33,
+# brass #b68a4e, plus rubber black and a small teal status LED (#3f8b82).
+#
+# Build (from the workspace root):
+#   node forma/bin/sculta.mjs eval --strict --scene \
+#     --out site/public/models/desk-robot-arm.glb \
+#     --render deliverables/sculta-arm.png --view iso --size 1024 \
+#     --draw site/assets/sculta/desk-robot-arm.blueprint.native.svg \
+#     site/assets/sculta/desk-robot-arm.sculta
+#   node site/assets/sculta/build-blueprint.cjs     # native SVG -> wall poster SVG
+#   node site/assets/sculta/verify-glb.mjs          # Three.js GLTFLoader contract check
+# ============================================================================
+
+units("m")
+
+# ----------------------------------------------------------------------------
+# 1. STATIC BASE  (root nodes, z = 0 .. 0.114, centred on origin)
+# ----------------------------------------------------------------------------
+
+# Rubber isolation foot, z 0.000 .. 0.012  (base underside at z = 0 == GLB y = 0)
+base_foot = cyl(0.110, 0.012, z0=0.0, segs=64)
+  | smooth(angle=35)
+  | mat("rubber_black", color=(0.086, 0.086, 0.086), metallic=0.0, roughness=0.82)
+
+# Heavy deep-steel plinth flange, dia 0.230 m (the widest part of the model)
+base_flange = cyl(0.115, 0.018, z0=0.010, segs=64)
+  | smooth(angle=35)
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)
+
+# Cream enamel body, tapered drum z 0.028 .. 0.086
+base_body = cone(0.094, 0.086, 0.058, at=(0, 0, 0.057), segs=64)
+  | smooth(angle=35)
+  | mat("cream_enamel", color=(0.945, 0.906, 0.835), metallic=0.16, roughness=0.36)
+
+# Safety-orange waist band around the cream drum
+base_band = cyl(0.0905, 0.009, z0=0.063, segs=64)
+  | smooth(angle=35)
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+# Brass turntable bearing ring between base body and rotating turret
+turret_bearing = cyl(0.080, 0.006, z0=0.086, segs=64)
+  | smooth(angle=35)
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# Four brass hex bolts on the flange (r = 0.100 m, 45 deg pattern)
+_bolt = cyl(0.0075, 0.008, segs=6) | smooth(angle=30)
+base_bolts = _bolt
+  | move(0.07071, 0.07071, 0.031)
+  | add(_bolt, at=[(-0.07071, 0.07071, 0.031), (-0.07071, -0.07071, 0.031), (0.07071, -0.07071, 0.031)])
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# Front nameplate: deep-steel plaque + brass "R-01" text (faces GLB +Z)
+nameplate_plate = box(0.066, 0.005, 0.024)
+  | bevel(vertical, 0.002, segs=2)
+  | move(0, -0.0925, 0.050)
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)
+
+nameplate_text = text3d("R-01", height=0.016, depth=0.0025)
+  | rot(90, 0, 0)
+  | move(0, -0.0945, 0.050)
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# ----------------------------------------------------------------------------
+# 2. ROTATING ARM ASSEMBLY  (everything below is grouped under empty node "arm")
+# ----------------------------------------------------------------------------
+
+# Deep-steel turret, z 0.092 .. 0.114
+turret = cyl(0.076, 0.022, z0=0.092, segs=64)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)
+
+# Teal power LED on the front of the turret (emissive; GLB +Z face)
+status_led = cyl(0.0045, 0.008, axis=y, at=(0, -0.076, 0.102), segs=24)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("teal_status", color=(0.247, 0.545, 0.510), metallic=0.0, roughness=0.30,
+        emissive=(0.247, 0.545, 0.510), emissive_strength=2.2)
+
+# Safety-orange shoulder yoke: base plate + two ears flanking the shoulder drum
+_ear = box(0.022, 0.078, 0.070) | bevel(vertical, 0.008, segs=2)
+shoulder_yoke = box(0.130, 0.078, 0.014, at=(0, 0, 0.119))
+  | bevel(vertical, 0.006, segs=2)
+  | add(_ear, at=[(-0.052, 0, 0.158), (0.052, 0, 0.158)])
+  | smooth(angle=35)
+  | group("arm")
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+# Shoulder pivot drum (axis X, centre S = (0, 0, 0.175))
+shoulder_drum = cyl(0.045, 0.132, axis=x, at=(0, 0, 0.175), segs=48)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)
+
+# Brass axle caps at both ends of the shoulder drum
+_cap_s = cyl(0.030, 0.012, axis=x, segs=48) | smooth(angle=35)
+shoulder_caps = _cap_s
+  | move(-0.071, 0, 0.175)
+  | add(_cap_s, at=[(0.071, 0, 0.175)])
+  | group("arm")
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# ----------------------------------------------------------------------------
+# 3. UPPER ARM  (shoulder S = (0, 0, 0.175)  ->  elbow E = (0, 0.035, 0.435))
+#    Built along local Z, tilted in the YZ plane by rx = -7.666 deg, then moved
+#    to the S-E midpoint.  Three lightening holes pass through the X faces.
+# ----------------------------------------------------------------------------
+upper_arm = box(0.060, 0.048, 0.255)
+  | bevel(vertical, 0.016, segs=2)
+  | cut(cyl(0.012, 0.140, axis=x), at=[(0, 0, 0.070), (0, 0, 0.000), (0, 0, -0.070)])
+  | add(cyl(0.038, 0.070, axis=x), at=(0, 0, -0.1312))
+  | add(cyl(0.034, 0.070, axis=x), at=(0, 0, 0.1312))
+  | rot(-7.666, 0, 0)
+  | move(0, 0.0175, 0.305)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+# Orange accent band around the shoulder drum (between the yoke ears)
+shoulder_band = torus(0.0455, 0.0045, rot=(0, 90, 0), at=(0, 0, 0.175), segs=48)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+# Elbow pivot drum (axis X, centre E = (0, 0.035, 0.435))
+elbow_drum = cyl(0.040, 0.108, axis=x, at=(0, 0.035, 0.435), segs=48)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)
+
+# Brass axle caps at both ends of the elbow drum
+_cap_e = cyl(0.026, 0.012, axis=x, segs=48) | smooth(angle=35)
+elbow_caps = _cap_e
+  | move(-0.059, 0.035, 0.435)
+  | add(_cap_e, at=[(0.059, 0.035, 0.435)])
+  | group("arm")
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# Orange accent band around the elbow drum
+elbow_band = torus(0.0405, 0.0040, rot=(0, 90, 0), at=(0, 0.035, 0.435), segs=48)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+# ----------------------------------------------------------------------------
+# 4. FOREARM  (elbow E = (0, 0.035, 0.435)  ->  wrist W = (0, -0.170, 0.430))
+#    Local Z tilted by rx = 91.397 deg, moved to the E-W midpoint.
+#    Cream enamel link with two lightening holes.
+# ----------------------------------------------------------------------------
+forearm = box(0.056, 0.044, 0.205)
+  | bevel(vertical, 0.014, segs=2)
+  | cut(cyl(0.0105, 0.140, axis=x), at=[(0, 0, 0.042), (0, 0, -0.042)])
+  | add(cyl(0.033, 0.062, axis=x), at=(0, 0, -0.1025))
+  | add(cyl(0.026, 0.058, axis=x), at=(0, 0, 0.1025))
+  | rot(91.397, 0, 0)
+  | move(0, -0.0675, 0.4325)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("cream_enamel", color=(0.945, 0.906, 0.835), metallic=0.16, roughness=0.36)
+
+# ----------------------------------------------------------------------------
+# 5. WRIST + GRIPPER  (wrist W = (0, -0.170, 0.430), tool points toward -Y / GLB +Z)
+# ----------------------------------------------------------------------------
+wrist_drum = cyl(0.030, 0.080, axis=x, at=(0, -0.170, 0.430), segs=48)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)
+
+_cap_w = cyl(0.019, 0.010, axis=x, segs=48) | smooth(angle=35)
+wrist_caps = _cap_w
+  | move(-0.044, -0.170, 0.430)
+  | add(_cap_w, at=[(0.044, -0.170, 0.430)])
+  | group("arm")
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# Deep-steel wrist block carrying the gripper
+wrist_block = box(0.052, 0.050, 0.042)
+  | bevel(vertical, 0.008, segs=2)
+  | move(0, -0.192, 0.422)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)
+
+# Safety-orange gripper palm
+gripper_palm = box(0.092, 0.030, 0.040)
+  | bevel(vertical, 0.007, segs=2)
+  | move(0, -0.219, 0.418)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+# Two safety-orange fingers (separate nodes; ~50 mm gap at the pads)
+gripper_finger_l = box(0.022, 0.070, 0.028)
+  | bevel(vertical, 0.006, segs=2)
+  | move(-0.036, -0.264, 0.414)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+gripper_finger_r = box(0.022, 0.070, 0.028)
+  | bevel(vertical, 0.006, segs=2)
+  | move(0.036, -0.264, 0.414)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("safety_orange", color=(0.847, 0.380, 0.165), metallic=0.22, roughness=0.40)
+
+# Rubber gripper pads at the finger tips
+_pad = box(0.018, 0.014, 0.024) | bevel(vertical, 0.004, segs=2)
+gripper_tips = _pad
+  | move(-0.036, -0.291, 0.414)
+  | add(_pad, at=[(0.036, -0.291, 0.414)])
+  | smooth(angle=35)
+  | group("arm")
+  | mat("rubber_black", color=(0.086, 0.086, 0.086), metallic=0.0, roughness=0.82)
+
+# Brass pivot pins at the finger roots
+_pin = cyl(0.006, 0.028, axis=x, segs=24) | smooth(angle=30)
+gripper_pins = _pin
+  | move(-0.036, -0.234, 0.414)
+  | add(_pin, at=[(0.036, -0.234, 0.414)])
+  | group("arm")
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# The arm is holding a small brass gear (14T, module 0.0031 m, bore 6 mm)
+gripper_gear = gear(14, module=0.0031, h=0.008, bore=0.006)
+  | rot(90, 0, 0)
+  | move(0, -0.282, 0.414)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("brass", color=(0.714, 0.541, 0.306), metallic=0.95, roughness=0.28)
+
+# ----------------------------------------------------------------------------
+# 6. CABLE  (rubber tube from turret back, over the elbow, to the wrist block)
+# ----------------------------------------------------------------------------
+cable = tube([(-0.038, 0.048, 0.100), (-0.042, 0.060, 0.106), (-0.058, 0.086, 0.160),
+              (-0.052, 0.072, 0.235), (-0.040, 0.054, 0.300), (-0.038, 0.050, 0.350),
+              (-0.042, 0.070, 0.445), (-0.044, 0.038, 0.486), (-0.042, -0.045, 0.468),
+              (-0.039, -0.120, 0.462), (-0.034, -0.178, 0.446), (-0.030, -0.192, 0.438)],
+             r=0.006, segs=12)
+  | smooth(angle=35)
+  | group("arm")
+  | mat("rubber_black", color=(0.086, 0.086, 0.086), metallic=0.0, roughness=0.82)
+
+# Two deep-steel cable clips holding the cable to the arm
+_clip = box(0.020, 0.022, 0.014) | bevel(vertical, 0.004, segs=2)
+cable_clips = _clip
+  | move(-0.038, 0.048, 0.350)
+  | add(_clip, at=[(-0.038, -0.114, 0.460)])
+  | smooth(angle=35)
+  | group("arm")
+  | mat("deep_steel", color=(0.169, 0.184, 0.200), metallic=0.85, roughness=0.36)

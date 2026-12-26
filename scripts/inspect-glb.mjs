@@ -1,0 +1,10 @@
+﻿import fs from 'fs';
+const buf = fs.readFileSync('site/public/models/desk-robot-arm.glb');
+const jsonLen = buf.readUInt32LE(12);
+const json = JSON.parse(buf.subarray(20, 20 + jsonLen).toString('utf8'));
+console.log('nodes:', (json.nodes||[]).map(n=>n.name));
+console.log('materials:', (json.materials||[]).map(m=>m.name));
+console.log('meshes:', (json.meshes||[]).map(m=>m.name));
+const pos = (json.accessors||[]).filter(a=>a.type==='VEC3' && a.min && a.max);
+console.log('bounds samples:', pos.map(a=>({min:a.min,max:a.max})).slice(0,6));
+console.log('extensionsUsed:', json.extensionsUsed);

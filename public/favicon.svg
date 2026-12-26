@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2" y="2" width="60" height="60" rx="7" fill="#b33a2a"/>
+  <rect x="7" y="7" width="50" height="50" rx="3" fill="none" stroke="#f1e7d5" stroke-width="2" opacity="0.9"/>
+  <text x="32" y="45" text-anchor="middle" fill="#f1e7d5" font-family="'Noto Serif SC','STSong','SimSun',serif" font-weight="700" font-size="36">工</text>
+</svg>

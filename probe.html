@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>scene probe</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #0d0b09; overflow: hidden; }
+      #stage { position: fixed; inset: 0; }
+      #err { position: fixed; left: 12px; top: 12px; z-index: 10; color: #ffb3a3; font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; max-width: 90vw; }
+      #hud { position: fixed; right: 12px; bottom: 12px; z-index: 10; color: #d8c8ae; font: 11px/1.5 Consolas, monospace; background: rgba(0,0,0,.45); padding: 6px 9px; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <pre id="err"></pre>
+    <div id="hud">probe</div>
+    <script type="module" src="/scripts/probe.ts"></script>
+  </body>
+</html>
