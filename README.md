@@ -4,7 +4,17 @@
 
 一个可走进去的 3D 夜间创客工房：点房间里的物件翻档案，也可以切到第一人称，用 WASD 在屋里走一圈、空格跳起来看高架，顺手在发球机控制台上试发上旋 / 下旋 / 直球。
 
-> 当前状态：本地完整可运行；尚未推送到 GitHub。推送目标、正式域名、ICP / 公安备案号待确认（见文末）。
+![首屏：工房全景](docs/screenshots/01-hero.png)
+
+| 第一人称漫游 | 发球机档案 |
+| --- | --- |
+| ![第一人称](docs/screenshots/03-first-person.png) | ![发球机档案](docs/screenshots/09-launcher-panel.png) |
+
+| 机头结构 | 三模式球路对比 |
+| --- | --- |
+| ![机头结构](docs/screenshots/13-launcher-mechanism.png) | ![球路对比](docs/screenshots/21-modes-compare.jpg) |
+
+> 当前状态：本地完整可运行；GitHub 目标仓库 `amai100/diy.github.io`，旧 `main` 已备份到远端 `backup/legacy-jekyll`；新站推送待补 `workflow` 权限（详见 §5）。旧自定义域名 `diyjqrgf.bbroot.com` 保留在 `public/CNAME`。
 
 ---
 
@@ -75,18 +85,23 @@ site/
     assets/brand/seal.svg 次级红印（辅助归档章）
     models/desk-robot-arm.glb
   scripts/                最终 QA、截图、录屏、分享图脚本
-  docs/                   DESIGN.md / content-audit.md / forma-usage.md
+  docs/                   DESIGN.md / content-audit.md / forma-usage.md / screenshots/
+  public/CNAME            旧站自定义域名 diyjqrgf.bbroot.com（保留）
+  public/.nojekyll        Pages 静态文件直出标记
   .github/workflows/deploy.yml   GitHub Pages 自动构建部署
 ```
+
+> 本仓库只含 `site/`。同级 `../deliverables/`（效果图/视频/QA）、`../archive/`（旧站、参考资料、Sculta 工具）是本地交付与归档，不随仓库推送（README 截图已复制到 `docs/screenshots/`）。
 
 ## 5. 部署到 GitHub Pages
 
 仓库里已经准备好 `.github/workflows/deploy.yml`：
 
-- push 到 `main`（或手动 `workflow_dispatch`）→ `npm ci && npm run build` → 上传 `dist/` → 部署 Pages。
-- 目标仓库默认指向 `https://github.com/amai100/diy.github.io`（旧站仓库，之后确认再推）；项目页/用户页都适用，因为 `base: "./"`。
-- 旧站若使用自定义域名（原 `CNAME` 为 `diyjqrgf.bbroot.com`），需要把 `CNAME` 放到 `public/CNAME` 并在仓库 Pages 设置里保留自定义域名；同时同步改 `src/data/site.ts` 的 `brand.url`、`index.html` / `site.webmanifest` 的 canonical 与 `og:url`。目前没有写入 CNAME，等确认。
-- 旧站 `robots.txt`、原站点验证文件、备案号等未迁移；ICP / 公安备案号在 `site.ts` 的 `brand.legal` 中留空，有值再显示，不编造。
+- push 到 `main`（或手动 `workflow_dispatch`）→ `npm ci && npm run build` → 上传 `dist/` → 部署 Pages；`base: "./"`，用户页/项目页都适用。
+- 目标仓库：`https://github.com/amai100/diy.github.io`。旧 `main`（Jekyll 旧站）已备份到远端分支 **`backup/legacy-jekyll`**；新站覆盖 `main` 时用 `git push --force-with-lease origin main`。
+- 自定义域名：旧站 `CNAME` 为 `diyjqrgf.bbroot.com`，已放入 `public/CNAME`；旧站 canonical/og:url 为 `http://diyjqrgf.bbroot.com/`，新站已对齐（`src/data/site.ts` 的 `brand.url`、`index.html` 的 canonical / og:url / og:image）。若以后启用 HTTPS 或换域名，再统一改这三处。
+- **推送当前受阻**：本机保存的 GitHub 凭据只有 `repo` 权限，无法创建/更新 `.github/workflows/deploy.yml`（GitHub 要求 `workflow` scope）；SSH 22 端口被网络拒绝、443 端口本机公钥未授权。给 token 加 `workflow` 权限或添加本机 SSH 公钥后即可推送（命令见工作区根目录 `README.md`）。旧站备份分支已成功推送。
+- 旧 `robots.txt`、站点验证文件、备案号等未迁移；ICP / 公安备案号在 `site.ts` 的 `brand.legal` 中留空，有值再显示，不编造。
 - 若不想用 Actions，也可以 `npm run build` 后把 `dist/` 的内容直接发到 Pages 分支（需保证 `.nojekyll` 一起发）。
 
 ## 6. 素材与署名
@@ -94,20 +109,20 @@ site/
 - 官方 LOGO：用户提供（蓝色机器人实验室圆标），现在仍在全平台使用；UI 使用透明底 `logo-mark-192.webp`，避免圆形裁切出现黑圈。
 - 红印「工房」：本站辅助归档章，不替代主 LOGO。
 - 002 定位器实物照：来自用户自己的嘉立创开源工程主图（`oshwhub.com/amai100/ding-wei-qi-xiang-mu-v1-0`），已转成站内 JPEG，不依赖外链（CC BY-NC-SA 4.0）。
-- Sculta 0.4.6（用户提供的 `forma/` 目录）：生成机械臂 GLB、蓝图与验证图；说明见 `docs/forma-usage.md`。
+- Sculta 0.4.6（本地归档在 `../archive/forma/`，不随仓库推送）：生成机械臂 GLB、蓝图与验证图；说明见 `docs/forma-usage.md`。
 - 字体：优先系统 Noto Serif/Sans SC、IBM Plex Mono，缺失时回退到 Songti / 微软雅黑 / Consolas；未打包字体文件。
 - 旧乒乓球发球机图片、旧平台 logo 图、旧 AI 风格概念图均未在站内使用。
 
 ## 7. 测试与验收
 
-- `node scripts/final-qa.mjs`：59 项自动检查（桌面全流程、1280/1024/768、390 手机、第一人称与跳跃/发球、002 照片与链接、WebGL 降级、reduced-motion、console 零报错）。报告写到 `deliverables/qa/qa-report.json`。
-- 人工验收截图和视频在 `deliverables/`（不在站点仓库内）。
+- `node scripts/final-qa.mjs`：66 项自动检查（桌面全流程、1280/1024/768、390 手机、第一人称与跳跃/开合抽屉/I-K-J-L 控制/长按连发、002 照片与链接、WebGL 降级、reduced-motion、console 零报错）。报告写到 `../deliverables/qa/qa-report.json`，过程截图写到 `../deliverables/qa/screenshots/`。
+- 人工验收截图和视频在 `../deliverables/`（不在站点仓库内）。
 - 本地调试钩子：`window.__workshopDebug`（相机、第一人称、模式、计数、暂停等）与 `window.__workshopUi`（仅开发模式）。
 
 ## 8. 待确认 / 已知项
 
-- [ ] 是否推送到 `amai100/diy.github.io`，还是新仓库；保留旧站历史还是 force 覆盖。
-- [ ] 正式域名 / `CNAME`、canonical / `og:url` 是否继续用 `https://amai100.github.io/diy.github.io/`。
+- [x] 推送目标：`amai100/diy.github.io`；旧站已备份到 `backup/legacy-jekyll`，新站覆盖 `main`（待补 `workflow` 权限 / SSH 公钥后执行）。
+- [x] 域名 / `CNAME`：沿用旧站 `diyjqrgf.bbroot.com`（`public/CNAME`），canonical / `og:url` 对齐为 `http://diyjqrgf.bbroot.com/`。
 - [ ] ICP 备案号、公安备案号（原站是占位符，现留空）。
 - [ ] 手机端是否也要第一人称（目前仅桌面；手机用全景 + 抽屉 + 热点）。若需要，可加虚拟摇杆 / 触摸视角。
 - [ ] 第一人称目前是「拖动环视」，没有锁定鼠标；如果需要更像 FPS 的鼠标锁定 + E 交互，可下一步加。

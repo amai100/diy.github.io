@@ -1,11 +1,13 @@
 # 内容迁移审计 · 原站 → 新站
 
+> 路径说明：本地工作区已分类为 `site/`（源码，本仓库）、`deliverables/`（交付物）、`archive/`（归档）。文中 `reference-original/`、`forma/`、旧站快照 `原网站.html` / `orig_*` 现位于 `../archive/`；`需求.txt` 已按用户要求删除。这些归档/交付目录不随站点仓库推送，路径仅作本地追溯。
+
 - 审计人：content-editor
 - 日期：2026-12-27
 - 新站数据文件：`site/src/data/site.ts`（导出 `siteContent: SiteContent`）
 - 内容依据：`site/docs/DESIGN.md`（§3 内容映射、§4.2 面板细节）、`site/src/data/types.ts`（schema，未改动）
-- 原站来源：`reference-original/index.html`、`works.html`、`about.html`、`assets/js/works.js`、`assets/js/main.js`；根目录快照 `原网站.html`、`orig_works.html`、`orig_about.html`、`orig_works.js`；`需求.txt`
-- 核对方式：三页正文逐段比对；根目录快照与 `reference-original` 的正文一致，以 HTML / JS 的 UTF-8 内容为准；`reference-original/works_files/ppqfqj.jpg` 按 lead 要求未使用。
+- 原站来源：`../archive/reference-original/index.html`、`works.html`、`about.html`、`assets/js/works.js`、`assets/js/main.js`；快照 `../archive/legacy-site/原网站.html`、`orig_works.html`、`orig_about.html`、`orig_works.js`
+- 核对方式：三页正文逐段比对；快照与 `reference-original` 的正文一致，以 HTML / JS 的 UTF-8 内容为准；`reference-original/works_files/ppqfqj.jpg` 按 lead 要求未使用。
 
 > 结论先说：原站三页的**事实、数字、链接、项目、在研项目、原则、方向**全部有落点；旧乒乓球图片停用；官方 LOGO 继续作为主品牌标识（收尾时按用户反馈纠正，见 §13.4）；文案统一重写为第一人称、短句、克制、带一点手作人的温度。取舍与需要确认的 12 项列在第 10 节。
 
@@ -38,7 +40,7 @@
 | `把想法，做成会动的机器。`（title、Hero、页脚、JSON-LD） | `meta.tagline`、`hero.titleLines` + `hero.highlight`、`footer.tagline`、`meta.title` | 保留原句；Hero 拆成两行，`highlight = "会动的机器。"`（第 2 行子串，供 UI 做暖橙/下划线强调；lead 收尾时把句号一起纳入强调，避免白色句号孤立） |
 | 页面 title `DIY机器人工房 · 把想法做成会动的机器` | `meta.title` | 按 lead 指定原样（标题里不带逗号，与 Hero 排版一致） |
 | meta description：`DIY机器人工房是一个专注于机器人设计、制作和编程的创意空间。分享机器人项目、教程与开源资料，一起把想法做成会动的机器。` | `meta.description` | 重写；保留「机器人设计、制作与编程」「开源」「教程」并补入「创客工房」，同时保留原 `works.html` meta 里的三个项目名（乒乓球发球机、4G + GPS 定位器、UWB 室内定位） |
-| `canonical` / `og:url`：`http://diyjqrgf.bbroot.com/` | `meta.url = "https://amai100.github.io/diy.github.io/"` | 新站地址取 `需求.txt` 第 1 行与 `vite.config.ts` 注释；旧域名差异见第 10 节 |
+| `canonical` / `og:url`：`http://diyjqrgf.bbroot.com/` | `meta.url = "http://diyjqrgf.bbroot.com/"` | 旧站 CNAME 已保留到 `public/CNAME`，canonical/og 与旧站对齐；`需求.txt` 已删，原站地址见 `archive/reference-original/CNAME` |
 | `og:image`：`http://diyjqrgf.bbroot.com/assets/img/og-cover.jpg` | `meta.ogImage = "assets/img/og-cover.jpg"` | 改用相对路径（与 `base: "./"`、`community-qr.png` 保持一致）；新 1200×630 分享图已由 lead 生成（`site/public/assets/img/og-cover.jpg`） |
 | `theme-color`：`#060a12` | `meta.themeColor = "#17130f"` | 按 DESIGN `--ink` token 更新（夜间墨褐底） |
 | `og:type`、`og:locale`、`twitter:*`、`author`、`manifest`、favicon | 技术/视觉字段，不在 `SiteContent` schema | 由 `index.html` / UI 负责；`og:site_name`、`og:title`、`og:description`、`og:image` 从 `siteContent.meta` 的 `siteName` / `title` / `description` / `ogImage` 读取 |
@@ -241,7 +243,7 @@
 
 | 内容 | 原位置 | 原因 |
 | --- | --- | --- |
-| 乒乓球旧图：`pingpong-blueprint.svg`、`pingpong-panel.webp`、`works_files/ppqfqj.jpg` | 首页精选作品、作品列表封面、详情弹窗、gallery | 用户明确「不需要那个乒乓球发球机的图片」；`site.ts` 零引用，`cover`/`coverAlt` 省略，无 gallery；`pingpong-panel.webp` 仍在 `site/public/assets/img/` 备份，`pingpong-blueprint.svg` 留在 `reference-original/assets/img/works/`，均不得引用 |
+| 乒乓球旧图：`pingpong-blueprint.svg`、`pingpong-panel.webp`、`works_files/ppqfqj.jpg` | 首页精选作品、作品列表封面、详情弹窗、gallery | 用户明确「不需要那个乒乓球发球机的图片」；`site.ts` 零引用，`cover`/`coverAlt` 省略，无 gallery；旧图已从 `site/public/assets/img/` 移除（`pingpong-panel.webp`），仅留档于 `archive/`，均不得引用 |
 | 官方 LOGO 主视觉 | 页头、Hero 舞台、关于页 `logo-plate`、页脚 | DESIGN §2：保留为当前主品牌标识；页头/加载幕/About 档案/OG/3D 工房贴纸均使用；红印作为辅助归档章 |
 | 旧三页 URL（`index.html` / `works.html` / `about.html`）与页内锚点 | 全站 | 合并为单页 6 zone + 面板；旧链接是否做跳转见第 10 节 |
 | 主题切换、滚动进度条、回到顶部、跑马灯、Hero 同心圆舞台、大图标平台卡、弹窗式项目详情/二维码 | `index.html`、`works.html`、`main.js` | 由新的 3D 工房、六 zone 面板、纸面档案与抽屉交互替代（DESIGN §4）；内容本身全部迁入对应字段 |
@@ -269,7 +271,7 @@
 4. **项目编号口径**：原站作品页编号是 `01`（作品卡 `PROJECT 01`、详情 `PROJECT / 01`），首页精选写 `FEATURED PROJECT / 001`；新站统一三位，`001` 作品 + `002`–`004` 在研（原 WIP `01`–`03` 顺延）。若希望在研保留 `WIP-01` 之类独立编号，可改。
 5. **「5 个平台」与展示口径**：`channels.platforms` 有 5 项（含淘宝资料包），与 `05 内容平台`、原页脚 Channels 对齐；DESIGN 资源面板举例只列 4 个平台。UI 可全展示（推荐，事实最完整）或过滤 `taobao`（淘宝资料卡已在 `resources` 出现）。
 6. **旧 note 的去留**：原 note 说明「控制界面为实拍；结构图为概念示意，不代表最终工程结构」。旧图停用后，新 `note` 改为「原型在工房右侧试验台；演示与制作记录见 B 站。」如用户仍希望在 001 详情保留「结构非最终工程结构」的免责声明，需补一句。
-7. **`og-cover.jpg`**：`meta.ogImage` 指向 `assets/img/og-cover.jpg`，目前 `site/public/assets/img/` 下还没有该文件（旧图在 `reference-original/assets/img/og-cover.jpg` 备份）。需生成新的 1200×630 分享图后放到 `site/public/assets/img/og-cover.jpg`。
+7. **`og-cover.jpg`**：已重新生成并放入 `site/public/assets/img/og-cover.jpg`（1200×630，官方 LOGO + 工房全景）；旧图留档于 `archive/reference-original/assets/img/og-cover.jpg`。
 8. **JSON-LD**：原站有 `Organization` 结构化数据，schema 未包含；如需保留，建议 lead 在 `index.html` 用 `siteContent` 数据重新输出（`sameAs` 4 链接已在 `platforms`）。
 9. **小红书链接**：首页卡片带分享追踪参数（`xsec_token` 等），页脚/JSON-LD 是干净主页链接；新站采用干净链接，避免过期。
 10. **`emailLabel` 语义**：当前设为 `"邮箱"`（作为邮箱标签）；若 UI 想把它当 mailto CTA 文案（如「写信给我」），告诉我改，避免 UI 出现「邮箱」按钮。
@@ -411,7 +413,7 @@
 
 ### 14.5 验收
 - `scripts/final-qa.mjs`：桌面全流程（含第一人称进入/跳跃/按键发球、顶部导航、002 照片与 B 站/嘉立创链接、发球三模式切换、全景回位）、1280/1024/768、390 手机、WebGL 降级、reduced-motion、console 零报错。
-- 产物：`deliverables/final/`（效果图）、`deliverables/video/`（走览与发球慢动作）、`deliverables/qa/qa-report.json`。
+- 产物：`../deliverables/final/`（效果图）、`../deliverables/video/`（走览与发球慢动作）、`../deliverables/qa/qa-report.json`、`../deliverables/qa/screenshots/`。
 
 ### 14.6 追加体验修正（最后一轮）
 - **第一人称开档案不再退出**：热点/顶部导航/物件打开的抽屉盖在当前视角上；合上抽屉（点旁边/×/Esc）回到原站位和朝向继续走；「回全景」或空手再按 Esc 才退出。抽屉打开时第一人称移动/发射/俯仰键冻结，HUD 隐藏，镜头不偏移。
@@ -425,3 +427,9 @@
 - **墙顶封死**：多轮排查后定位：真正被看到的是压顶顶面在俯视/转动时被暖光照亮 + Bloom（像“透光/闪烁”）。改为一根通高压顶线条（y 3.95–4.32）并在顶面盖不反光深色盖板（receive:false），取消中间台阶/饰带；Bloom 强度 0.28 / 阈值 0.88。俯视近景确认亮边消失。
 - **左墙零件架碰撞**：新增长条碰撞 `[-5.6,-5.02,-3.42,-0.56]`，实测从正面走过去停在 x=-4.82，不再穿架。
 - **右边缘可走**：开放边缘边界扩到 x=5.92 / z=3.9，玩家半径 0.28→0.2，试验台碰撞按台面内收；右侧窄道可一直走到台后（实测 x=5.78 从 z=3.3 走到 z=-0.06）。
+- **声音默认开启（最终）**：桌面/移动端初始「声音：开」；首次点击/按键/触屏启动（不预建 AudioContext，零警告）；点声音按钮静音；刷新后不点不会响（浏览器限制）。用户确认不回退。
+
+### 14.7 本地整理与仓库准备
+- 顶层整理为 `site/`（源码，唯一推送对象）、`deliverables/`（交付物）、`archive/`（旧站 + 参考 + Sculta 工具）三分；`需求.txt` 已按用户要求删除。
+- `site/`：移除未使用的旧图（`pingpong-panel.webp`、`platform-*.webp`）；精选 5 张效果图入 `docs/screenshots/` 供 README 展示；`public/CNAME` 保留旧站域名 `diyjqrgf.bbroot.com`；canonical/og 对齐为 `http://diyjqrgf.bbroot.com/`。
+- 远端：旧 `main` 备份到 `backup/legacy-jekyll`；新站 `main` 推送待补 `workflow` 权限（token 仅 `repo`）或 SSH 公钥。

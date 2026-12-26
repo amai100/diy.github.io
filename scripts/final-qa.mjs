@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const exe = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const BASE = process.env.BASE_URL || "http://127.0.0.1:4190/";
-const out = "../deliverables/qa";
+const out = "../deliverables/qa/screenshots";
 mkdirSync(out, { recursive: true });
 
 const report = { base: BASE, checks: [], screenshots: [], errors: [], links: {} };

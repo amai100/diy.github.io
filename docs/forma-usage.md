@@ -1,22 +1,24 @@
-# Sculta / forma 使用说明：桌面机械臂 R-01 资产
+﻿# Sculta / forma 使用说明：桌面机械臂 R-01 资产
 
-> 面向后续维护者与场景/UI 集成者。记录 `forma/` 里这套引擎是什么、机械臂怎么生成、蓝图怎么来、GLB 怎么被 Three.js 加载，以及已知限制。
+> **路径更新（本地整理后）**：Sculta 工具已归档到 `../archive/forma/`，验证图在 `../deliverables/sculta/`（均不随站点仓库推送）；下文命令与路径已同步为整理后的位置，在 `site/` 目录下执行。
+
+> 面向后续维护者与场景/UI 集成者。记录 `../archive/forma/` 里这套引擎是什么、机械臂怎么生成、蓝图怎么来、GLB 怎么被 Three.js 加载，以及已知限制。
 >
-> 交付范围：`site/assets/sculta/**`、`site/public/models/desk-robot-arm.glb`、`site/public/assets/img/blueprint-arm.svg`、`deliverables/sculta-*`、本文件。**未改动 `forma/**` 与 `site/src/**`**。
+> 交付范围：`site/assets/sculta/**`、`site/public/models/desk-robot-arm.glb`、`site/public/assets/img/blueprint-arm.svg`、`../deliverables/sculta/sculta-*`、本文件。**未改动 `../archive/forma/**` 与 `site/src/**`**。
 
 ---
 
 ## 1. Sculta 是什么（以及不是什么）
 
-`forma/` 里实际是 **Sculta 0.4.6** —— 一个纯 Rust / WASM 的 **headless 3D 建模引擎**（CLI + WASM + MCP），不是网页框架、不是 Vite 插件、也不是运行时依赖。
+`../archive/forma/` 里实际是 **Sculta 0.4.6** —— 一个纯 Rust / WASM 的 **headless 3D 建模引擎**（CLI + WASM + MCP），不是网页框架、不是 Vite 插件、也不是运行时依赖。
 
 - 它做的事：用声明式 `Sculta-Pipe` 语言建水密多边形实体（布尔、倒角、放样、扫掠、齿轮、文字、阵列…），并离线导出 `.glb` / `.png` / `.svg` 蓝图 / `.step` / `.3mf` 等。
-- 它**不**做的事：不参与网站构建、不渲染 WebGL 场景、不提供 UI。网站运行时只消费它导出的静态文件（`site/public/models/*.glb` 与 `site/public/assets/img/blueprint-arm.svg`）；`forma/` 可以整包留在仓库外，网站照常构建。
-- 本地调用入口：`forma/bin/sculta.mjs`（Node ≥ 18 的 WASM CLI；本机 Node v24.13.1）。也可 `npx sculta-3d`，本项目固定用 `forma/` 以保持版本一致。
+- 它**不**做的事：不参与网站构建、不渲染 WebGL 场景、不提供 UI。网站运行时只消费它导出的静态文件（`site/public/models/*.glb` 与 `site/public/assets/img/blueprint-arm.svg`）；`../archive/forma/` 可以整包留在仓库外，网站照常构建。
+- 本地调用入口：`../archive/forma/bin/sculta.mjs`（Node ≥ 18 的 WASM CLI；本机 Node v24.13.1）。也可 `npx sculta-3d`，本项目固定用 `../archive/forma/` 以保持版本一致。
 - 坐标系：Sculta 内部 **Z-up、单位米**；导出 GLB 时自动转为 **Y-up**，映射为 `(x, y, z)_glb = (x, z, -y)`。
-- 许可：Sculta 为 GPL-3.0-or-later（见 `forma/README.md`）。这里只把 `forma/` 当离线生成工具使用，没有把它的源码/二进制复制进站点；若将来分发 `forma/` 或修改版，请遵守其许可。
+- 许可：Sculta 为 GPL-3.0-or-later（见 `../archive/forma/README.md`）。这里只把 `../archive/forma/` 当离线生成工具使用，没有把它的源码/二进制复制进站点；若将来分发 `../archive/forma/` 或修改版，请遵守其许可。
 
-参考：`forma/README.md`、`forma/docs/tutorials/first-part.md`、`forma/examples/rigid-stack/hinge.sculta`、`node forma/bin/sculta.mjs spec`。
+参考：`../archive/forma/README.md`、`../archive/forma/docs/tutorials/first-part.md`、`../archive/forma/examples/rigid-stack/hinge.sculta`、`node ../archive/forma/bin/sculta.mjs spec`。
 
 ---
 
@@ -30,13 +32,13 @@
 | `site/assets/sculta/build-blueprint.cjs` | 23 KB | 原生 `draw` SVG → 墙面海报 SVG 的重排/样式脚本（无依赖）。 |
 | `site/assets/sculta/verify-glb.mjs` | 10 KB | 用 Three.js `GLTFLoader` 在 Node 中加载 GLB，校验朝向/尺寸/节点/材质/动画钩子。 |
 | `site/assets/sculta/desk-robot-arm.blueprint.native.svg` | 835 KB | `sculta draw --scene` 的**原始输出**（1200×900 横版），仅作溯源与海报重建输入，**不发布**。 |
-| `deliverables/sculta-arm.png` | 222 KB | 验收主预览：Sculta 纯 Rust 渲染器，iso 3/4，1024×1024，浅底。 |
-| `deliverables/sculta-arm-quad.png` | 226 KB | 四视图预览（Front / Right / Top / Iso）。 |
-| `deliverables/sculta-arm-side.png` | 125 KB | 正侧视图（Y–Z），看轮廓与尺寸最清楚。 |
-| `deliverables/sculta-arm-blueprint.png` | 962 KB | 海报 SVG 的 Chrome headless 栅格预览（1040×1400），便于快速查看；运行时不用它。 |
-| `deliverables/sculta-arm-verify.txt` | 5.7 KB | 本次构建/校验的完整记录与文件哈希。 |
+| `../deliverables/sculta/sculta-arm.png` | 222 KB | 验收主预览：Sculta 纯 Rust 渲染器，iso 3/4，1024×1024，浅底。 |
+| `../deliverables/sculta/sculta-arm-quad.png` | 226 KB | 四视图预览（Front / Right / Top / Iso）。 |
+| `../deliverables/sculta/sculta-arm-side.png` | 125 KB | 正侧视图（Y–Z），看轮廓与尺寸最清楚。 |
+| `../deliverables/sculta/sculta-arm-blueprint.png` | 962 KB | 海报 SVG 的 Chrome headless 栅格预览（1040×1400），便于快速查看；运行时不用它。 |
+| `../deliverables/sculta/sculta-arm-verify.txt` | 5.7 KB | 本次构建/校验的完整记录与文件哈希。 |
 
-> 所有 `deliverables/sculta-*` 均为附加验收材料；正式接入只需 GLB + 蓝图 SVG 两个公共文件。
+> 所有 `../deliverables/sculta/sculta-*` 均为附加验收材料；正式接入只需 GLB + 蓝图 SVG 两个公共文件。
 
 ---
 
@@ -45,9 +47,9 @@
 ### 3.1 一键重建 GLB + 主预览 + 原生蓝图
 
 ```powershell
-node forma/bin/sculta.mjs eval --strict --scene `
+node ../archive/forma/bin/sculta.mjs eval --strict --scene `
   --out site/public/models/desk-robot-arm.glb `
-  --render deliverables/sculta-arm.png --view iso --size 1024 `
+  --render ../deliverables/sculta/sculta-arm.png --view iso --size 1024 `
   --draw site/assets/sculta/desk-robot-arm.blueprint.native.svg `
   site/assets/sculta/desk-robot-arm.sculta
 ```
@@ -60,8 +62,8 @@ node forma/bin/sculta.mjs eval --strict --scene `
 ### 3.2 追加预览
 
 ```powershell
-node forma/bin/sculta.mjs render --scene --view quad  --size 1024 --out deliverables/sculta-arm-quad.png site/assets/sculta/desk-robot-arm.sculta
-node forma/bin/sculta.mjs render --scene --view right --size 1024 --out deliverables/sculta-arm-side.png site/assets/sculta/desk-robot-arm.sculta
+node ../archive/forma/bin/sculta.mjs render --scene --view quad  --size 1024 --out ../deliverables/sculta/sculta-arm-quad.png site/assets/sculta/desk-robot-arm.sculta
+node ../archive/forma/bin/sculta.mjs render --scene --view right --size 1024 --out ../deliverables/sculta/sculta-arm-side.png site/assets/sculta/desk-robot-arm.sculta
 ```
 
 `--view` 可选 `quad|front|back|right|left|top|iso`。渲染使用 Sculta 内置零 GPU 软光栅（浅灰底，带 studio 打光；不是透明 PNG）。
@@ -72,7 +74,7 @@ node forma/bin/sculta.mjs render --scene --view right --size 1024 --out delivera
 
 ```powershell
 # 1) 原生四视图 SVG（1200×900，835 KB，15,168 条特征线）
-node forma/bin/sculta.mjs draw --scene --out site/assets/sculta/desk-robot-arm.blueprint.native.svg site/assets/sculta/desk-robot-arm.sculta
+node ../archive/forma/bin/sculta.mjs draw --scene --out site/assets/sculta/desk-robot-arm.blueprint.native.svg site/assets/sculta/desk-robot-arm.sculta
 
 # 2) 去重、重排、加纸面/标题栏/材质色卡/尺寸/关节坐标/红章 → 1040×1400 海报
 node site/assets/sculta/build-blueprint.cjs
@@ -106,7 +108,7 @@ node site/assets/sculta/verify-glb.mjs
 可选的工艺 lint（装配体会有预期告警，见 §8）：
 
 ```powershell
-node forma/bin/sculta.mjs eval --strict --critique --scene site/assets/sculta/desk-robot-arm.sculta
+node ../archive/forma/bin/sculta.mjs eval --strict --critique --scene site/assets/sculta/desk-robot-arm.sculta
 ```
 
 ---
@@ -254,7 +256,7 @@ loader.load("models/desk-robot-arm.glb", (gltf) => {
 
 ---
 
-## 7. 校验结果（详见 `deliverables/sculta-arm-verify.txt`）
+## 7. 校验结果（详见 `../deliverables/sculta/sculta-arm-verify.txt`）
 
 - `sculta eval --strict --scene`：**30/30 部件 `WT=ok NM=0 B=0`**，退出码 0，0 警告。
 - `verify-glb.mjs`：**23/23 PASS**，包括：
@@ -270,17 +272,17 @@ loader.load("models/desk-robot-arm.glb", (gltf) => {
 
 ## 8. 已知限制与注意事项
 
-1. **不是网页框架**：`forma/` 不参与 Vite 构建，站点也没有任何 `forma` 运行时依赖；部署只需要 `site/public/models/desk-robot-arm.glb` 与 `site/public/assets/img/blueprint-arm.svg`。不要把这套资产描述成「Sculta 网站」；准确说法是「用 Sculta 离线建模/出图，Three.js 运行时加载」。
+1. **不是网页框架**：`../archive/forma/` 不参与 Vite 构建，站点也没有任何 `forma` 运行时依赖；部署只需要 `site/public/models/desk-robot-arm.glb` 与 `site/public/assets/img/blueprint-arm.svg`。不要把这套资产描述成「Sculta 网站」；准确说法是「用 Sculta 离线建模/出图，Three.js 运行时加载」。
 2. **静态刚性模型**：无骨骼、无蒙皮、无 morph target；固定姿态（夹爪夹着一枚黄铜小齿轮）。现成动画只有 `arm` 组绕 Y 的整臂回转；肩/肘/腕需自行建枢轴组（见 §4.3），大角度会露馅。
 3. **节点实例化**：`gripper_finger_r` / `shoulder_drum` / `wrist_drum` / `turret` 复用其它节点的 mesh 并带 TRS；不要假设「一个节点一个 mesh」或「节点原点=几何中心」。节点名唯一；几何中心由 `Box3` 求。
 4. **材质与光照**：无贴图/UV；金属度较高的深钢在低环境光下会偏暗（已有 envMapIntensity 0.7）；预览图使用 Sculta 自己的棚拍光，和工房实际灯光会有差异。LED 的 emissive 强度由 `KHR_materials_emissive_strength` 承载，three r180 支持；换引擎需确认。
-5. **预览 PNG 不透明**：`deliverables/sculta-arm*.png` 是浅灰/浅底 1024²，不是透明背景；海报 PNG 也不透明。它们用于验收/文档，不用于场景（场景用 SVG 贴图或直接加载 SVG）。
+5. **预览 PNG 不透明**：`../deliverables/sculta/sculta-arm*.png` 是浅灰/浅底 1024²，不是透明背景；海报 PNG 也不透明。它们用于验收/文档，不用于场景（场景用 SVG 贴图或直接加载 SVG）。
 6. **蓝图是后处理排版**：几何投影是 Sculta 原生输出，但标题栏/材质色卡/尺寸/关节表/纸面风格是 `build-blueprint.cjs` 加的；原生 SVG 为横版 1200×900（与竖版墙面不匹配），故保留在 `site/assets/sculta/` 仅作溯源。脚本依赖原生 SVG，重建顺序见 §3.3。
 7. **海报字体**：使用系统字体栈（Noto Serif/Sans SC、Consolas、KaiTi 等）。若在缺少中文字体的环境（如无头 Linux 容器）栅格化，中文可能回退成方框；浏览器端用户机器一般正常（与站点其它字体策略一致）。如需绝对可移植，可把文字转 path（会显著增大文件）。
 8. **海报尺寸与墙面绑定**：1040×1400 是按 `room.ts` 的 0.86×1.16 平面设计的。改墙面/平面尺寸时请同步改海报（或让贴图保持等比 contain，不要 stretch）。
 9. **原生 draw 较密**：轴测视图特征线多（2,739 条），在很小显示尺寸下会偏密；海报在 1400px 高度下可读。若只想要更简洁的图，可调 `THRESH` 或只保留侧视 + 轴测。
-10. **forma 许可**：Sculta 为 GPL-3.0-or-later；仅作为离线工具使用。若分发 `forma/` 或修改版/二进制，需遵守其许可。生成的模型与图纸数据属于本站资产。
-11. **未改动的范围**：`forma/**` 与 `site/src/**` 均未修改；本文档中引用的 lead 接入代码仅用于确认契约。若 lead 后续重命名 GLB/蓝图路径或改墙面尺寸，请同步更新本文件与 `build-blueprint.cjs`。
+10. **forma 许可**：Sculta 为 GPL-3.0-or-later；仅作为离线工具使用。若分发 `../archive/forma/` 或修改版/二进制，需遵守其许可。生成的模型与图纸数据属于本站资产。
+11. **未改动的范围**：`../archive/forma/**` 与 `site/src/**` 均未修改；本文档中引用的 lead 接入代码仅用于确认契约。若 lead 后续重命名 GLB/蓝图路径或改墙面尺寸，请同步更新本文件与 `build-blueprint.cjs`。
 12. **模型版权/来源**：完全由本项目 `desk-robot-arm.sculta` 生成，无外部模型/贴图；`R-01` 为工房自编号（与海报图号 `RW-001-A`、底座铭牌一致）。
 
 ---
@@ -294,7 +296,7 @@ loader.load("models/desk-robot-arm.glb", (gltf) => {
 - **改摆姿**：大臂 `rot(-7.666)` + `move(0, 0.0175, 0.305)`；小臂 `rot(91.397)` + `move(0, -0.0675, 0.4325)`；肩 `S=(0,0,0.175)`、肘 `E=(0,0.035,0.435)`、腕 `W=(0,-0.170,0.430)`。改两端位置时需同步重算 `rot`/`move` 与轮毂局部 z（当前 ±0.1312 / ±0.1025），并保证夹爪/线缆跟随；改完必须 `verify-glb.mjs` + 重新出图。
 - **改节点/做动画**：新增部件会自动成为节点；保持 `| group("arm")` 决定是否随整臂回转。若给新部件命名，记得更新 `verify-glb.mjs` 与本文档 §4.2。
 - **改蓝图布局**：`build-blueprint.cjs` 里 `W/H`、`fit(...)` 目标框、各 panel 坐标；改完用 Chrome headless 截图核对（见 §3.3）。
-- **换姿势/加细节**：可继续加小零件（夹爪、齿轮、线缆、铭牌、LED、螺栓都是加分项）；注意 `--strict` + 不要引入非流形；复杂布尔若失败，按 `forma/AGENTS.md` 建议拆成多个 named parts 而不是硬合并。
+- **换姿势/加细节**：可继续加小零件（夹爪、齿轮、线缆、铭牌、LED、螺栓都是加分项）；注意 `--strict` + 不要引入非流形；复杂布尔若失败，按 `../archive/forma/AGENTS.md` 建议拆成多个 named parts 而不是硬合并。
 
 ---
 
@@ -304,12 +306,12 @@ loader.load("models/desk-robot-arm.glb", (gltf) => {
 - [x] 总高 0.4925 m（0.45–0.60，≤0.65）；底座 Ø0.230（≤0.24）；底面 y=0；原点=底座中心；臂朝 +Z。
 - [x] `site/public/assets/img/blueprint-arm.svg` 存在、215 KB、1040×1400（匹配墙面 0.86×1.16）、无外链。
 - [x] 蓝图 SVG 编码/中文正常：XML UTF-8 声明 + 根节点 ASCII（aria-label 英文）+ 中文 `<title>`；XML 解析通过、无替换字符。
-- [x] `deliverables/sculta-arm.png`（iso 1024）、`sculta-arm-quad.png`、`sculta-arm-side.png`、`sculta-arm-blueprint.png` 存在。
+- [x] `../deliverables/sculta/sculta-arm.png`（iso 1024）、`sculta-arm-quad.png`、`sculta-arm-side.png`、`sculta-arm-blueprint.png` 存在。
 - [x] `site/assets/sculta/desk-robot-arm.sculta` 源文件 + `build-blueprint.cjs` + `verify-glb.mjs` + 原生 SVG 存在。
 - [x] `sculta eval --strict --scene` 退出码 0、30/30 `WT=ok NM=0 B=0`、0 警告。
 - [x] `verify-glb.mjs` 23/23 PASS（含 `GLTFLoader` 真实加载、绕 Y 旋转 `arm`、材质 hex、枢轴）。
-- [x] 未改动 `site/src/**`、`forma/**`；未加地面/灯光/环境到 GLB。
+- [x] 未改动 `site/src/**`、`../archive/forma/**`；未加地面/灯光/环境到 GLB。
 - [x] 海报/文档节点名、枢轴、材质、缩放、墙面比例与 lead 现有 `workshop.ts` / `room.ts` / `textures.ts` 对齐。
 - [x] 本任务临时文件已清理：根目录、`site/` 下无 `_*`；`deliverables/` 仅保留 `sculta-arm*.png`、`sculta-arm-verify.txt` 及 lead/UI 的 `screenshots/`、`ui-shots/`（其中 `ui-shots/_texture-crop*.png` 为 lead/UI 的贴图测试截图，非本任务产物，未动）。
 
-**一句话给 lead**：GLB 直接按现有 `workshop.ts` 逻辑加载即可；蓝图 SVG 已按 `room.ts` 的 0.86×1.16 竖版平面重排，不会拉伸；想让它动就转 `getObjectByName("arm")` 的 Y，底座和铭牌会保持不动。详细证据见 `deliverables/sculta-arm-verify.txt`。
+**一句话给 lead**：GLB 直接按现有 `workshop.ts` 逻辑加载即可；蓝图 SVG 已按 `room.ts` 的 0.86×1.16 竖版平面重排，不会拉伸；想让它动就转 `getObjectByName("arm")` 的 Y，底座和铭牌会保持不动。详细证据见 `../deliverables/sculta/sculta-arm-verify.txt`。

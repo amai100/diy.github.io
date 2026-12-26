@@ -142,8 +142,8 @@ z 100  加载幕（“正在点亮工房…”）
   - UI：`index.html`、`src/main.ts`、`src/ui/**`、`src/styles/tokens.css`、`src/styles/ui.css`、`src/styles/base.css`、`public/assets/brand/**`
   - 场景主体（lead）：`src/scene/index.ts`、`workshop.ts`、`room.ts`、`materials.ts`、`kit.ts`、`camera.ts`、`hotspots.ts`、`post.ts`、`audio.ts`、`launch.ts`、`palette.ts`、`styles/scene.css` 等
   - 场景道具：`src/scene/props/leftWall.ts`、`src/scene/props/rightBench.ts`（由道具组负责；lead 集成）
-  - Sculta 资产：`site/assets/sculta/**`、`site/public/models/**`、`site/public/assets/img/blueprint-**.svg`、`docs/forma-usage.md`、`deliverables/sculta-*.png`
-  - 交付物（lead）：`deliverables/**`、`README.md`、`docs/**`（除上述）
+- Sculta 资产：`site/assets/sculta/**`、`site/public/models/**`、`site/public/assets/img/blueprint-arm.svg`、`docs/forma-usage.md`；验证图在 `../deliverables/sculta/`（本地留档）
+- 交付物（lead）：`../deliverables/**`、`README.md`、`docs/**`（除上述；`../archive/` 为旧站/参考/工具归档，不推送）
 - 所有改动完成后由 lead 统一 typecheck/build/截图/录屏；组件不要写死尺寸导致 1440×900 / 390×844 崩坏。
 
 ## 7. 验收清单（v1）

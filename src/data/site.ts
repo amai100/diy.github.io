@@ -19,7 +19,7 @@ export const siteContent: SiteContent = {
     siteName: "DIY机器人工房",
     englishName: "ROBOT WORKSHOP",
     tagline: "把想法，做成会动的机器。",
-    url: "https://amai100.github.io/diy.github.io/",
+  url: "http://diyjqrgf.bbroot.com/",
     email: "1323280131@qq.com",
     ogImage: "assets/img/og-cover.jpg",
     themeColor: "#17130f",
