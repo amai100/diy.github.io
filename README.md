@@ -1,5 +1,7 @@
 # DIY机器人工房 · 网站
 
+**中文** · [English](README.en.md)
+
 把想法，做成会动的机器。
 
 一个可走进去的 3D 夜间创客工房：点房间里的物件翻档案，也可以切到第一人称，在屋里走一圈、跳起来看高架，顺手在发球机控制台上试发上旋 / 下旋 / 直球。**桌面用键鼠，手机/平板用虚拟摇杆 + 触控按钮**。
@@ -103,7 +105,7 @@ site/
 - push 到 `main`（或手动 `workflow_dispatch`）→ `npm ci && npm run build` → 上传 `dist/` → 部署 Pages；`base: "./"`，用户页/项目页都适用。
 - 目标仓库：`https://github.com/amai100/diy.github.io`。旧 `main`（Jekyll 旧站）已备份到远端分支 **`backup/legacy-jekyll`**；新站覆盖 `main` 时用 `git push --force-with-lease origin main`。
 - 自定义域名：旧站 `CNAME` 为 `diyjqrgf.bbroot.com`，已放入 `public/CNAME`；旧站 canonical/og:url 为 `http://diyjqrgf.bbroot.com/`，新站已对齐（`src/data/site.ts` 的 `brand.url`、`index.html` 的 canonical / og:url / og:image）。若以后启用 HTTPS 或换域名，再统一改这三处。
-- **已部署**：通过 SSH 443（`ssh://git@ssh.github.com:443/amai100/diy.github.io.git`，本地公钥已加入 GitHub）强制推送 `main`（`5df887d`）；Actions run `51998437717` 构建部署成功；线上资源哈希与本地一致。旧站备份分支 `backup/legacy-jekyll` 保留；临时分支 `gh-pages` / `v2-source` 已清理。
+- **已部署**：通过 SSH 443（`ssh://git@ssh.github.com:443/amai100/diy.github.io.git`，本地公钥已加入 GitHub）推送 `main`（含手机第一人称的最新提交）；Actions `Deploy to GitHub Pages` 构建部署成功；线上资源哈希与本地一致。旧站备份分支 `backup/legacy-jekyll` 保留；临时分支已清理。
 - 旧 `robots.txt`、站点验证文件、备案号等未迁移；ICP / 公安备案号在 `site.ts` 的 `brand.legal` 中留空，有值再显示，不编造。
 - 若不想用 Actions，也可以 `npm run build` 后把 `dist/` 的内容直接发到 Pages 分支（需保证 `.nojekyll` 一起发）。
 
