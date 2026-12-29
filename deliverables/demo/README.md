@@ -4,7 +4,7 @@
 
 ## 自动化验收
 
-- 全栈演示：`server/scripts/demo-qa.mjs` —— **183/183 通过，控制台错误/警告 0**；报告：[qa-report.json](qa-report.json)
+- 全栈演示：`server/scripts/demo-qa.mjs` —— **184/184 通过，控制台错误/警告 0**；报告：[qa-report.json](qa-report.json)
 - 原 3D 工房回归：`site/scripts/final-qa.mjs` —— **77/77 通过，控制台错误/警告 0**
 - 运行时间：2026-12-29；QA 使用独立数据目录与独立端口，不会改动 `server/data/` 里的演示数据。
 - 覆盖：3D 首页/场景切换、文章/留言、自动翻译、历史版本/回收站、站点内容、密保设置与找回、合集 CRUD、文章搜索/合集筛选/分页、后台搜索/合集选择/分页、已发布/在研项目增删改与 3D 联动、项目过多折叠、清空回收站、留言列表快捷删除、概览两栏对齐、页脚与线条清理、移动端等。代码块复制按钮在已发布示例文章上人工验证（中英文页、复制到剪贴板）。
@@ -26,7 +26,7 @@
 | `round2-admin-security.png` | 「账号与安全」密保问题设置 |
 | `round2-admin-collections.png` | 后台「合集管理」 |
 | `round2-admin-released.png` | 后台「站点内容 → 已发布项目」编辑 |
-| `qa-21-dashboard-balanced.png` | 后台概览：左栏留言 + 快捷操作、右栏文章 + 提示，底部对齐 |
+| `qa-21-dashboard-balanced.png` | 后台概览：左栏 3 条留言 + 私密提示，右栏 3 篇文章 + 快捷操作，底部对齐 |
 | `final-round2-inbox-quick-delete.png` | 留言收件箱：每行右上角一键删除 |
 | `final-round2-code-copy-zh.png` / `final-round2-code-copy-en.png` | 代码块右上角一键复制（复制后显示「已复制 / Copied」） |
 | `final-round2-published-article-zh.png` / `final-round2-published-article-en.png` | 用后台工具栏发布的示例文章（H2/H3、加粗、斜体、引用、代码块、链接、上传图片、站内视频；英文自动翻译） |

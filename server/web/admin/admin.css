@@ -1415,17 +1415,17 @@ input[type="password"]::-ms-clear {
   min-width: 0;
 }
 
-.dashboard-col:first-child > .a-panel:last-child {
-  flex: 1;
-}
-
-.dashboard-col:first-child .quick-actions {
-  align-content: center;
-}
-
-.dashboard-col:last-child .tip-card {
+.dashboard-col:first-child .tip-card {
   flex: 1;
   align-items: center;
+}
+
+.dashboard-col:last-child > .a-panel:last-child {
+  flex: 1;
+}
+
+.dashboard-col:last-child .quick-actions {
+  align-content: center;
 }
 
 .dashboard-columns > *,
@@ -4239,4 +4239,26 @@ body.modal-open {
   .site-wip__tools {
     justify-content: flex-start;
   }
+}
+
+/* Site content editor: Chinese-only by default; English is an optional,
+   collapsible manual-proofreading layer. */
+.site-editor.hide-en .site-en-only {
+  display: none !important;
+}
+
+.site-editor.hide-en .site-two-col {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.site-editor.hide-en .site-nav-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.site-editor.hide-en .site-spec-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+}
+
+.site-editor.hide-en .site-link-row {
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 1.4fr) auto auto auto;
 }

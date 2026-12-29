@@ -132,10 +132,10 @@ try {
     check("3D home (zh): title + html lang", (await page.title()).includes("DIY机器人工房") && (await page.evaluate(() => document.documentElement.lang)) === "zh-CN");
     const zhNav = await page.locator(".topnav__link").allInnerTexts();
     check("3D home (zh): seven nav links including 日志和写留言", zhNav.length === 7 && zhNav.some((text) => text.includes("日志")) && zhNav.some((text) => text.includes("写留言")));
-    check("3D home (zh): language switch + message entry present", (await page.locator(".lang-switch").count()) === 1 && (await page.locator(".topnav__link--contact").getAttribute("href")) === "/contact");
+    check("3D home (zh): language switch + message entry present", (await page.locator(".lang-switch").count()) === 1 && (await page.locator(".topnav__link--contact").getAttribute("href")) === "./contact");
     await page.locator('[data-nav="contact"]').click();
     await page.waitForTimeout(650);
-    check("3D home (zh): contact drawer includes private-note CTA", (await page.locator(".contact-leave__btn").getAttribute("href")) === "/contact");
+    check("3D home (zh): contact drawer includes private-note CTA", (await page.locator(".contact-leave__btn").getAttribute("href")) === "./contact");
     await page.screenshot({ path: path.join(shotDir, "qa-01-home-zh.png") });
     await page.keyboard.press("Escape");
     await page.waitForTimeout(450);
@@ -173,7 +173,7 @@ try {
     });
     check("3D home (en): long headline wraps in three lines and stays in its column", enHero.lines === 3 && enHero.fits, JSON.stringify(enHero));
     check("3D home (en): hero + nav translated", (await page.locator("#hero-title").innerText()).includes("Turn ideas") && (await page.locator(".topnav__link").allInnerTexts()).some((text) => text.includes("Journal")));
-    check("3D home (en): message entry points to /en/contact", (await page.locator(".topnav__link--contact").getAttribute("href")) === "/en/contact");
+    check("3D home (en): message entry points to /en/contact", (await page.locator(".topnav__link--contact").getAttribute("href")) === "./en/contact");
     await page.locator('[data-nav="archive"]').click();
     await page.waitForTimeout(700);
     check("3D home (en): archive drawer is in English", (await page.locator("#drawer-title").innerText()).includes("Project Archive"));
@@ -883,6 +883,28 @@ try {
         siteUI.aboutTitle === "关于工房" &&
         siteUI.icp === "粤ICP备XXXXXXXX号（示例占位）",
       JSON.stringify(siteUI),
+    );
+    const enFieldState = await page.evaluate(() => {
+      const en = document.querySelector('[data-site-field="en"]');
+      const toggle = document.querySelector("[data-toggle-site-en]");
+      return {
+        hidden: !en || en.offsetParent === null || getComputedStyle(en).display === "none",
+        toggleText: toggle?.textContent.trim() || "",
+      };
+    });
+    check(
+      "site content: English fields are hidden by default behind an optional toggle",
+      enFieldState.hidden && enFieldState.toggleText.includes("英文内容（可选）"),
+      JSON.stringify(enFieldState),
+    );
+    await page.locator("[data-toggle-site-en]").click();
+    await page.waitForFunction(
+      () => {
+        const en = document.querySelector('[data-site-field="en"]');
+        return en && en.offsetParent !== null;
+      },
+      null,
+      { timeout: 5000 },
     );
     await page.screenshot({ path: path.join(shotDir, "qa-14-site-content-editor.png") });
 
@@ -1678,6 +1700,15 @@ try {
     );
     await page.locator('[data-nav="site"]').click();
     await page.waitForSelector("[data-released-card]");
+    await page.locator("[data-toggle-site-en]").click();
+    await page.waitForFunction(
+      () => {
+        const en = document.querySelector('[data-released-field="titleEn"]');
+        return en && en.offsetParent !== null;
+      },
+      null,
+      { timeout: 5000 },
+    );
     check(
       "site content UI: released projects are editable in the admin",
       (await page.locator("[data-released-card]").count()) === 2 && (await page.locator("[data-released-add]").count()) === 1,
@@ -1951,17 +1982,20 @@ try {
     const dashLayout = await page.evaluate(() => {
       const cols = [...document.querySelectorAll(".dashboard-columns > .dashboard-col")];
       const quick = [...document.querySelectorAll(".dashboard-col")].findIndex((col) => col.textContent.includes("快捷操作"));
+      const tip = [...document.querySelectorAll(".dashboard-col")].findIndex((col) => col.querySelector(".tip-card"));
       const titles = [...document.querySelectorAll(".dashboard-col .a-panel__title")].map((node) => node.textContent.trim());
       return {
         columnBottoms: cols.map((col) => Math.round(col.getBoundingClientRect().bottom)),
         columnHeights: cols.map((col) => Math.round(col.getBoundingClientRect().height)),
         quickColumn: quick,
+        tipColumn: tip,
         titles,
       };
     });
     check(
-      "dashboard: quick actions sit under recent messages and both columns end level",
-      dashLayout.quickColumn === 0 &&
+      "dashboard: privacy tip sits under recent messages, quick actions under recent articles, and both columns end level",
+      dashLayout.tipColumn === 0 &&
+        dashLayout.quickColumn === 1 &&
         dashLayout.titles.includes("最近的留言") &&
         dashLayout.titles.includes("快捷操作") &&
         dashLayout.titles.includes("最近的文章") &&

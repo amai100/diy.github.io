@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T11:11:03.362Z",
+  "generatedAt": "2026-12-29T11:33:14.176Z",
   "base": "http://127.0.0.1:4198",
-  "passed": 183,
+  "passed": 184,
   "failed": 0,
-  "total": 183,
+  "total": 184,
   "consoleErrors": [],
   "checks": [
     {
@@ -199,7 +199,7 @@
     {
       "name": "contact: valid zh note accepted with receipt",
       "ok": true,
-      "detail": "GF-261229-ABEA"
+      "detail": "GF-261229-2DF3"
     },
     {
       "name": "privacy: submitted note is not rendered back into public HTML",
@@ -214,7 +214,7 @@
     {
       "name": "contact (en): valid note accepted with receipt",
       "ok": true,
-      "detail": "GF-261229-8257"
+      "detail": "GF-261229-B7BD"
     },
     {
       "name": "public pages: zero console errors/warnings",
@@ -409,12 +409,12 @@
     {
       "name": "history: backup explains why it was kept",
       "ok": true,
-      "detail": "[\"编辑前自动备份 · 最早\\n当时已发布\\n2026-12-29 19:08\"]"
+      "detail": "[\"编辑前自动备份 · 最早\\n当时已发布\\n2026-12-29 19:31\"]"
     },
     {
       "name": "history: restore confirmation mentions backup + publish state/slug unchanged",
       "ok": true,
-      "detail": "将把「QA 双语新文章：纸条的两面」恢复为 2026-12-29 19:08 备份的版本。恢复前系统会先自动备份你现在的内容；发布状态和链接别名（slug）保持不变。"
+      "detail": "将把「QA 双语新文章：纸条的两面」恢复为 2026-12-29 19:31 备份的版本。恢复前系统会先自动备份你现在的内容；发布状态和链接别名（slug）保持不变。"
     },
     {
       "name": "history: restoring a version brings back the old title in the editor",
@@ -475,6 +475,11 @@
       "name": "site content: editor loads brand, hero, 7 nav labels, 3 WIP and ICP placeholder",
       "ok": true,
       "detail": "{\"title\":\"站点内容\",\"brand\":{\"zh\":\"DIY机器人工房\",\"en\":\"DIY Robot Workshop\",\"heroZh\":\"把想法，|做成会动的机器。\",\"heroEn\":\"Turn ideas,|into moving|machines.\",\"highlightZh\":\"会动的机器。\",\"highlightEn\":\"machines.\",\"taglineZh\":\"把想法，做成会动的机器。\",\"taglineEn\":\"Turn ideas into moving machines.\"},\"navFields\":14,\"navNote\":\"写留言\",\"wipCount\":3,\"icp\":\"粤ICP备XXXXXXXX号（示例占位）\",\"copyCards\":[\"hero\",\"about\",\"resources\",\"channels\",\"contact\"],\"copyFields\":36,\"aboutTitle\":\"关于工房\"}"
+    },
+    {
+      "name": "site content: English fields are hidden by default behind an optional toggle",
+      "ok": true,
+      "detail": "{\"hidden\":true,\"toggleText\":\"英文内容（可选）\"}"
     },
     {
       "name": "site content: removing and adding a WIP works in the editor",
@@ -654,7 +659,7 @@
     {
       "name": "collections: can be created via the admin API",
       "ok": true,
-      "detail": "201 {\"id\":3,\"slug\":\"qa-collection\",\"name_zh\":\"QA 合集\",\"name_en\":\"QA Collection\",\"description_zh\":\"QA 搜索与分页测试\",\"description_en\":\"\",\"sort_order\":9,\"created_at\":\"2026-12-29T11:09:54.407Z\",\"updated_at\":\"2026-12-29T11:09:54.407Z\",\"article_count\":0}"
+      "detail": "201 {\"id\":3,\"slug\":\"qa-collection\",\"name_zh\":\"QA 合集\",\"name_en\":\"QA Collection\",\"description_zh\":\"QA 搜索与分页测试\",\"description_en\":\"\",\"sort_order\":9,\"created_at\":\"2026-12-29T11:32:15.033Z\",\"updated_at\":\"2026-12-29T11:32:15.033Z\",\"article_count\":0}"
     },
     {
       "name": "collections: duplicate slug is rejected",
@@ -759,7 +764,7 @@
     {
       "name": "released projects: admin add + save persists specs, links and tags",
       "ok": true,
-      "detail": "{\"count\":3,\"qaProject\":{\"id\":\"project-my8ltsiy\",\"index\":\"003\",\"year\":\"2026\",\"featured\":false,\"titleZh\":\"QA 新发布项目\",\"titleEn\":\"QA New Release\",\"categoryZh\":\"\",\"categoryEn\":\"\",\"statusZh\":\"\",\"statusEn\":\"\",\"summaryZh\":\"这是 QA 通过后台添加的已发布项目。\",\"summaryEn\":\"\",\"descriptionZh\":\"QA 完整说明。\",\"descriptionEn\":\"\",\"tagsZh\":\"QA, 新项目\",\"tagsEn\":\"\",\"cover\":\"\",\"coverAltZh\":\"\",\"coverAltEn\":\"\",\"specs\":[{\"labelZh\":\"主控\",\"labelEn\":\"\",\"valueZh\":\"ESP32\",\"valueEn\":\"\"}],\"links\":[{\"labelZh\":\"QA 演示\",\"labelEn\":\"\",\"href\":\"https://example.com/qa-demo\",\"primary\":false,\"external\":true}],\"noteZh\":\"\",\"noteEn\":\"\",\"stationNoteZh\":\"\",\"stationNoteEn\":\"\"}}"
+      "detail": "{\"count\":3,\"qaProject\":{\"id\":\"project-my8mmiyo\",\"index\":\"003\",\"year\":\"2026\",\"featured\":false,\"titleZh\":\"QA 新发布项目\",\"titleEn\":\"QA New Release\",\"categoryZh\":\"\",\"categoryEn\":\"\",\"statusZh\":\"\",\"statusEn\":\"\",\"summaryZh\":\"这是 QA 通过后台添加的已发布项目。\",\"summaryEn\":\"\",\"descriptionZh\":\"QA 完整说明。\",\"descriptionEn\":\"\",\"tagsZh\":\"QA, 新项目\",\"tagsEn\":\"\",\"cover\":\"\",\"coverAltZh\":\"\",\"coverAltEn\":\"\",\"specs\":[{\"labelZh\":\"主控\",\"labelEn\":\"\",\"valueZh\":\"ESP32\",\"valueEn\":\"\"}],\"links\":[{\"labelZh\":\"QA 演示\",\"labelEn\":\"\",\"href\":\"https://example.com/qa-demo\",\"primary\":false,\"external\":true}],\"noteZh\":\"\",\"noteEn\":\"\",\"stationNoteZh\":\"\",\"stationNoteEn\":\"\"}}"
     },
     {
       "name": "released projects: editing an existing project persists the new title",
@@ -847,9 +852,9 @@
       "detail": "3/4"
     },
     {
-      "name": "dashboard: quick actions sit under recent messages and both columns end level",
+      "name": "dashboard: privacy tip sits under recent messages, quick actions under recent articles, and both columns end level",
       "ok": true,
-      "detail": "{\"columnBottoms\":[886,886],\"columnHeights\":[597,597],\"quickColumn\":0,\"titles\":[\"最近的留言\",\"快捷操作\",\"最近的文章\"]}"
+      "detail": "{\"columnBottoms\":[820,820],\"columnHeights\":[531,531],\"quickColumn\":1,\"tipColumn\":0,\"titles\":[\"最近的留言\",\"最近的文章\",\"快捷操作\"]}"
     },
     {
       "name": "round 2 features: zero admin console errors/warnings",

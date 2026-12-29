@@ -16,7 +16,7 @@ export const siteContentEn: SiteContent = {
     siteName: "DIY Robot Workshop",
     englishName: "ROBOT WORKSHOP",
     tagline: "Turn ideas into moving machines.",
-    url: "http://diyjqrgf.bbroot.com/",
+    url: "https://amai100.github.io/diy.github.io/",
     email: "1323280131@qq.com",
     ogImage: "assets/img/og-cover.jpg",
     themeColor: "#17130f",

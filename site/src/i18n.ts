@@ -60,17 +60,19 @@ export function setLang(next: Lang): void {
 }
 
 export function journalHref(): string {
-  return isEn ? "/en/articles" : "/articles";
+  // Relative links keep the 3D site working both at "/" (Node server) and
+  // under the GitHub Pages project path /diy.github.io/.
+  return isEn ? "./en/articles" : "./articles";
 }
 
 export function contactHref(): string {
-  return isEn ? "/en/contact" : "/contact";
+  return isEn ? "./en/contact" : "./contact";
 }
 
 export function homeHref(): string {
-  return isEn ? "/?lang=en" : "/";
+  return isEn ? "?lang=en" : "./";
 }
 
 export function switchLangHref(target: Lang): string {
-  return `/?lang=${target}`;
+  return `?lang=${target}`;
 }

@@ -712,7 +712,7 @@ app.get("/api/admin/overview", noStore, requireAdmin, (req, res) => {
       unread: messages.filter((m) => m.status === "unread").length,
       messages: messages.length,
     },
-    recentArticles: articles.slice(0, 4),
+    recentArticles: articles.slice(0, 3),
     recentMessages: messages.slice(0, 3),
   });
 });

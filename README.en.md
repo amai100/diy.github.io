@@ -1,130 +1,126 @@
-# DIY Robot Workshop · Personal Website Upgrade (local demo)
+# DIY Robot Workshop · Personal Website
 
 [中文](README.md) | **English**
 
-Built on the original walk-in 3D workshop website, this upgrade adds **an article CMS, Markdown writing, image uploads, inline video, private notes, admin login with username/password changes, password recovery with a security question, article search and collections, admin-managed published / in-progress projects, Chinese/English switching, a recycle bin with revisions, an admin-editable site content panel, and ICP/copyright templates**.
+> **Live website**: <https://amai100.github.io/diy.github.io/> — every push to `main` automatically builds `site/` with GitHub Actions and replaces the live pages. The previous custom domain `http://diyjqrgf.bbroot.com/` is still kept in `site/public/CNAME`.
+>
+> GitHub Pages hosts the **3D workshop home**: overview / first-person walk-through, project archive, Chinese/English switching, localised scene textures, launcher test firing, and the resources/contact panels inside the room all work online. **Articles, notes, admin login, image uploads and project management** are served by a Node 24 + SQLite backend and cannot run on GitHub Pages; they will go live once your server and domain are ready (see the deployment notes below). On GitHub Pages, clicking “Journal / Note / Admin” shows a friendly notice page; those pages switch to the real app after server deployment.
 
-> This is currently a **local demo**: the entry point is `127.0.0.1:4188`, not a public address. A domain and server have not been purchased yet. Demo data lives in `server/data/` and can be reset at any time.
+## Features
 
-## Try it now
+- **3D workshop home**: the original walk-in workshop, with the monitor, blueprints, posters, notes and tool/equipment labels switching with the language. The red seal on the `BUILD · CODE · SHARE` board shows 工房 in Chinese and DIY in English.
+- **Project archive**: published and in-progress projects are editable in Admin → Site content: add/delete/edit, reorder, bind a project to the 3D launcher, with Chinese/English title, category, status, summary, full description, tags, cover, specs, links and notes. When there are more than 4 released / 6 in-progress projects, the panel folds the overflow behind View all / Show more. The monitor list in the 3D room follows the same project data.
+- **Journal / articles**: `/articles` list and reading pages, independent of the 3D bundle; Markdown, click-to-zoom images, inline MP4, Bilibili embeds, 16:9 covers; code blocks have a **Copy / 已复制** button in the top-right corner.
+- **Only write Chinese**: Chinese is the only required language and the editor opens on the Chinese panel. The optional **English (optional)** tab is only for manual polishing. Missing English fields (title, excerpt, body, tags) are machine-translated and cached automatically; a Chinese body is still translated even when an English title was already written. Hand-written fields win. Toolbar: **B / I / H2 / H3 / quote / code block / link / image / video** (the article title is already H1).
+- **Search / collections / pagination**: search Chinese and English titles, excerpts, bodies and tags; filter by collection; 7 notes per page. Admin **Collections** supports create/rename/slug/reorder/delete (deleting a collection keeps its articles); the editor can assign a collection and article pages link back. Admin article management also has search, collection filter and pagination.
+- **Private notes**: visitors leave notes at `/contact` without an account; notes exist only in the admin inbox and are never exposed on public pages or unauthenticated APIs. Admin can read, mark read/unread, add a private note, archive and delete. Every row has an inline delete button with a confirmation. There is intentionally no “clear all messages” action.
+- **Admin & recycle bin**: `/admin` login; drafts/publishing, preview, covers, tags, slugs; image uploads are compressed to WebP and inserted as site-relative paths; trashed articles can be restored, permanently deleted, or cleared with **Empty recycle bin** (a second confirmation permanently removes trashed articles and their revisions and never touches active articles). Up to 30 pre-save revisions are kept and can be restored. The dashboard has balanced columns: 3 recent notes + privacy tip on the left, 3 recent articles + quick actions on the right.
+- **Site content (Chinese-first)**: brand, hero headline/highlight, tagline, hero lead/hints, 7 navigation labels (zh/en), about copy, resources/community/contact copy, released/WIP projects, footer ICP/copyright and public security filing. The admin shows only Chinese fields by default; all English fields are folded behind an optional **English content (optional)** button in the top-right. Refresh the 3D home to see changes; journal/contact headers and footers update immediately.
+- **Password recovery**: “Forgot password? Recover with security question” on the login page. Set the question in Account & Security; a correct answer lets you set a new password and invalidates old sessions. Answers are hashed with scrypt and never returned.
+- **Chinese / English**: `中 / EN` on home, article and contact pages; browser language detection; Chinese-only articles are auto-translated for the English site.
+- **Security**: scrypt password hashes, HttpOnly sessions, authenticated admin APIs, write-only public notes, XSS filtering, upload type/size limits, honeypot and rate limits, same-origin checks for admin writes, http/https-only filing links.
 
-When the demo service is running:
+## Online address and pages
 
-| Entry | URL |
+| Entry | Address |
 |---|---|
-| Home | http://127.0.0.1:4188/ |
-| Journal | http://127.0.0.1:4188/articles |
-| Leave a note | http://127.0.0.1:4188/contact |
-| Admin | http://127.0.0.1:4188/admin |
-| English journal | http://127.0.0.1:4188/en/articles |
+| **Live website (GitHub Pages)** | <https://amai100.github.io/diy.github.io/> |
+| Old custom domain (kept) | <http://diyjqrgf.bbroot.com/> (HTTPS certificate still needs attention) |
+| Full version (articles/journal/notes/admin) | Available after server deployment (Node 24 + SQLite + persistent disk) |
+| Local full-version preview (dev/self-test) | <http://127.0.0.1:4188/>; journal `/articles`, contact `/contact`, admin `/admin` |
 
-**Default demo admin account**: `admin` / `gongfang2026` (only used when the database is first created empty; if you have changed the username or password, use the new ones). After logging in, go to **Account & Security** to change the login name and password and set a security question.
+GitHub Pages is static: it shows the built-in 3D workshop content. Admin-edited site content, projects, articles and uploads live in the database and will appear on the public site once the server is deployed. See “Server deployment” below.
 
-- If the page does not open, double-click **`start-demo.cmd`** in the workspace root; it starts the service and opens the site. Node.js 24+ is required.
-- See **[server/README.md](server/README.md)** for detailed operations, data reset, backup, security and go-live notes.
-- See **[site/README.md](site/README.md)** for the original 3D site documentation (also available in Chinese only; the upgraded site's README is this file).
-
-## What's included
-
-- **3D workshop home**: the original walk-in 3D workshop (overview, first person, launcher test firing, project archive, sound); the computer screen, blueprint, posters, notes and tool/equipment labels inside the 3D scene follow the language switch.
-- **Journal / articles**: `/articles` list and reading pages, independent from the Three.js home so they load faster. Markdown, click-to-zoom images, inline MP4 playback, Bilibili embeds; 16:9 centred covers. Code blocks have a **Copy / 已复制** button in the top-right corner.
-- **Only write Chinese**: Chinese is the only required language. The editor defaults to the Chinese panel; the optional **English (optional)** tab is only for manual polishing. Missing English fields are machine-translated and cached automatically (title, excerpt, body and tags), and a Chinese body is still auto-translated even if you already wrote an English title. Hand-written fields always win. Toolbar: **B / I / H2 / H3 / quote / code block / link / image / video** (the article title is already H1, so no H1 button in the body toolbar).
-- **Article search / collections / pagination**: search Chinese and English titles, excerpts, bodies and tags on the journal page; filter by collection; 7 notes per page. Admin **Collections** can create, rename, reorder and delete collections (deleting a collection keeps its articles). The article editor can assign a collection, and article pages link back to it. Admin article management also has search, collection filter and pagination.
-- **Private notes (messages)**: visitors can leave a note at `/contact` without an account; notes are visible **only in the admin inbox**, never on public pages or unauthenticated APIs. Admin can read, mark read/unread, add private notes, archive and delete. Every message row has an **inline delete** button with confirmation — no need to open the detail first. There is intentionally no "clear all messages" action, to avoid accidental data loss.
-- **Published / in-progress projects**: published projects are no longer hard-coded. Admin → **Site content → Released projects** supports add/delete/edit, reordering, binding a project to the 3D launcher, and fields for Chinese/English title, category, status, summary, full description, tags, cover and alt text, specs, links and notes. WIP projects remain editable. The archive panel shows 4 released and 6 WIP projects first, with **View all / Show more** controls for overflow; the 3D monitor list follows the same project data on refresh.
-- **Admin & content**: `/admin` login; articles CRUD, drafts, preview, covers, tags, slugs, image upload (auto-compressed to WebP), recycle bin with restore / permanent delete and **Empty recycle bin** (with a second confirmation that permanently removes trashed articles and their revisions, never active articles), automatic revision backup (latest 30) with restore. The dashboard uses two balanced columns: recent notes + quick actions on the left, recent articles + privacy tip on the right.
-- **Site content panel**: brand name, hero headline (separate lines with `|`) and highlight word, tagline, hero lead/hints, 7 navigation labels (zh/en), about copy, resources/community/contact copy, released and WIP projects, footer ICP/copyright and public security filing. Refreshing the 3D home shows the changes; journal/contact headers and footers update immediately. Some cards (capabilities/principles/directions, stats, resource/platform cards and links) are still maintained in `site/src/data/`.
-- **Password recovery**: login → **Forgot password? Recover with security question**; the answer must match the one set in **Account & Security**, then you can set a new password. All old sessions are invalidated. Answers are hashed with scrypt and never returned by the API. If no security question was set, self-service recovery is not possible — set one after your first login.
-- **Chinese / English switching**: `中 / EN` on the home, article and contact pages; 3D navigation, hero, archive panel, HUD and scene textures switch too, including the red seal on the BUILD · CODE · SHARE board (工房 in Chinese, DIY in English).
-- **Security**: scrypt password hashes, HttpOnly sessions, admin API authentication, write-only public messages, XSS filtering, upload type/size limits, honeypot and rate limits, same-origin checks for admin writes, safe filing links (http/https only).
-
-## Directory layout
+## Repository layout
 
 ```text
 个人网站升级/
-├─ start-demo.cmd      Double-click to start the local demo
-├─ Dockerfile / docker-compose.yml / .env.example   One-command container deployment
-├─ site/               Original 3D site source (Vite + TypeScript + Three.js), plus i18n/English content
-├─ server/             New Node backend + SQLite + article/contact pages + admin UI
-│  ├─ README.md        Operations, config, backup, QA, go-live notes (Chinese)
-│  ├─ web/admin/       Admin front-end
-│  ├─ web/portal/      Public article/contact styles and scripts
-│  ├─ seed-content/    Demo article Markdown
+├─ .github/workflows/pages.yml   Build & deploy the 3D home to GitHub Pages
+├─ Dockerfile / docker-compose.yml / .env.example   One-command full-stack deployment
+├─ start-demo.cmd     Start the full local version (dev/self-test)
+├─ site/              3D site source (Vite + TypeScript + Three.js), bilingual copy, 404 fallback, static API fallback
+├─ server/            Node 24 + SQLite backend, articles/notes/admin, uploads, auto translation
+│  ├─ README.md       Operations, config, backup, QA, go-live notes (Chinese)
+│  ├─ web/admin/      Admin front-end
+│  ├─ web/portal/     Public article/contact styles and scripts
+│  ├─ seed-content/   Demo article Markdown
 │  ├─ scripts/demo-qa.mjs  Full-stack automated QA
-│  └─ data/            Runtime data (SQLite + uploads; git-ignored, never commit)
-├─ deliverables/demo/  Curated round-2 screenshots and QA report
-└─ archive/            Old site and reference material (local only, not in Git)
+│  └─ data/           Runtime data (SQLite + uploads; git-ignored, never commit)
+├─ deliverables/demo/ Curated round-2 screenshots and QA report
+└─ archive/           Old site and references (local only, not in Git)
 ```
 
-## Verification
+## Local development & self-test (optional)
 
-- Full-stack demo QA: `cd server; npm run qa` (uses port 4198 and a separate data directory, so the demo data on 4188 is untouched). Report: `deliverables/demo/qa-report.json` — **183/183 passed, 0 console errors/warnings**.
-- Original 3D workshop regression: `cd site; $env:BASE_URL='http://127.0.0.1:4188/'; node scripts/final-qa.mjs` — **77/77 passed, 0 console errors/warnings**.
-
-## Not done yet / confirm before go-live
-
-1. **Domain + server not purchased yet**: buy after you have tried the demo and confirmed requirements; no cost is needed to keep testing locally.
-2. **ICP filing in Guangdong + private notes**: confirm with the filing support whether "individual + Guangdong + notes visible only to the site owner" is acceptable; if yes, an mainland lightweight server with ICP filing; otherwise a Hong Kong lightweight server (no ICP, cross-border latency).
-3. **Formal deployment**: HTTPS, daily backups, replacing the demo password and removing demo content; Docker files are ready, see below.
-4. **Still code-maintained**: capability/principle/direction cards, statistics, resource/platform cards and links (`site/src/data/site.ts` / `site.en.ts`).
-5. **Replace the ICP placeholder** before going live: Admin → Site content → Footer filing/copyright; replace `粤ICP备XXXXXXXX号（示例占位）` with the real number (public security filing optional).
-6. **Optional**: email notifications for new notes, TOTP 2FA, captcha, RSS/sitemap. The security question is local self-service recovery and does not depend on email/SMS — remember the answer.
-
-## Manual local run
+The full version (with admin/articles/notes/uploads) needs Node.js 24; GitHub Pages does not run these dynamic parts.
 
 ```powershell
-# First time or after changing front-end code
+# First time or after front-end changes
 cd site
 npm install
 npm run build
 
-# Start the demo (Node 24+)
 cd ../server
 npm install
 npm start
 ```
 
-You can also simply double-click `start-demo.cmd`.
+Or double-click `start-demo.cmd` in the repository root. Local full-version URLs: `http://127.0.0.1:4188/` (journal `/articles`, contact `/contact`, admin `/admin`). **Default demo account for a fresh local database**: `admin` / `gongfang2026`; if you have changed it, use your new account. After login, change the username/password and set a security question under Account & Security.
 
-## Push to GitHub and put it online
+See [server/README.md](server/README.md) for operations, data reset, backup and security; see [site/README.md](site/README.md) for the original 3D site docs.
 
-**Important: GitHub hosts source code only; it cannot run this site's admin backend.** Articles, admin login, uploads and SQLite all need a Node 24 server. GitHub Pages only serves static files and cannot run `server/`, so the admin will **not** work on GitHub Pages. To open both the **website and the admin** online, deploy with Docker or Node on a hosting platform (Zeabur, Railway, Render, Fly.io, Tencent Cloud Lighthouse, etc.) and attach a persistent disk to `server/data/`.
+## Verification
 
-### What is NOT in the Git repository
+- Full-stack QA: `cd server; npm run qa` (uses port 4198 and a separate data directory, leaving local `server/data/` untouched). Report: `deliverables/demo/qa-report.json` — **184/184 passed, 0 console errors/warnings**.
+- 3D site regression: `cd site; $env:BASE_URL='http://127.0.0.1:4188/'; node scripts/final-qa.mjs` — **77/77 passed, 0 console errors/warnings**.
+- Static Pages build: `cd site; npm run build` → `site/dist/`; `site/public/404.html` and `site/public/api/site-content.js` are copied into `dist/`.
 
-- `server/data/` (SQLite DB, uploaded images/videos, notes, password hashes, logs) is excluded by `.gitignore` and **never pushed to GitHub**. Your existing articles, projects and uploads live there — back it up; to move servers, copy the whole `server/data/` directory.
-- `archive/` (old site reference), `node_modules/`, `site/dist/` and old development screenshots stay local.
-- Only the curated round-2 screenshots (`deliverables/demo/`) and `qa-report.json` are tracked.
+## GitHub Pages auto-deploy
 
-### About upload paths (important)
+`.github/workflows/pages.yml` runs on every push to `main`:
 
-`/uploads/2026/12/xxxx.webp` or `/uploads/demo/xxx.mp4` in an article is **not a path on your computer**; it is a site-relative URL. The file is actually stored in the server's `server/data/uploads/…` folder and served at `https://your-domain/uploads/…`. The upload button inserts this path automatically — **you do not need to change it to a public URL**. When migrating servers, move `server/data/` along with the code and the paths keep working. Do not enter `C:\...` or `file://` paths; they will not load after deployment.
+1. `npm ci` + `npm run build` in `site/` (Vite `base: "./"` works under the `/diy.github.io/` project sub-path).
+2. Upload `site/dist` as the Pages artifact.
+3. Deploy to GitHub Pages, replacing the previous live pages.
 
-### Option A: Docker (test locally first)
+Notes:
+
+- The live URL is **<https://amai100.github.io/diy.github.io/>** (a project site sub-path), not the `amai100.github.io` root.
+- `site/public/CNAME` keeps the old custom domain `diyjqrgf.bbroot.com`; canonical / og:url / og:image now point to the GitHub Pages HTTPS URL.
+- Journal / contact / language links inside the 3D site are relative, so they work under `/diy.github.io/` and at the local root; dynamic pages fall back to `404.html` on Pages.
+- Admin settings and uploads never enter GitHub: the database and uploads live only in `server/data/`.
+
+## Server deployment (full version)
+
+GitHub only hosts code. To open **journal + notes + admin** on the public web, you need a Docker / Node 24 host with persistent storage for `server/data/`. Once the server and domain are ready:
+
+### Option A: Docker (recommended)
 
 ```powershell
-copy .env.example .env     # set ADMIN_PASSWORD / CONTACT_EMAIL / SITE_URL before the FIRST start
+copy .env.example .env     # set SITE_URL / CONTACT_EMAIL, and change ADMIN_PASSWORD before the FIRST start
 docker compose up -d --build
 ```
 
-- Site: http://127.0.0.1:4188/ ; Admin: http://127.0.0.1:4188/admin
-- Data is kept in the Docker volume `workshop-data` (container path `/app/server/data`), so rebuilding the container keeps articles, uploads and the account.
-- **First boot with an empty database** creates the admin from `ADMIN_USERNAME` / `ADMIN_PASSWORD` and seeds demo content. Log in and immediately change the username/password, set the security question, and delete demo articles/messages/collections.
+- Data is stored in the Docker volume `workshop-data` (`/app/server/data` inside the container); rebuilding the container keeps articles, uploads and the account.
+- A first boot with an empty database creates the admin from `.env` and seeds demo content. Log in and immediately change the username/password, set the security question and remove demo articles/notes/collections.
+- Docker is not installed on the machine that prepared this repo, so `Dockerfile` / `docker-compose.yml` have not been built locally; check the build log on the first server/platform deployment.
 
-### Option B: Deploy to an online hosting platform
+### Option B: Hosting platform
 
-1. Push to GitHub first.
-2. Create a service from the GitHub repository and choose **Dockerfile** as the build method (the Dockerfile is at the repository root).
-3. Set environment variables: `SITE_URL=https://your-domain`, `CONTACT_EMAIL=you@example.com`; set `ADMIN_USERNAME` / `ADMIN_PASSWORD` before the first boot (only used for a new empty database; later changes go through the admin UI).
-4. Mount a persistent disk/volume at `/app/server/data`. Without a persistent disk, the database and uploads disappear when the service restarts. Platforms usually inject `PORT` and terminate TLS; the app reads `PORT` and `HOST` must be `0.0.0.0` (already set in the Dockerfile).
-5. After the first online start, open `/admin`, change the account/password, set the security question, clear demo content and replace the ICP placeholder.
-6. To keep your current local content online: stop the old local service, then copy/upload the whole local `server/data/` directory to the server's persistent volume `/app/server/data`. Never commit the database to GitHub. Alternatively start online from an empty database and re-enter content in the admin.
+1. Create a service from this GitHub repository and choose the root `Dockerfile` as the build method.
+2. Set `SITE_URL=https://your-domain`, `CONTACT_EMAIL=you@example.com`, and `ADMIN_USERNAME` / `ADMIN_PASSWORD` before the first start.
+3. Mount a persistent disk/volume at `/app/server/data`; platforms inject `PORT`, and `HOST=0.0.0.0` is already set in the Dockerfile.
+4. After the first online start, open `/admin`, change the password, set a security question, remove demo content and replace the ICP placeholder.
+5. To carry over existing local content: stop the local service, then copy/upload the whole local `server/data/` directory to `/app/server/data`. Never commit it to GitHub.
 
-> Pre-launch checklist: `server/data/` is not in Git; the admin password is not the demo password; the security question is set; `SITE_URL` matches the domain; uploaded images open via `https://your-domain/uploads/...`; the ICP placeholder has been replaced.
+### About `/uploads/...` paths (important)
 
-### What is needed for the next push
+`/uploads/2026/12/xxxx.webp` or `/uploads/demo/xxx.mp4` is **not a path on your computer**; it is a site-relative URL. The file is stored in `server/data/uploads/…` and served at `https://your-domain/uploads/…`. The upload button fills this path automatically — no need to change it after deployment. When migrating servers, move `server/data/` together with the code. Do not enter `C:\...` or `file://` paths; they will not work after deployment.
 
-- GitHub repository URL (for this workspace: `git@github.com:amai100/diy.github.io.git`; the original repository history is preserved).
-- Authorization: a machine with SSH access to that repository, or a fine-grained token limited to this repository's **Contents: write**.
+### Still to do / confirm before go-live
 
-> Note: Docker is not installed on the machine where this was prepared, so the `Dockerfile` / `docker-compose.yml` were written for this Node 24 + SQLite setup but have not been built locally. Check the build log on the hosting platform the first time; adjust if the platform has special Node version or `DATA_DIR` requirements.
+1. **Server and domain not purchased yet**; deploy as above once bought. The old custom domain `diyjqrgf.bbroot.com` currently has an HTTPS certificate problem (HTTP works); fix Pages/DNS or use a new domain.
+2. **Guangdong individual ICP filing + notes**: confirm with Tencent Cloud filing support whether “individual + Guangdong + owner-only notes” is acceptable; otherwise choose a Hong Kong lightweight server.
+3. **Before launch**: replace the demo password/username, set the security question, remove demo content, and replace `粤ICP备XXXXXXXX号（示例占位）` in Admin → Site content → Footer filing/copyright.
+4. **Still code-maintained**: capability/principle/direction cards, statistics, resource/platform cards and links (`site/src/data/site.ts` / `site.en.ts`).
+5. **Optional**: email notifications for new notes, TOTP 2FA, captcha, RSS/sitemap. The security question is local self-service recovery — remember the answer.

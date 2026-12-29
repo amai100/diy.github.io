@@ -170,6 +170,7 @@
     collectionEditor: null,
     siteReleasedVisible: 4,
     siteWipVisible: 4,
+    siteShowEnglish: false,
     siteContent: null,
     messages: [],
     messageKinds: { request: "需求", feedback: "建议", collab: "合作", other: "其他" },
@@ -1055,14 +1056,9 @@
             </div>
             <div class="a-panel__body">${recentMessages}</div>
           </div>
-          <div class="a-panel">
-            <div class="a-panel__head"><h2 class="a-panel__title">快捷操作</h2></div>
-            <div class="quick-actions">
-              <a class="quick-action" href="#/articles/new">${icon("plus")}写新文章</a>
-              <a class="quick-action" href="#/messages">${icon("mail")}查看留言</a>
-              <a class="quick-action" href="/contact" target="_blank" rel="noopener">${icon("external")}打开留言页</a>
-              <a class="quick-action" href="/articles" target="_blank" rel="noopener">${icon("file")}看工房日志</a>
-            </div>
+          <div class="tip-card">
+            <span class="tip-card__mark" aria-hidden="true">i</span>
+            <div><strong>留言是私密的。</strong>访客不用登录；提交后只会拿到一个回执编号，内容不会出现在公开页面、不会出现在页面源码或接口里，只有这里看得到。</div>
           </div>
         </div>
         <div class="dashboard-col dashboard-side">
@@ -1073,9 +1069,14 @@
             </div>
             <div class="a-panel__body">${recentArticles}</div>
           </div>
-          <div class="tip-card">
-            <span class="tip-card__mark" aria-hidden="true">i</span>
-            <div><strong>留言是私密的。</strong>访客不用登录；提交后只会拿到一个回执编号，内容不会出现在公开页面、不会出现在页面源码或接口里，只有这里看得到。</div>
+          <div class="a-panel">
+            <div class="a-panel__head"><h2 class="a-panel__title">快捷操作</h2></div>
+            <div class="quick-actions">
+              <a class="quick-action" href="#/articles/new">${icon("plus")}写新文章</a>
+              <a class="quick-action" href="#/messages">${icon("mail")}查看留言</a>
+              <a class="quick-action" href="/contact" target="_blank" rel="noopener">${icon("external")}打开留言页</a>
+              <a class="quick-action" href="/articles" target="_blank" rel="noopener">${icon("file")}看工房日志</a>
+            </div>
           </div>
         </div>
       </div>`;
@@ -3103,7 +3104,7 @@
           ${wipFieldMarkup(item, "summaryZh", "摘要", { textarea: true, rows: 3, max: 400 })}
           ${wipFieldMarkup(item, "tagsZh", "标签（逗号分隔）", { max: 240 })}
         </div>
-        <div class="site-lang-col">
+        <div class="site-lang-col site-en-only">
           <span class="site-lang-col__label">English</span>
           ${wipFieldMarkup(item, "titleEn", "Title", { max: 160 })}
           ${wipFieldMarkup(item, "categoryEn", "Category", { max: 100 })}
@@ -3180,7 +3181,7 @@
           ${releasedFieldMarkup(item, "cover", "封面地址（/uploads/… 或 https://…）", { max: 300, placeholder: "/uploads/…" })}
           ${releasedFieldMarkup(item, "coverAltZh", "封面说明（中文）", { max: 240 })}
         </div>
-        <div class="site-lang-col">
+        <div class="site-lang-col site-en-only">
           <span class="site-lang-col__label">English</span>
           ${releasedFieldMarkup(item, "titleEn", "Title", { max: 160 })}
           ${releasedFieldMarkup(item, "categoryEn", "Category", { max: 100 })}
@@ -3199,7 +3200,7 @@
             ${releasedFieldMarkup(item, "noteZh", "备注", { textarea: true, rows: 2, max: 800 })}
             ${releasedFieldMarkup(item, "stationNoteZh", "3D 试验台提示", { textarea: true, rows: 2, max: 400 })}
           </div>
-          <div class="site-lang-col">
+          <div class="site-lang-col site-en-only">
             <span class="site-lang-col__label">English</span>
             ${releasedFieldMarkup(item, "descriptionEn", "Full description", { textarea: true, rows: 4, max: 9000 })}
             ${releasedFieldMarkup(item, "noteEn", "Note", { textarea: true, rows: 2, max: 1200 })}
@@ -3232,7 +3233,7 @@
     const control = opts.textarea
       ? `<textarea class="a-textarea" rows="${opts.rows || 3}" maxlength="${max}" data-copy-field="${group}.${key}"${placeholder}>${esc(value)}</textarea>`
       : `<input class="a-input" type="text" maxlength="${max}" data-copy-field="${group}.${key}" value="${esc(value)}" autocomplete="off"${placeholder}>`;
-    return `<label class="a-field"><span class="a-label">${esc(label)}${hint}</span>${control}</label>`;
+    return `<label class="a-field${key.endsWith("En") ? " site-en-only" : ""}"><span class="a-label">${esc(label)}${hint}</span>${control}</label>`;
   }
 
   function renderSiteContentView() {
@@ -3249,13 +3250,14 @@
     view.innerHTML = `<div class="view-head">
         <div>
           <h1 class="view-title">站点内容</h1>
-          <p class="view-sub">在这里改首页品牌、首屏、页面正文、顶部导航、已发布项目、在研项目和页脚备案信息；不用改代码。保存后 3D 首页刷新即可看到，文章/留言页的页头与页脚立即生效。英文留空时会先用中文内容顶上；日志文章请到「文章管理」里改。</p>
+          <p class="view-sub">在这里改首页品牌、首屏、页面正文、顶部导航、已发布项目、在研项目和页脚备案信息；不用改代码，<strong>默认只显示中文，只写中文即可</strong>。英文内容是可选的手动校对，点右上角「英文内容（可选）」才会显示；日志文章请到「文章管理」里改。</p>
         </div>
         <div class="view-head__actions">
+          <button class="a-btn a-btn--ghost" type="button" data-toggle-site-en aria-controls="site-form" aria-expanded="${state.siteShowEnglish ? "true" : "false"}">${state.siteShowEnglish ? "隐藏英文内容" : "英文内容（可选）"}</button>
           <button class="a-btn a-btn--primary" type="submit" form="site-form" data-site-save>${icon("save")}保存站点内容</button>
         </div>
       </div>
-      <form id="site-form" class="site-editor" novalidate>
+      <form id="site-form" class="site-editor${state.siteShowEnglish ? "" : " hide-en"}" novalidate>
         <section class="site-card">
           <div class="site-card__head">
             <h2 class="site-card__title">品牌文案</h2>
@@ -3263,13 +3265,13 @@
           </div>
           <div class="site-two-col">
             <label class="a-field"><span class="a-label">品牌名（中文）</span><input class="a-input" type="text" data-site-field="zh" value="${esc(settings.brand?.zh || "")}" maxlength="60" autocomplete="off"></label>
-            <label class="a-field"><span class="a-label">Brand name (English)</span><input class="a-input" type="text" data-site-field="en" value="${esc(settings.brand?.en || "")}" maxlength="80" autocomplete="off"></label>
+            <label class="a-field site-en-only"><span class="a-label">Brand name (English)</span><input class="a-input" type="text" data-site-field="en" value="${esc(settings.brand?.en || "")}" maxlength="80" autocomplete="off"></label>
             <label class="a-field"><span class="a-label">首屏大标题（中文）<span class="a-label__hint">用 | 分行</span></span><input class="a-input" type="text" data-site-field="heroZh" value="${esc(settings.brand?.heroZh || "")}" maxlength="60" autocomplete="off"></label>
-            <label class="a-field"><span class="a-label">Hero headline (English)<span class="a-label__hint">separate lines with |</span></span><input class="a-input" type="text" data-site-field="heroEn" value="${esc(settings.brand?.heroEn || "")}" maxlength="100" autocomplete="off"></label>
+            <label class="a-field site-en-only"><span class="a-label">Hero headline (English)<span class="a-label__hint">separate lines with |</span></span><input class="a-input" type="text" data-site-field="heroEn" value="${esc(settings.brand?.heroEn || "")}" maxlength="100" autocomplete="off"></label>
             <label class="a-field"><span class="a-label">高亮词（中文）<span class="a-label__hint">留空则不加下划线</span></span><input class="a-input" type="text" data-site-field="highlightZh" value="${esc(settings.brand?.highlightZh || "")}" maxlength="30" autocomplete="off"></label>
-            <label class="a-field"><span class="a-label">Highlight word (English)<span class="a-label__hint">leave empty for no underline</span></span><input class="a-input" type="text" data-site-field="highlightEn" value="${esc(settings.brand?.highlightEn || "")}" maxlength="40" autocomplete="off"></label>
+            <label class="a-field site-en-only"><span class="a-label">Highlight word (English)<span class="a-label__hint">leave empty for no underline</span></span><input class="a-input" type="text" data-site-field="highlightEn" value="${esc(settings.brand?.highlightEn || "")}" maxlength="40" autocomplete="off"></label>
             <label class="a-field"><span class="a-label">品牌标语（中文）</span><input class="a-input" type="text" data-site-field="taglineZh" value="${esc(settings.brand?.taglineZh || "")}" maxlength="160" autocomplete="off"></label>
-            <label class="a-field"><span class="a-label">Tagline (English)</span><input class="a-input" type="text" data-site-field="taglineEn" value="${esc(settings.brand?.taglineEn || "")}" maxlength="180" autocomplete="off"></label>
+            <label class="a-field site-en-only"><span class="a-label">Tagline (English)</span><input class="a-input" type="text" data-site-field="taglineEn" value="${esc(settings.brand?.taglineEn || "")}" maxlength="180" autocomplete="off"></label>
           </div>
         </section>
         ${SITE_COPY_CARDS.map(
@@ -3291,11 +3293,11 @@
             <p class="site-card__hint">3D 首页顶部「工房 / 作品 / 发球机 / 资料 / 联络 / 日志 / 写留言」以及普通页面导航都会跟着变。这里改的是短名称，房间里的完整标题不变。</p>
           </div>
           <div class="site-nav-grid" role="group" aria-label="顶部导航名称">
-            <span class="site-nav-grid__head">入口</span><span class="site-nav-grid__head">中文</span><span class="site-nav-grid__head">English</span>
+            <span class="site-nav-grid__head">入口</span><span class="site-nav-grid__head">中文</span><span class="site-nav-grid__head site-en-only">English</span>
             ${SITE_NAV_FIELDS.map(
               ([key, label]) => `<span class="site-nav-grid__label">${esc(label)}</span>
                 <input class="a-input" type="text" data-nav-lang="zh" data-nav-field="${key}" aria-label="${esc(label)} 中文" value="${esc(nav.zh?.[key] || "")}" maxlength="24" autocomplete="off">
-                <input class="a-input" type="text" data-nav-lang="en" data-nav-field="${key}" aria-label="${esc(label)} English" value="${esc(nav.en?.[key] || "")}" maxlength="24" autocomplete="off">`,
+                <input class="a-input site-en-only" type="text" data-nav-lang="en" data-nav-field="${key}" aria-label="${esc(label)} English" value="${esc(nav.en?.[key] || "")}" maxlength="24" autocomplete="off">`,
             ).join("")}
           </div>
         </section>
@@ -3303,7 +3305,7 @@
           <div class="site-card__head site-card__head--row">
             <div>
               <h2 class="site-card__title">已发布项目</h2>
-              <p class="site-card__hint">显示在 3D「作品档案」的已发布列表里，也可以翻阅完整档案、看演示链接。每个项目至少填一个标题（中文或英文），另一种语言留空时会先用已有语言顶上；封面、技术参数、按钮链接和完整说明都在下面的折叠区里。项目超过 4 个时，3D 档案会先显示 4 个，再用「查看全部」展开。</p>
+              <p class="site-card__hint">显示在 3D「作品档案」的已发布列表里，也可以翻阅完整档案、看演示链接。<strong>默认只填中文即可</strong>，英文为可选内容（点右上角「英文内容（可选）」才会显示，留空时会先用中文顶上）；封面、技术参数、按钮链接和完整说明都在下面的折叠区里。项目超过 4 个时，3D 档案会先显示 4 个，再用「查看全部」展开。</p>
             </div>
             <button class="a-btn a-btn--ghost a-btn--sm" type="button" data-released-add>${icon("plus")}添加已发布项目</button>
           </div>
@@ -3329,7 +3331,7 @@
           <div class="site-card__head site-card__head--row">
             <div>
               <h2 class="site-card__title">在研项目</h2>
-              <p class="site-card__hint">显示在 3D「作品档案」的在研列表里。至少填一个标题（中文或英文）；另一种语言留空时会先用已有语言顶上。项目超过 4 个时，后台先显示 4 个，点下方「显示更多」继续编辑；3D 前台会先显示 6 个，再按需展开。</p>
+              <p class="site-card__hint">显示在 3D「作品档案」的在研列表里。<strong>默认只填中文即可</strong>，英文为可选内容（点右上角「英文内容（可选）」才会显示，留空时会先用中文顶上）。项目超过 4 个时，后台先显示 4 个，点下方「显示更多」继续编辑；3D 前台会先显示 6 个，再按需展开。</p>
             </div>
             <button class="a-btn a-btn--ghost a-btn--sm" type="button" data-wip-add>${icon("plus")}添加在研项目</button>
           </div>
@@ -3371,6 +3373,18 @@
         </div>
       </form>`;
     bindSiteForm();
+    $("[data-toggle-site-en]")?.addEventListener("click", (event) => {
+      const button = event.currentTarget;
+      state.siteShowEnglish = !state.siteShowEnglish;
+      $("#site-form")?.classList.toggle("hide-en", !state.siteShowEnglish);
+      if (button instanceof HTMLElement) {
+        button.textContent = state.siteShowEnglish ? "隐藏英文内容" : "英文内容（可选）";
+        button.setAttribute("aria-expanded", String(state.siteShowEnglish));
+      }
+      if (state.siteShowEnglish) {
+        $(".site-en-only", $("#site-form"))?.scrollIntoView({ block: "nearest" });
+      }
+    });
   }
 
   async function saveSiteContent() {
