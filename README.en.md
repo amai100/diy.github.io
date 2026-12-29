@@ -1,130 +1,130 @@
-# DIY Robot Workshop · Website
+# DIY Robot Workshop · Personal Website Upgrade (local demo)
 
-[中文](README.md) · **English**
+[中文](README.md) | **English**
 
-Turn ideas into moving machines.
+Built on the original walk-in 3D workshop website, this upgrade adds **an article CMS, Markdown writing, image uploads, inline video, private notes, admin login with username/password changes, password recovery with a security question, article search and collections, admin-managed published / in-progress projects, Chinese/English switching, a recycle bin with revisions, an admin-editable site content panel, and ICP/copyright templates**.
 
-A walk-in 3D night maker workshop: click objects in the room to flip through the files, or switch to first-person view, walk around the room, jump up to see the top shelf, and try topspin / flat / backspin balls on the tee-machine console. **Desktop uses keyboard + mouse; phones and tablets use a virtual joystick + touch buttons.**
+> This is currently a **local demo**: the entry point is `127.0.0.1:4188`, not a public address. A domain and server have not been purchased yet. Demo data lives in `server/data/` and can be reset at any time.
 
-![Hero: the workshop diorama](docs/screenshots/01-hero.png)
+## Try it now
 
-| First-person walk-in | Launcher dossier |
-| --- | --- |
-| ![First-person](docs/screenshots/03-first-person.png) | ![Launcher dossier](docs/screenshots/09-launcher-panel.png) |
+When the demo service is running:
 
-| Launcher head | Three ball trajectories |
-| --- | --- |
-| ![Launcher head](docs/screenshots/13-launcher-mechanism.png) | ![Trajectories](docs/screenshots/21-modes-compare.jpg) |
+| Entry | URL |
+|---|---|
+| Home | http://127.0.0.1:4188/ |
+| Journal | http://127.0.0.1:4188/articles |
+| Leave a note | http://127.0.0.1:4188/contact |
+| Admin | http://127.0.0.1:4188/admin |
+| English journal | http://127.0.0.1:4188/en/articles |
 
-![Mobile first-person: joystick on the left, mode / jump / crouch / fire on the right, exit top-right](docs/screenshots/24-mobile-first-person.png)
+**Default demo admin account**: `admin` / `gongfang2026` (only used when the database is first created empty; if you have changed the username or password, use the new ones). After logging in, go to **Account & Security** to change the login name and password and set a security question.
 
-> Status: **live** — source on `amai100/diy.github.io` `main` (matches local), built and deployed by GitHub Actions. Public URL: [https://amai100.github.io/diy.github.io/](https://amai100.github.io/diy.github.io/) → [http://diyjqrgf.bbroot.com/](http://diyjqrgf.bbroot.com/). The legacy site is preserved on branch `backup/legacy-jekyll`; the old custom domain is kept in `public/CNAME`.
+- If the page does not open, double-click **`start-demo.cmd`** in the workspace root; it starts the service and opens the site. Node.js 24+ is required.
+- See **[server/README.md](server/README.md)** for detailed operations, data reset, backup, security and go-live notes.
+- See **[site/README.md](site/README.md)** for the original 3D site documentation (also available in Chinese only; the upgraded site's README is this file).
 
----
+## What's included
 
-## 1. Run locally
+- **3D workshop home**: the original walk-in 3D workshop (overview, first person, launcher test firing, project archive, sound); the computer screen, blueprint, posters, notes and tool/equipment labels inside the 3D scene follow the language switch.
+- **Journal / articles**: `/articles` list and reading pages, independent from the Three.js home so they load faster. Markdown, click-to-zoom images, inline MP4 playback, Bilibili embeds; 16:9 centred covers. Code blocks have a **Copy / 已复制** button in the top-right corner.
+- **Only write Chinese**: Chinese is the only required language. The editor defaults to the Chinese panel; the optional **English (optional)** tab is only for manual polishing. Missing English fields are machine-translated and cached automatically (title, excerpt, body and tags), and a Chinese body is still auto-translated even if you already wrote an English title. Hand-written fields always win. Toolbar: **B / I / H2 / H3 / quote / code block / link / image / video** (the article title is already H1, so no H1 button in the body toolbar).
+- **Article search / collections / pagination**: search Chinese and English titles, excerpts, bodies and tags on the journal page; filter by collection; 7 notes per page. Admin **Collections** can create, rename, reorder and delete collections (deleting a collection keeps its articles). The article editor can assign a collection, and article pages link back to it. Admin article management also has search, collection filter and pagination.
+- **Private notes (messages)**: visitors can leave a note at `/contact` without an account; notes are visible **only in the admin inbox**, never on public pages or unauthenticated APIs. Admin can read, mark read/unread, add private notes, archive and delete. Every message row has an **inline delete** button with confirmation — no need to open the detail first. There is intentionally no "clear all messages" action, to avoid accidental data loss.
+- **Published / in-progress projects**: published projects are no longer hard-coded. Admin → **Site content → Released projects** supports add/delete/edit, reordering, binding a project to the 3D launcher, and fields for Chinese/English title, category, status, summary, full description, tags, cover and alt text, specs, links and notes. WIP projects remain editable. The archive panel shows 4 released and 6 WIP projects first, with **View all / Show more** controls for overflow; the 3D monitor list follows the same project data on refresh.
+- **Admin & content**: `/admin` login; articles CRUD, drafts, preview, covers, tags, slugs, image upload (auto-compressed to WebP), recycle bin with restore / permanent delete and **Empty recycle bin** (with a second confirmation that permanently removes trashed articles and their revisions, never active articles), automatic revision backup (latest 30) with restore. The dashboard uses two balanced columns: recent notes + quick actions on the left, recent articles + privacy tip on the right.
+- **Site content panel**: brand name, hero headline (separate lines with `|`) and highlight word, tagline, hero lead/hints, 7 navigation labels (zh/en), about copy, resources/community/contact copy, released and WIP projects, footer ICP/copyright and public security filing. Refreshing the 3D home shows the changes; journal/contact headers and footers update immediately. Some cards (capabilities/principles/directions, stats, resource/platform cards and links) are still maintained in `site/src/data/`.
+- **Password recovery**: login → **Forgot password? Recover with security question**; the answer must match the one set in **Account & Security**, then you can set a new password. All old sessions are invalidated. Answers are hashed with scrypt and never returned by the API. If no security question was set, self-service recovery is not possible — set one after your first login.
+- **Chinese / English switching**: `中 / EN` on the home, article and contact pages; 3D navigation, hero, archive panel, HUD and scene textures switch too, including the red seal on the BUILD · CODE · SHARE board (工房 in Chinese, DIY in English).
+- **Security**: scrypt password hashes, HttpOnly sessions, admin API authentication, write-only public messages, XSS filtering, upload type/size limits, honeypot and rate limits, same-origin checks for admin writes, safe filing links (http/https only).
 
-Requirements: Node.js ≥ 20 (developed on v24), npm (no pnpm).
+## Directory layout
 
-```bash
+```text
+个人网站升级/
+├─ start-demo.cmd      Double-click to start the local demo
+├─ Dockerfile / docker-compose.yml / .env.example   One-command container deployment
+├─ site/               Original 3D site source (Vite + TypeScript + Three.js), plus i18n/English content
+├─ server/             New Node backend + SQLite + article/contact pages + admin UI
+│  ├─ README.md        Operations, config, backup, QA, go-live notes (Chinese)
+│  ├─ web/admin/       Admin front-end
+│  ├─ web/portal/      Public article/contact styles and scripts
+│  ├─ seed-content/    Demo article Markdown
+│  ├─ scripts/demo-qa.mjs  Full-stack automated QA
+│  └─ data/            Runtime data (SQLite + uploads; git-ignored, never commit)
+├─ deliverables/demo/  Curated round-2 screenshots and QA report
+└─ archive/            Old site and reference material (local only, not in Git)
+```
+
+## Verification
+
+- Full-stack demo QA: `cd server; npm run qa` (uses port 4198 and a separate data directory, so the demo data on 4188 is untouched). Report: `deliverables/demo/qa-report.json` — **183/183 passed, 0 console errors/warnings**.
+- Original 3D workshop regression: `cd site; $env:BASE_URL='http://127.0.0.1:4188/'; node scripts/final-qa.mjs` — **77/77 passed, 0 console errors/warnings**.
+
+## Not done yet / confirm before go-live
+
+1. **Domain + server not purchased yet**: buy after you have tried the demo and confirmed requirements; no cost is needed to keep testing locally.
+2. **ICP filing in Guangdong + private notes**: confirm with the filing support whether "individual + Guangdong + notes visible only to the site owner" is acceptable; if yes, an mainland lightweight server with ICP filing; otherwise a Hong Kong lightweight server (no ICP, cross-border latency).
+3. **Formal deployment**: HTTPS, daily backups, replacing the demo password and removing demo content; Docker files are ready, see below.
+4. **Still code-maintained**: capability/principle/direction cards, statistics, resource/platform cards and links (`site/src/data/site.ts` / `site.en.ts`).
+5. **Replace the ICP placeholder** before going live: Admin → Site content → Footer filing/copyright; replace `粤ICP备XXXXXXXX号（示例占位）` with the real number (public security filing optional).
+6. **Optional**: email notifications for new notes, TOTP 2FA, captcha, RSS/sitemap. The security question is local self-service recovery and does not depend on email/SMS — remember the answer.
+
+## Manual local run
+
+```powershell
+# First time or after changing front-end code
 cd site
 npm install
-npm run dev        # dev: http://127.0.0.1:4188/
-npm run build      # typecheck + Vite build to dist/
-npm run preview    # preview the production build on http://127.0.0.1:4188/
+npm run build
+
+# Start the demo (Node 24+)
+cd ../server
+npm install
+npm start
 ```
 
-`vite.config.ts` uses `base: "./"` and `build.outDir: "dist"`; dev/preview are pinned to port 4188. The production build (`npm run preview`) is the source of truth for delivery.
+You can also simply double-click `start-demo.cmd`.
 
-## 2. Features
+## Push to GitHub and put it online
 
-- **3D cutaway workshop**: pegboard / tall shelf / radio on the left; long workbench (soldering iron, oscilloscope, monitor) on the back wall; 3D printer + rolling test bench (ball launcher + Sculta robot arm) on the right; night window with a live clock; six clickable zones.
-- **First-person walk-in** (desktop + phone/tablet): enter via the orange primary button “走进工房 · 第一人称” (available on the phone hero too); exit via “回全景” in the top bar or the touch exit button.
-  - **Desktop**: `W A S D` / arrow keys to walk; `Shift` to run; `Space` to jump (high enough to see the top shelf, upper pegboard row and sign); hold `C` to crouch (eye 1.62 → 1.02 m; slower, can't jump). **Crouch to enter under the left-wall parts shelf** (≈1.3 m clearance); releasing `C` under it keeps you crouched, walking out stands you up; standing walk-in is blocked and you can't jump under it.
-  - **Phone/tablet touch**: left-bottom **virtual joystick** to walk; **drag on the scene** to look around; right-bottom buttons: **Mode** (cycles topspin → flat → backspin), **Jump**, **Crouch** (tap to toggle), **Fire** (tap for one ball; hold ~0.42 s to auto-fire at ~0.55 s intervals); top-right **回全景** exits. Tap objects / floating labels to open dossiers.
-  - Clicking an object, hotspot label or top navigation opens the dossier drawer **over the current first-person view** without leaving first-person; closing it (tap outside / × / Esc) returns to the same spot and heading. Only “回全景” or another Esc exits.
-  - Colliders only block real furniture (workbench, shelves, printer station, test bench); skirting, catch zone and open floor are walkable; stools/cartons have no invisible walls. The left-wall parts shelf uses clearance-height collision as described above.
-- **Launcher — three modes** (playable directly in first-person):
-  - Order: **topspin → flat → backspin** (flat in the middle): `1` topspin / `2` flat / `3` backspin, `Q` / `E` cycle, `F` fires; **hold `F` to auto-fire** (~0.55 s per ball, stops on release).
-  - Gamepad-style 3D console: D-pad `↑↓` pitch / `←→` yaw (≈6° per press; yaw rotates 360° continuously), a `MODE ▲/▼` column and a raised `FIRE` button. First-person keyboard: `I` up / `K` down, `J` right / `L` left (tuned to feel), or click the 3D keys.
-  - Pitch range −25° (up) … +18° (down); yaw unlimited 360°+ (HUD normalises to −180°…+180°). Manual angles **stay where you set them** (no auto-return); switching modes never moves the head or turret. Balls leave along the barrel's actual direction; turned sideways/backwards they fly that way (no auto-aim).
-  - **Trajectories**: all three modes leave the round muzzle **level** (vy = 0) and fly straight for ~0.18 s; flat stays level and leaves the open front edge; topspin then curves up and backspin curves down, symmetric about the flat line. Balls are cleaned up after leaving the open front (no invisible walls). Named for the “topspin = up / backspin = down” stylisation, not real Magnus physics.
-  - Mode changes keep head/turret still; friction wheels briefly spin differentially; screen, panel and HUD highlight in sync; the small console screen highlights only the active mode; launch counts accumulate across both entries.
-- **Projects**: 001 ping-pong ball launcher (iterating), 002 4G + GPS anti-loss locator (open-sourced · V1.0, real board photo + two Bilibili videos + JLC open-source project), 003 UWB, 004 second-gen launcher, 005 locator V2 (base station + WiFi / low power / geofence / OTA).
-- **Other details**: official round LOGO loader; single top navigation (Workshop / Projects / Launcher / Resources / Contact) replacing the old bottom bar; wall clock follows the visitor's local time; 3D printer filament follows the moving print head; sealed window/wall seams; `og-cover.jpg` and WebGL fallback `fallback-room.jpg`; `prefers-reduced-motion`; keyboard focus and `Esc`.
-- **Mobile** (< 900px): overview + six-zone sheet + “目录” menu, **plus first-person** with joystick and touch buttons; dossiers open over the current view and closing returns to walking.
-- **Sound**: **ON by default** (“声音：开”); due to browser autoplay rules, WebAudio starts on the first click / key / touch (no AudioContext before that, no autoplay warning); tap “声音” to mute. Background is a **generative sparse music-box melody** (A-minor pentatonic random walk, notes of varying lengths, long rests, occasional high lonely notes, soft low harmony and long echo; no fixed loop, no audio files, no noise/hum/drone); click and launch SFX retained.
+**Important: GitHub hosts source code only; it cannot run this site's admin backend.** Articles, admin login, uploads and SQLite all need a Node 24 server. GitHub Pages only serves static files and cannot run `server/`, so the admin will **not** work on GitHub Pages. To open both the **website and the admin** online, deploy with Docker or Node on a hosting platform (Zeabur, Railway, Render, Fly.io, Tencent Cloud Lighthouse, etc.) and attach a persistent disk to `server/data/`.
 
-## 3. Add / edit projects
+### What is NOT in the Git repository
 
-Single source of truth: `src/data/site.ts`.
+- `server/data/` (SQLite DB, uploaded images/videos, notes, password hashes, logs) is excluded by `.gitignore` and **never pushed to GitHub**. Your existing articles, projects and uploads live there — back it up; to move servers, copy the whole `server/data/` directory.
+- `archive/` (old site reference), `node_modules/`, `site/dist/` and old development screenshots stay local.
+- Only the curated round-2 screenshots (`deliverables/demo/`) and `qa-report.json` are tracked.
 
-- Add a project: append to `projects`, keep `index` sequential; `kind: "released"` → Released, `"wip"` → In progress; fill `title` / `summary` / `description` / `tags` / `specs` / `links` / `note`.
-- Project photo: put it at `public/assets/img/projects/<slug>.jpg`, then add `cover: "assets/img/projects/<slug>.jpg"`, `coverAlt`, optional `coverCaption`.
-- 3D monitor list: `archiveScreenTexture()` in `src/scene/textures.ts` (currently 001–004).
-- Text / links / community / principles / direction: all in `src/data/site.ts`; `docs/content-audit.md` records where every legacy item went.
-- Launcher numbers: `MODE_SPECS` in `src/scene/launch.ts`; geometry & colliders in `src/scene/workshop.ts` (`FP_OBSTACLES`); head structure in `src/scene/props/rightBench.ts`.
-- After changing photos, regenerate the share image: `python scripts/make-share.py` (after `make-share-raw.mjs`).
+### About upload paths (important)
 
-## 4. Structure
+`/uploads/2026/12/xxxx.webp` or `/uploads/demo/xxx.mp4` in an article is **not a path on your computer**; it is a site-relative URL. The file is actually stored in the server's `server/data/uploads/…` folder and served at `https://your-domain/uploads/…`. The upload button inserts this path automatically — **you do not need to change it to a public URL**. When migrating servers, move `server/data/` along with the code and the paths keep working. Do not enter `C:\...` or `file://` paths; they will not load after deployment.
 
-```
-site/
-  index.html              entry + loader + no-JS fallback
-  src/
-    main.ts               UI state machine, events, scene bridge, touch controls
-    data/site.ts          all content (single source of truth)
-    ui/                   topbar / hero / drawer / menu / icons / HTML helpers
-    styles/               tokens / base / scene / ui
-    scene/                renderer, camera, post-processing, room, workbench, walls, audio
-      props/              leftWall.ts / rightBench.ts / rightBench-aux.ts
-      launch.ts           balls, modes, muzzle puff, catch zone
-      workshop.ts         render loop, first-person, colliders, pickables, debug hooks
-    data/types.ts         content types
-  public/
-    assets/img/           logo, project photos, OG, fallback, blueprint
-    assets/brand/seal.svg secondary red seal
-    models/desk-robot-arm.glb
-    CNAME                 legacy custom domain diyjqrgf.bbroot.com (kept)
-    .nojekyll             static Pages marker
-  scripts/                final QA, screenshots, recording, share-image scripts
-  docs/                   DESIGN.md / content-audit.md / forma-usage.md / screenshots/
-  .github/workflows/deploy.yml   GitHub Pages build & deploy
+### Option A: Docker (test locally first)
+
+```powershell
+copy .env.example .env     # set ADMIN_PASSWORD / CONTACT_EMAIL / SITE_URL before the FIRST start
+docker compose up -d --build
 ```
 
-> This repository contains `site/` only. Sibling `../deliverables/` (screenshots/videos/QA) and `../archive/` (legacy site, reference, Sculta tool) are local delivery/archive folders, not pushed (README screenshots are copied into `docs/screenshots/`).
+- Site: http://127.0.0.1:4188/ ; Admin: http://127.0.0.1:4188/admin
+- Data is kept in the Docker volume `workshop-data` (container path `/app/server/data`), so rebuilding the container keeps articles, uploads and the account.
+- **First boot with an empty database** creates the admin from `ADMIN_USERNAME` / `ADMIN_PASSWORD` and seeds demo content. Log in and immediately change the username/password, set the security question, and delete demo articles/messages/collections.
 
-## 5. GitHub Pages deployment
+### Option B: Deploy to an online hosting platform
 
-- Push to `main` (or manual `workflow_dispatch`) → `npm ci && npm run build` → upload `dist/` → deploy Pages; `base: "./"` works for both user and project pages.
-- Target repo: `https://github.com/amai100/diy.github.io`. Legacy `main` (Jekyll old site) is preserved on remote branch **`backup/legacy-jekyll`**; the new site replaced `main` with `git push --force-with-lease origin main`.
-- Custom domain: legacy `CNAME` `diyjqrgf.bbroot.com` is kept in `public/CNAME`; legacy canonical/og:url was `http://diyjqrgf.bbroot.com/` and the new site matches it (`brand.url` in `src/data/site.ts`, canonical / og:url / og:image in `index.html`). If HTTPS or the domain changes later, update these three places together.
-- **Deployed**: latest `main` (including mobile first-person and bilingual README); Actions `Deploy to GitHub Pages` green; live assets match the local build. Local `origin` is `ssh://git@ssh.github.com:443/amai100/diy.github.io.git` (port 22 blocked on this network; public key added to GitHub).
-- Legacy `robots.txt`, site verification files and filing numbers were not migrated; ICP / police filing numbers remain empty in `brand.legal` (shown only when filled, never invented).
-- If you prefer not to use Actions, build with `npm run build` and publish `dist/` to a Pages branch (include `.nojekyll`).
+1. Push to GitHub first.
+2. Create a service from the GitHub repository and choose **Dockerfile** as the build method (the Dockerfile is at the repository root).
+3. Set environment variables: `SITE_URL=https://your-domain`, `CONTACT_EMAIL=you@example.com`; set `ADMIN_USERNAME` / `ADMIN_PASSWORD` before the first boot (only used for a new empty database; later changes go through the admin UI).
+4. Mount a persistent disk/volume at `/app/server/data`. Without a persistent disk, the database and uploads disappear when the service restarts. Platforms usually inject `PORT` and terminate TLS; the app reads `PORT` and `HOST` must be `0.0.0.0` (already set in the Dockerfile).
+5. After the first online start, open `/admin`, change the account/password, set the security question, clear demo content and replace the ICP placeholder.
+6. To keep your current local content online: stop the old local service, then copy/upload the whole local `server/data/` directory to the server's persistent volume `/app/server/data`. Never commit the database to GitHub. Alternatively start online from an empty database and re-enter content in the admin.
 
-## 6. Assets & credits
+> Pre-launch checklist: `server/data/` is not in Git; the admin password is not the demo password; the security question is set; `SITE_URL` matches the domain; uploaded images open via `https://your-domain/uploads/...`; the ICP placeholder has been replaced.
 
-- Official LOGO: supplied by the owner (blue robot-lab round mark), still used on every platform; UI uses transparent `logo-mark-192.webp` to avoid a dark ring when circular-cropped.
-- Red seal “工房”: a secondary archive stamp, not a replacement for the main logo.
-- 002 locator photo: from the owner's JLC open-source project cover (`oshwhub.com/amai100/ding-wei-qi-xiang-mu-v1-0`), converted to a local JPEG (CC BY-NC-SA 4.0).
-- Sculta 0.4.6 (archived locally in `../archive/forma/`, not pushed): generated the robot-arm GLB, blueprint and verification images; see `docs/forma-usage.md`.
-- Fonts: prefer system Noto Serif/Sans SC and IBM Plex Mono; fall back to Songti / Microsoft YaHei / Consolas; no font files bundled.
-- Legacy ping-pong images, legacy platform logos and old AI-style concept art are not used on the site.
+### What is needed for the next push
 
-## 7. Testing & acceptance
+- GitHub repository URL (for this workspace: `git@github.com:amai100/diy.github.io.git`; the original repository history is preserved).
+- Authorization: a machine with SSH access to that repository, or a fine-grained token limited to this repository's **Contents: write**.
 
-- `node scripts/final-qa.mjs`: **76 automated checks** (desktop flow, 1280/1024/768, 390 phone, mobile FP joystick/jump/crouch/mode/fire/exit, first-person jump/crouch-under-shelf/panel open-close/I-K-J-L/long-press fire, 002 photo & links, WebGL fallback, reduced-motion, zero console errors/warnings). Report → `../deliverables/qa/qa-report.json`; screenshots → `../deliverables/qa/screenshots/`.
-- Manual acceptance screenshots and videos live in `../deliverables/` (not in this repo).
-- Local debug hooks: `window.__workshopDebug` (camera, first-person, modes, counts, pause) and `window.__workshopUi` (dev only).
-
-## 8. TBD / known items
-
-- [x] Push target: `amai100/diy.github.io`; legacy site backed up on `backup/legacy-jekyll`; new site replaced `main` and is deployed.
-- [x] Domain / `CNAME`: kept legacy `diyjqrgf.bbroot.com` (`public/CNAME`), canonical / `og:url` → `http://diyjqrgf.bbroot.com/`.
-- [ ] ICP filing number, police filing number (legacy placeholders; currently empty).
-- [ ] Custom-domain HTTPS certificate: `https://diyjqrgf.bbroot.com/` currently fails the TLS handshake (HTTP works; the legacy site had the same issue) — fix later in Pages settings / DNS.
-- [x] Mobile first-person: supported (virtual joystick + drag look + jump/crouch/mode/fire + exit).
-- [ ] Mouse-lock FPS mode (currently drag-to-look; optional).
-- [ ] WeChat / QQ community QR codes still use the legacy images; replace `community.qr` in `site.ts` when they expire.
-- Known non-blocking: main JS ~860 KB (Three.js not split); slightly different system-font glyphs per OS; post-processing may drop frames on older integrated GPUs.
+> Note: Docker is not installed on the machine where this was prepared, so the `Dockerfile` / `docker-compose.yml` were written for this Node 24 + SQLite setup but have not been built locally. Check the build log on the hosting platform the first time; adjust if the platform has special Node version or `DATA_DIR` requirements.

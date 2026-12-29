@@ -1,0 +1,19 @@
+services:
+  workshop:
+    build: .
+    ports:
+      - "4188:4188"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 4188
+      DATA_DIR: /app/server/data
+      SITE_URL: ${SITE_URL:-http://localhost:4188}
+      CONTACT_EMAIL: ${CONTACT_EMAIL:-1323280131@qq.com}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-gongfang2026}
+    volumes:
+      - workshop-data:/app/server/data
+    restart: unless-stopped
+
+volumes:
+  workshop-data:

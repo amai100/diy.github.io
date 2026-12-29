@@ -1,8 +1,37 @@
+# Dependencies
 node_modules/
-dist/
-dist-ssr/
-*.local
-.DS_Store
-Thumbs.db
+site/node_modules/
+server/node_modules/
+
+# Runtime data — NEVER commit: SQLite DB, uploaded media, messages, password hashes, logs
+server/data/
+server/.qa-data/
+server/.qa-shots/
+*.db
+*.db-shm
+*.db-wal
 *.log
-.vite/
+
+# Build output (rebuilt by npm run build / Docker)
+site/dist/
+
+# Local scratch / reference archives (stay on this machine only)
+_work/
+_tmp*/
+archive/
+
+# Deliverables: only the curated round-2 screenshots and QA report are tracked.
+deliverables/*
+!deliverables/demo/
+deliverables/demo/*
+!deliverables/demo/README.md
+!deliverables/demo/qa-report.json
+!deliverables/demo/screenshots/
+deliverables/demo/screenshots/*
+!deliverables/demo/screenshots/final-round2-*.png
+!deliverables/demo/screenshots/round2-*.png
+!deliverables/demo/screenshots/qa-17-*.png
+!deliverables/demo/screenshots/qa-18-*.png
+!deliverables/demo/screenshots/qa-19-*.png
+!deliverables/demo/screenshots/qa-20-*.png
+!deliverables/demo/screenshots/qa-21-*.png

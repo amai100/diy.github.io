@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+**/.git
+archive
+deliverables
+site/dist
+server/data
+server/.qa-data
+server/.qa-shots
+_tmp*
+_work
+*.log
+*.db
+*.db-shm
+*.db-wal

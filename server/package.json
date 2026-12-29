@@ -1,0 +1,27 @@
+{
+  "name": "diy-workshop-server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "DIY机器人工房 · 文章、留言与管理后台（本地演示版）",
+  "scripts": {
+    "start": "node index.mjs",
+    "dev": "node --watch index.mjs",
+    "qa": "node scripts/demo-qa.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "highlight.js": "^11.11.1",
+    "markdown-it": "^14.1.0",
+    "multer": "^2.0.2",
+    "sanitize-html": "^2.17.0",
+    "sharp": "^0.34.4"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

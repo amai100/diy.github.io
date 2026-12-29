@@ -1,0 +1,925 @@
+{
+  "generatedAt": "2026-12-29T11:11:03.362Z",
+  "base": "http://127.0.0.1:4198",
+  "passed": 183,
+  "failed": 0,
+  "total": 183,
+  "consoleErrors": [],
+  "checks": [
+    {
+      "name": "3D home (zh): title + html lang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (zh): seven nav links including 日志和写留言",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (zh): language switch + message entry present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (zh): contact drawer includes private-note CTA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D panels: every room panel ends with the shared credit + ICP block",
+      "ok": true,
+      "detail": "{\"workbench\":{\"meta\":\"© 2026 DIY机器人工房 · 用心搭建。\",\"legal\":\"粤ICP备XXXXXXXX号（示例占位）\"},\"archive\":{\"meta\":\"© 2026 DIY机器人工房 · 用心搭建。\",\"legal\":\"粤ICP备XXXXXXXX号（示例占位）\"},\"launcher\":{\"meta\":\"© 2026 DIY机器人工房 · 用心搭建。\",\"legal\":\"粤ICP备XXXXXXXX号（示例占位）\"},\"resources\":{\"meta\":\"© 2026 DIY机器人工房 · 用心搭建。\",\"legal\":\"粤ICP备XXXXXXXX号（示例占位）\"},\"contact\":{\"meta\":\"© 2026 DIY机器人工房 · 用心搭建。\",\"legal\":\"粤ICP备XXXXXXXX号（示例占位）\"}}"
+    },
+    {
+      "name": "3D home (en): English title + html lang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (en): loading veil is localised",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (en): long headline wraps in three lines and stays in its column",
+      "ok": true,
+      "detail": "{\"lines\":3,\"fits\":true,\"widths\":[326,326,326]}"
+    },
+    {
+      "name": "3D home (en): hero + nav translated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (en): message entry points to /en/contact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (en): archive drawer is in English",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D home (en): first-person HUD is translated",
+      "ok": true,
+      "detail": "{\"fp\":true}"
+    },
+    {
+      "name": "3D home (zh/en): zero console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "public header: the sound toggle is back beside the language switch",
+      "ok": true,
+      "detail": "{\"rects\":{\"brand\":[62,16,210,46],\"nav\":[760,19,447,40],\"sound\":[1695,21,97,36],\"lang\":[1798,21,60,36]},\"soundText\":\"声音：开\",\"pressed\":\"true\",\"navCount\":7}"
+    },
+    {
+      "name": "portal sound: toggle mutes, starts WebAudio on re-enable, and persists",
+      "ok": true,
+      "detail": "{\"offState\":{\"text\":\"声音：关\",\"pressed\":\"false\",\"storage\":\"off\"},\"onState\":{\"text\":\"声音：开\",\"storage\":\"on\",\"created\":true,\"audioState\":\"running\"}}"
+    },
+    {
+      "name": "3D home (1920x900): wide framing zooms in and lifts the hero; hotspots stay on-screen",
+      "ok": true,
+      "detail": "{\"fov\":26.41,\"heroTop\":227,\"hotspotsInside\":true,\"overflow\":false}"
+    },
+    {
+      "name": "3D home: reads the sound preference saved on the public page",
+      "ok": true,
+      "detail": "{\"soundText\":\"声音：关\",\"pressed\":\"false\",\"storage\":\"off\"}"
+    },
+    {
+      "name": "public and 3D headers share the same geometry at 1920px",
+      "ok": true,
+      "detail": "{\"portal\":{\"brand\":[62,16,210,46],\"nav\":[760,19,447,40],\"sound\":[1695,21,97,36],\"lang\":[1798,21,60,36]},\"threeD\":{\"brand\":[62,16,210,46],\"nav\":[760,19,447,40],\"sound\":[1695,21,97,36],\"lang\":[1798,21,60,36]}}"
+    },
+    {
+      "name": "sound preference: turning sound on in 3D carries back to public pages",
+      "ok": true,
+      "detail": "{\"homeOn\":{\"text\":\"声音：开\",\"storage\":\"on\"},\"backOn\":{\"text\":\"声音：开\",\"storage\":\"on\"}}"
+    },
+    {
+      "name": "wide public pages: zero console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal (zh): 200 + title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal (zh): three published notes, draft hidden",
+      "ok": true,
+      "detail": "cards=3"
+    },
+    {
+      "name": "journal (zh): hreflang alternates + language link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal (zh): both workshop notes share the same workshop cover",
+      "ok": true,
+      "detail": "[{\"title\":\"把一间工房装进浏览器\",\"cover\":\"/assets/img/journal-workshop-v2.jpg\"},{\"title\":\"工房写作说明：Markdown、图片和视频怎么放\",\"cover\":\"/assets/img/journal-workshop-v2.jpg\"}]"
+    },
+    {
+      "name": "journal footer: home quick link says 首页 and the credit + ICP row is centred",
+      "ok": true,
+      "detail": "{\"firstLink\":\"首页\",\"justify\":\"center\",\"barCenter\":720,\"contentCenter\":720}"
+    },
+    {
+      "name": "article (zh): 200 + title + no duplicate h1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "article (zh): wide cover keeps its 16:9 shape and fits intact",
+      "ok": true,
+      "detail": "{\"w\":1000,\"h\":563,\"ratio\":1.778,\"objectFit\":\"cover\"}"
+    },
+    {
+      "name": "article (zh): local video renders inline",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "article (zh): image + ending CTA",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "article (zh): Bilibili link becomes inline player",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "article (en): translated title + html lang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "article (en): no fallback notice + English contact link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "article (en): hreflang points back to zh",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "privacy: admin APIs reject anonymous requests",
+      "ok": true,
+      "detail": "messages=401, articles=401, overview=401"
+    },
+    {
+      "name": "privacy: public contact page carries no seeded message content",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "public pages: no visible admin entry in header/footer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: form + privacy notice + consent",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: empty submit is blocked with bilingual errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact: valid zh note accepted with receipt",
+      "ok": true,
+      "detail": "GF-261229-ABEA"
+    },
+    {
+      "name": "privacy: submitted note is not rendered back into public HTML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact (en): title + labels translated",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact (en): valid note accepted with receipt",
+      "ok": true,
+      "detail": "GF-261229-8257"
+    },
+    {
+      "name": "public pages: zero console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser language (en-US): /articles routes to /en/articles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal (en): featured cover stays in its column and does not cover the headline",
+      "ok": true,
+      "detail": "{\"cover\":[51,664,613,345],\"body\":[664,1229],\"title\":[710,1183],\"cardRight\":1230,\"overlap\":0,\"coverRatio\":1.778,\"overflow\":false}"
+    },
+    {
+      "name": "browser language (en-US): /contact routes to /en/contact",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser language (en-US): 3D home starts in English without ?lang",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser language (en-US): shared Chinese article link lands on the EN page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "language preference: clicking 中 keeps a returning visitor on Chinese",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "language preference: saved Chinese preference persists across pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "browser language routing: zero console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: login screen renders (no public registration)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: logs in with account + password",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: no separate topbar; menu button sits beside the sidebar brand",
+      "ok": true,
+      "detail": "{\"topbar\":false,\"menuX\":200,\"menuY\":26,\"brandRight\":157,\"viewPadTop\":\"22px\",\"titleTop\":22}"
+    },
+    {
+      "name": "admin: sidebar collapses on desktop",
+      "ok": true,
+      "detail": "{\"collapsed\":true,\"inert\":true,\"marginLeft\":\"0px\",\"label\":\"展开侧边栏\",\"menuX\":16,\"menuY\":26,\"viewPadTop\":\"22px\",\"titleTop\":22}"
+    },
+    {
+      "name": "admin: collapsing only moves the button/title horizontally (title stays at the same height)",
+      "ok": true,
+      "detail": "{\"collapsed\":{\"collapsed\":true,\"inert\":true,\"marginLeft\":\"0px\",\"label\":\"展开侧边栏\",\"menuX\":16,\"menuY\":26,\"viewPadTop\":\"22px\",\"titleTop\":22},\"expandedTitleTop\":22}"
+    },
+    {
+      "name": "admin: sidebar expands again",
+      "ok": true,
+      "detail": "{\"collapsed\":false,\"inert\":false,\"marginLeft\":\"250px\",\"label\":\"收起侧边栏\",\"menuX\":200,\"menuY\":26,\"brandRight\":157}"
+    },
+    {
+      "name": "admin: expanded menu button returns beside the brand",
+      "ok": true,
+      "detail": "{\"collapsed\":false,\"inert\":false,\"marginLeft\":\"250px\",\"label\":\"收起侧边栏\",\"menuX\":200,\"menuY\":26,\"brandRight\":157}"
+    },
+    {
+      "name": "admin: dashboard counts reflect fresh seed + 2 new notes",
+      "ok": true,
+      "detail": "3/1/4/5"
+    },
+    {
+      "name": "inbox: five notes visible, two public QA notes on top",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inbox: opening an unread note marks it read",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inbox: admin note persists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inbox: mark unread increments the badge",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inbox: archive switches the action to unarchive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inbox: delete removes the note from the list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: article list has 4 seeded articles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: Markdown image upload inserts a /uploads/ image",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: insert-video dialog inserts an embed directive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: preview renders image + Bilibili iframe",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: status switch updates the save button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: saving creates a bilingual published article",
+      "ok": true,
+      "detail": "id=5, slug=qa-bilingual-note-two-sides-of-a-slip"
+    },
+    {
+      "name": "new article (zh): title, image, inline Bilibili player",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "new article (en): language toggle shows the English version",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "editor: updating an existing article persists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "draft: newly created draft is not publicly reachable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "auto translation (zh→en): Chinese-only article opens in English with an auto notice",
+      "ok": true,
+      "detail": "QA Automatic Translation Test Article"
+    },
+    {
+      "name": "auto translation: images + Bilibili player survive Markdown translation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "auto translation: cached view stays available and fast",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "auto translation (en→zh): English-only article opens in Chinese with an auto notice",
+      "ok": true,
+      "detail": "仅限英文的问答备注"
+    },
+    {
+      "name": "history: editor lists the automatic pre-edit backup",
+      "ok": true,
+      "detail": "[\"QA 双语新文章：纸条的两面\"]"
+    },
+    {
+      "name": "history: backup explains why it was kept",
+      "ok": true,
+      "detail": "[\"编辑前自动备份 · 最早\\n当时已发布\\n2026-12-29 19:08\"]"
+    },
+    {
+      "name": "history: restore confirmation mentions backup + publish state/slug unchanged",
+      "ok": true,
+      "detail": "将把「QA 双语新文章：纸条的两面」恢复为 2026-12-29 19:08 备份的版本。恢复前系统会先自动备份你现在的内容；发布状态和链接别名（slug）保持不变。"
+    },
+    {
+      "name": "history: restoring a version brings back the old title in the editor",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history: current content is backed up before restoring",
+      "ok": true,
+      "detail": "[{\"reason\":\"恢复历史版本前自动备份\",\"title\":\"QA 双语新文章：已更新\"},{\"reason\":\"编辑前自动备份\",\"title\":\"QA 双语新文章：纸条的两面\"}]"
+    },
+    {
+      "name": "history: public article follows the restored version",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recycle bin: delete confirmation says it is recoverable",
+      "ok": true,
+      "detail": "「QA 双语新文章：纸条的两面」会立即从前台隐藏，并放进回收站；之后可以在「文章管理 → 回收站」恢复，不会立刻永久删除。"
+    },
+    {
+      "name": "recycle bin: trashed article disappears from public pages",
+      "ok": true,
+      "detail": "404/404"
+    },
+    {
+      "name": "recycle bin: trashed article rejects direct editing",
+      "ok": true,
+      "detail": "404/409"
+    },
+    {
+      "name": "recycle bin: tab lists the deleted article with restore + purge actions",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recycle bin: restoring an article puts it back online",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recycle bin: permanent delete warns that it cannot be undone",
+      "ok": true,
+      "detail": "「QA 双语新文章：纸条的两面」会被永久删除，历史版本也会一起清掉，无法恢复。建议确认不再需要后再操作。"
+    },
+    {
+      "name": "recycle bin: permanent delete removes the article and its public page",
+      "ok": true,
+      "detail": "{\"active\":false,\"trash\":false}"
+    },
+    {
+      "name": "admin: purge QA articles succeeds (cleanup)",
+      "ok": true,
+      "detail": "[200,200,200,200]"
+    },
+    {
+      "name": "site content: editor loads brand, hero, 7 nav labels, 3 WIP and ICP placeholder",
+      "ok": true,
+      "detail": "{\"title\":\"站点内容\",\"brand\":{\"zh\":\"DIY机器人工房\",\"en\":\"DIY Robot Workshop\",\"heroZh\":\"把想法，|做成会动的机器。\",\"heroEn\":\"Turn ideas,|into moving|machines.\",\"highlightZh\":\"会动的机器。\",\"highlightEn\":\"machines.\",\"taglineZh\":\"把想法，做成会动的机器。\",\"taglineEn\":\"Turn ideas into moving machines.\"},\"navFields\":14,\"navNote\":\"写留言\",\"wipCount\":3,\"icp\":\"粤ICP备XXXXXXXX号（示例占位）\",\"copyCards\":[\"hero\",\"about\",\"resources\",\"channels\",\"contact\"],\"copyFields\":36,\"aboutTitle\":\"关于工房\"}"
+    },
+    {
+      "name": "site content: removing and adding a WIP works in the editor",
+      "ok": true,
+      "detail": "{\"count\":3,\"titles\":[\"UWB 室内定位\",\"第二代乒乓球发球机\",\"未命名在研项目\"],\"index\":\"005\",\"year\":\"2026\"}"
+    },
+    {
+      "name": "site content: a WIP with no title is rejected before saving",
+      "ok": true,
+      "detail": "第 3 个在研项目至少填一个标题（中文或英文）。"
+    },
+    {
+      "name": "site content: save persists brand, hero, nav, WIP and legal fields",
+      "ok": true,
+      "detail": "{\"brand\":{\"zh\":\"QA 机器人小工房\",\"en\":\"QA Robot Atelier\",\"taglineZh\":\"QA 品牌标语。\",\"taglineEn\":\"QA brand tagline.\",\"heroZh\":\"测试一下，|把想法做成机器。\",\"heroEn\":\"Testing,|ideas into machines.\",\"highlightZh\":\"做成机器。\",\"highlightEn\":\"into machines.\"},\"nav\":{\"zh\":{\"workbench\":\"首页\",\"archive\":\"作品\",\"launcher\":\"发球机\",\"resources\":\"资料\",\"contact\":\"联络\",\"journal\":\"笔记\",\"note\":\"留言板\"},\"en\":{\"workbench\":\"Home\",\"archive\":\"Projects\",\"launcher\":\"Launcher\",\"resources\":\"Resources\",\"contact\":\"Contact\",\"journal\":\"Notes\",\"note\":\"Guestbook\"}},\"wip\":[[\"QA 在研一号\",\"QA WIP One\"],[\"第二代乒乓球发球机\",\"\"],[\"QA 新在研项目\",\"QA New WIP\"]],\"legal\":{\"icp\":\"粤ICP备12345678号-1（QA 测试）\",\"icpHref\":\"https://beian.miit.gov.cn/\",\"police\":\"粤公网安备 44030002000001号\",\"policeHref\":\"https://www.beian.gov.cn/portal/registerSystemInfo?recordcode=44030002000001\",\"copyrightZh\":\"© 2026 QA 机器人小工房\",\"copyrightEn\":\"© 2026 QA Robot Atelier\",\"builtWithZh\":\"QA 搭建。\",\"builtWithEn\":\"Built by QA.\"},\"pages\":{\"hero\":{\"leadZh\":\"这是 QA 首屏导语。\",\"leadEn\":\"This is the QA hero lead.\",\"annotationZh\":\"灯亮着，进来看。\",\"annotationEn\":\"The lights are on.\",\"hintZh\":\"拖动环视 · 点击物件\",\"hintEn\":\"Drag to look around · Click objects\"},\"about\":{\"titleZh\":\"QA 关于工房\",\"titleEn\":\"About QA Workshop\",\"leadZh\":\"QA 关于导语。\",\"leadEn\":\"QA About lead.\",\"statementZh\":\"先动手，再讲清楚。\",\"statementEn\":\"Build first, explain next.\",\"paragraphsZh\":\"第一段 QA 正文。\\n第二段 QA 正文。\",\"paragraphsEn\":\"First QA paragraph.\\nSecond QA paragraph.\",\"statusNoteZh\":\"QA 状态小注。\",\"statusNoteEn\":\"QA status note.\"},\"resources\":{\"titleZh\":\"QA 资料页\",\"titleEn\":\"QA Resources\",\"leadZh\":\"QA 资料页导语。\",\"leadEn\":\"QA resources lead.\"},\"channels\":{\"titleZh\":\"QA 在别处更新\",\"titleEn\":\"QA Elsewhere\",\"leadZh\":\"QA 社群导语。\",\"leadEn\":\"QA channels lead.\",\"communityTitleZh\":\"QA 社群标题\",\"communityTitleEn\":\"QA Community\",\"communityDescriptionZh\":\"QA 社群说明。\",\"communityDescriptionEn\":\"QA community description.\",\"communityHintZh\":\"QA 二维码提示。\",\"communityHintEn\":\"\"},\"contact\":{\"titleZh\":\"QA 联络页\",\"titleEn\":\"QA Contact\",\"leadZh\":\"QA 联络页导语。\",\"leadEn\":\"QA contact lead.\",\"futurePlanZh\":\"QA 接下来文案。\",\"futurePlanEn\":\"QA future plan copy.\"}}}"
+    },
+    {
+      "name": "site content: article page immediately shows the new brand, nav, title and footer",
+      "ok": true,
+      "detail": "{\"title\":\"工房日志 · QA 机器人小工房\",\"brand\":\"QA 机器人小工房\",\"nav\":[\"首页\",\"作品\",\"发球机\",\"资料\",\"联络\",\"笔记\",\"留言板\"],\"footerLinks\":[\"首页\",\"笔记\",\"留言板\",\"1323280131@qq.com\"],\"footerLegal\":\"粤ICP备12345678号-1（QA 测试） · 粤公网安备 44030002000001号\",\"copyright\":\"© 2026 QA 机器人小工房\",\"tagline\":\"\",\"metaDesc\":\"QA 机器人小工房的项目记录、制作过程和踩坑笔记：机器人、嵌入式、定位与开源。\"}"
+    },
+    {
+      "name": "site content: article-page nav link returns to 3D and opens the edited archive",
+      "ok": true,
+      "detail": "{\"hash\":\"#archive\",\"title\":\"作品档案\",\"wip\":[\"QA 在研一号\",\"第二代乒乓球发球机\",\"QA 新在研项目\"],\"released\":2}"
+    },
+    {
+      "name": "site content: 3D zh page shows the new brand, hero, nav and legal strip",
+      "ok": true,
+      "detail": "{\"brand\":\"QA 机器人小工房\",\"lead\":\"这是 QA 首屏导语。\",\"note\":\"灯亮着，进来看。\",\"hint\":\"拖动环视 · 点击物件\",\"heroLines\":[\"测试一下，\",\"把想法做成机器。\"],\"marks\":[\"做成机器。\"],\"nav\":[\"首页\",\"作品\",\"发球机\",\"资料\",\"联络\",\"笔记\",\"留言板\"],\"legal\":\"© 2026 QA 机器人小工房 · 粤ICP备12345678号-1（QA 测试） · 粤公网安备 44030002000001号\",\"demoBadge\":false,\"legalVisibility\":\"visible\"}"
+    },
+    {
+      "name": "site content: 3D hero lead, note and hint reflect the saved copy",
+      "ok": true,
+      "detail": "{\"lead\":\"这是 QA 首屏导语。\",\"note\":\"灯亮着，进来看。\",\"hint\":\"拖动环视 · 点击物件\"}"
+    },
+    {
+      "name": "site content: 3D 关于工房 shows saved title, lead, quote, paragraphs and status",
+      "ok": true,
+      "detail": "{\"title\":\"QA 关于工房\",\"lead\":\"QA 关于导语。\",\"quote\":\"“先动手，再讲清楚。\",\"paragraphs\":[\"第一段 QA 正文。\",\"第二段 QA 正文。\"],\"status\":\"QA 状态小注。\"}"
+    },
+    {
+      "name": "site content: 3D 资料 and 联络 panels show saved body copy",
+      "ok": true,
+      "detail": "{\"resourceZh\":{\"title\":\"QA 资料页\",\"lead\":\"QA 资料页导语。\",\"channelsTitle\":\"QA 在别处更新\",\"channelsLead\":\"QA 社群导语。\"},\"contactZh\":{\"title\":\"QA 联络页\",\"lead\":\"QA 联络页导语。\",\"future\":\"QA 接下来文案。\",\"communityTitle\":\"QA 社群标题\",\"communityDescription\":\"QA 社群说明。\"}}"
+    },
+    {
+      "name": "site content: English contact page shows the new brand, nav, title and legal",
+      "ok": true,
+      "detail": "{\"title\":\"Leave a note · QA Robot Atelier\",\"brand\":\"QA Robot Atelier\",\"nav\":[\"Home\",\"Projects\",\"Launcher\",\"Resources\",\"Contact\",\"Notes\",\"Guestbook\"],\"footerLinks\":[\"Home\",\"Notes\",\"Guestbook\",\"1323280131@qq.com\"],\"footerLegal\":\"粤ICP备12345678号-1（QA 测试） · 粤公网安备 44030002000001号\",\"copyright\":\"© 2026 QA Robot Atelier\",\"tagline\":\"\",\"metaDesc\":\"Send a note to QA Robot Atelier: requests, feedback, collaboration. Only the keeper can read it after signing in — never shown publicly.\"}"
+    },
+    {
+      "name": "site content: 3D English page shows new brand/hero/nav/legal and falls back to Chinese WIP fields",
+      "ok": true,
+      "detail": "{\"homeEn\":{\"brand\":\"QA Robot Atelier\",\"heroLines\":[\"Testing,\",\"ideas into machines.\"],\"marks\":[\"into machines.\"],\"nav\":[\"Home\",\"Projects\",\"Launcher\",\"Resources\",\"Contact\",\"Notes\",\"Guestbook\"],\"legal\":\"© 2026 QA Robot Atelier · 粤ICP备12345678号-1（QA 测试） · 粤公网安备 44030002000001号\"},\"archiveEn\":{\"wip\":[{\"title\":\"QA WIP One\",\"category\":\"Positioning Experiments / UWB\",\"status\":\"Organising materials\"},{\"title\":\"第二代乒乓球发球机\",\"category\":\"机器人 / 嵌入式\",\"status\":\"结构迭代\"},{\"title\":\"QA New WIP\",\"category\":\"\",\"status\":\"\"}]}}"
+    },
+    {
+      "name": "site content: 3D English body copy appears and empty English falls back to Chinese",
+      "ok": true,
+      "detail": "{\"aboutEn\":{\"title\":\"About QA Workshop\",\"lead\":\"QA About lead.\",\"paragraphs\":[\"First QA paragraph.\",\"Second QA paragraph.\"]},\"contactEn\":{\"title\":\"QA Contact\",\"lead\":\"QA contact lead.\",\"future\":\"QA future plan copy.\",\"communityHint\":\"QA 二维码提示。\"}}"
+    },
+    {
+      "name": "site content: clearing ICP and police hides the 3D strip and shows the portal fallback",
+      "ok": true,
+      "detail": "{\"status\":200,\"clearedPortal\":{\"legal\":\"本地预览 · 可部署到自己的域名\",\"links\":0},\"cleared3D\":{\"strip\":false,\"title\":\"QA 机器人小工房 · QA 品牌标语。\"}}"
+    },
+    {
+      "name": "site content: cross-origin writes are rejected and anonymous reads are blocked",
+      "ok": true,
+      "detail": "403/401"
+    },
+    {
+      "name": "site content: unsafe legal links fall back to the official URLs",
+      "ok": true,
+      "detail": "https://beian.miit.gov.cn/ | https://www.beian.gov.cn/"
+    },
+    {
+      "name": "site content: restoring defaults brings back the original brand, nav and ICP placeholder",
+      "ok": true,
+      "detail": "{\"status\":200,\"restoredPortal\":{\"brand\":\"DIY机器人工房\",\"nav\":[\"工房\",\"作品\",\"发球机\",\"资料\",\"联络\",\"日志\",\"写留言\"],\"legal\":\"粤ICP备XXXXXXXX号（示例占位）\"}}"
+    },
+    {
+      "name": "account: both username and password forms are available",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account: changing the username requires the current password",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account: username can be changed and the sidebar follows",
+      "ok": true,
+      "detail": "{\"sidebar\":\"qa.keeper\",\"avatar\":\"Q\",\"lead\":\"qa.keeper\",\"input\":\"qa.keeper\"}"
+    },
+    {
+      "name": "account: the old username can no longer log in",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "name": "account: wrong current password is rejected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account: password can be changed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "account: new username + new password work for login",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: zero console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "security question: starts unset for the QA admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "security question: account page explains that it is not set yet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "security question: setting it requires the current password",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "name": "security question: can be saved and is shown back without the answer",
+      "ok": true,
+      "detail": "{\"ok\":true,\"configured\":true,\"question\":\"我的第一台机器人叫什么？\"}"
+    },
+    {
+      "name": "login: forgot-password entry is visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery: shows the saved security question",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery: a wrong answer is rejected",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "name": "recovery: success returns to login with a clear message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "recovery: old password stops working and the new password works",
+      "ok": true,
+      "detail": "401/200"
+    },
+    {
+      "name": "recovery: password can be reset again with the security question",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "collections: fresh seed ships two example collections with article counts",
+      "ok": true,
+      "detail": "[[\"workshop-build\",2],[\"locator\",1]]"
+    },
+    {
+      "name": "collections: can be created via the admin API",
+      "ok": true,
+      "detail": "201 {\"id\":3,\"slug\":\"qa-collection\",\"name_zh\":\"QA 合集\",\"name_en\":\"QA Collection\",\"description_zh\":\"QA 搜索与分页测试\",\"description_en\":\"\",\"sort_order\":9,\"created_at\":\"2026-12-29T11:09:54.407Z\",\"updated_at\":\"2026-12-29T11:09:54.407Z\",\"article_count\":0}"
+    },
+    {
+      "name": "collections: duplicate slug is rejected",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "name": "collections: a name in at least one language is required",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "name": "collections: new articles can be assigned to a collection",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "articles: a new article starts without a collection",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin articles: many notes get search, collection filter and pagination",
+      "ok": true,
+      "detail": "{\"rows\":10,\"pagination\":true,\"filter\":true,\"search\":true}"
+    },
+    {
+      "name": "admin articles: search finds a note by Chinese title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin articles: search matches English titles",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin articles: collection filter narrows the list",
+      "ok": true,
+      "detail": "8"
+    },
+    {
+      "name": "articles: editor lists collections and saves the chosen collection",
+      "ok": true,
+      "detail": "{\"options\":[\"不放入合集\",\"工房搭建 / Workshop Build\",\"定位器 / Locator\",\"QA 合集 / QA Collection\"],\"collection_id\":3}"
+    },
+    {
+      "name": "collections UI: create and rename work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "collections UI: delete removes the collection after confirmation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal: page 1 shows 7 cards, search, collection chips and pagination",
+      "ok": true,
+      "detail": "{\"cards\":7,\"pagination\":\"← 上一页 第 1 / 2 页 下一页 →\",\"chips\":[\"全部\",\"工房搭建\",\"定位器\",\"QA 合集\"],\"featured\":1,\"search\":true,\"heroRule\":0,\"headingExtras\":0,\"footTagline\":0,\"footerText\":\"DIY机器人工房 首页 日志 写留言 1323280131@qq.com © 2026 DIY机器人工房 · 用心搭建。 粤ICP备XXXXXXXX号（示例占位）\",\"footerBorder\":\"0px\"}"
+    },
+    {
+      "name": "journal visual cleanup: right-side rules/counts and footer tagline are gone",
+      "ok": true,
+      "detail": "{\"heroRule\":0,\"headingExtras\":0,\"footTagline\":0,\"footerBorder\":\"0px\"}"
+    },
+    {
+      "name": "search: Chinese keyword narrows results and pagination keeps the query",
+      "ok": true,
+      "detail": "{\"results\":\"搜索「QA 分页」 · 找到 8 篇 清除筛选\",\"cards\":7,\"featured\":0,\"nextHref\":\"/articles?q=QA+%E5%88%86%E9%A1%B5&page=2\",\"pagination\":\"← 上一页 第 1 / 2 页 下一页 →\"}"
+    },
+    {
+      "name": "collections: public filter shows the collection's notes across two pages",
+      "ok": true,
+      "detail": "{\"colInfo\":{\"results\":\"合集：QA 合集 · 找到 9 篇 清除筛选\",\"cards\":7,\"activeChip\":\"QA 合集\",\"featured\":0,\"nextHref\":\"/articles?collection=qa-collection&page=2\"},\"colPage2\":{\"cards\":2,\"prevHref\":\"/articles?collection=qa-collection\"}}"
+    },
+    {
+      "name": "search: no matches shows a dedicated empty state with a clear-filters link",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "search (en): English keyword works and the search UI is localised",
+      "ok": true,
+      "detail": "{\"placeholder\":\"Search titles, summaries or tags\",\"results\":\"Search “paging” · 8 notes found Clear filters\",\"cards\":7}"
+    },
+    {
+      "name": "article page: shows a link back to its collection",
+      "ok": true,
+      "detail": "{\"text\":\"合集 · QA 合集\",\"href\":\"/articles?collection=qa-collection\"}"
+    },
+    {
+      "name": "released projects: defaults ship with full detail data (specs, links, notes)",
+      "ok": true,
+      "detail": "{\"count\":2}"
+    },
+    {
+      "name": "site content UI: released projects are editable in the admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "released projects: admin add + save persists specs, links and tags",
+      "ok": true,
+      "detail": "{\"count\":3,\"qaProject\":{\"id\":\"project-my8ltsiy\",\"index\":\"003\",\"year\":\"2026\",\"featured\":false,\"titleZh\":\"QA 新发布项目\",\"titleEn\":\"QA New Release\",\"categoryZh\":\"\",\"categoryEn\":\"\",\"statusZh\":\"\",\"statusEn\":\"\",\"summaryZh\":\"这是 QA 通过后台添加的已发布项目。\",\"summaryEn\":\"\",\"descriptionZh\":\"QA 完整说明。\",\"descriptionEn\":\"\",\"tagsZh\":\"QA, 新项目\",\"tagsEn\":\"\",\"cover\":\"\",\"coverAltZh\":\"\",\"coverAltEn\":\"\",\"specs\":[{\"labelZh\":\"主控\",\"labelEn\":\"\",\"valueZh\":\"ESP32\",\"valueEn\":\"\"}],\"links\":[{\"labelZh\":\"QA 演示\",\"labelEn\":\"\",\"href\":\"https://example.com/qa-demo\",\"primary\":false,\"external\":true}],\"noteZh\":\"\",\"noteEn\":\"\",\"stationNoteZh\":\"\",\"stationNoteEn\":\"\"}}"
+    },
+    {
+      "name": "released projects: editing an existing project persists the new title",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "3D archive: the admin-added released project appears with its demo link",
+      "ok": true,
+      "detail": "{\"qaTitle\":\"QA 新发布项目（改）\",\"qaDemo\":\"QA 演示\",\"decorative\":0,\"footerText\":\"© 2026 DIY机器人工房 · 用心搭建。 粤ICP备XXXXXXXX号（示例占位）\",\"footerBorderTop\":\"1px\",\"footerPaddingTop\":\"9px\",\"metaMarginTop\":\"0px\",\"metaBorderTop\":\"0px\",\"drawerBrandCount\":1}"
+    },
+    {
+      "name": "3D archive visual cleanup: right-side rules, numbers and closing rows are removed",
+      "ok": true,
+      "detail": "{\"decorative\":0}"
+    },
+    {
+      "name": "3D panel footer: one dark rule sits tightly above copyright/ICP without a duplicate brand",
+      "ok": true,
+      "detail": "{\"qaTitle\":\"QA 新发布项目（改）\",\"qaDemo\":\"QA 演示\",\"decorative\":0,\"footerText\":\"© 2026 DIY机器人工房 · 用心搭建。 粤ICP备XXXXXXXX号（示例占位）\",\"footerBorderTop\":\"1px\",\"footerPaddingTop\":\"9px\",\"metaMarginTop\":\"0px\",\"metaBorderTop\":\"0px\",\"drawerBrandCount\":1}"
+    },
+    {
+      "name": "released projects: many projects can be saved (8 released + 7 WIP)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "3D archive: released and WIP lists fold overflow items behind view-all controls",
+      "ok": true,
+      "detail": "{\"releasedInitial\":4,\"releasedDetails\":1,\"releasedSummary\":\"查看全部 8 个已发布项目\",\"releasedOpen\":false,\"releasedExtra\":4,\"wipInitial\":6,\"wipDetails\":1,\"wipExtra\":1,\"wipSummary\":\"查看其余 1 个在研项目\"}"
+    },
+    {
+      "name": "3D archive: view-all expands to every released project",
+      "ok": true,
+      "detail": "{\"open\":true,\"titles\":[\"乒乓球发球机\",\"4G + GPS 防丢定位器\",\"QA 新发布项目（改）\",\"QA 额外项目 1\",\"QA 额外项目 2\",\"QA 额外项目 3\",\"QA 额外项目 4\",\"QA 额外项目 5\"]}"
+    },
+    {
+      "name": "released projects: remove + save drops the project",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "released projects: defaults are restored after the QA block",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "QA cleanup: temporary notes and collection are removed",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "empty trash: confirmation warns that trashed notes are deleted permanently",
+      "ok": true,
+      "detail": "回收站里的 2 篇文章会被永久删除，历史版本也会一起清掉，无法恢复。回收站外的文章不受影响。"
+    },
+    {
+      "name": "empty trash: cancelling keeps the trashed notes",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "empty trash: confirming permanently removes all trashed notes but keeps active notes",
+      "ok": true,
+      "detail": "{\"trash\":0,\"active\":4,\"before\":4}"
+    },
+    {
+      "name": "empty trash: the button disappears and the empty-bin state is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "inbox quick delete: every message row has a delete button and confirmation warns it is permanent",
+      "ok": true,
+      "detail": "{\"messagesBefore\":4,\"quickDeleteCount\":4,\"quickDeleteConfirm\":\"来自「QA访客」的留言会被永久删除，备注也会一起消失，无法恢复。\"}"
+    },
+    {
+      "name": "inbox quick delete: cancelling keeps the message",
+      "ok": true,
+      "detail": "4/4"
+    },
+    {
+      "name": "inbox quick delete: confirming removes that message immediately",
+      "ok": true,
+      "detail": "3/4"
+    },
+    {
+      "name": "dashboard: quick actions sit under recent messages and both columns end level",
+      "ok": true,
+      "detail": "{\"columnBottoms\":[886,886],\"columnHeights\":[597,597],\"quickColumn\":0,\"titles\":[\"最近的留言\",\"快捷操作\",\"最近的文章\"]}"
+    },
+    {
+      "name": "round 2 features: zero admin console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "round 2 features: zero public console errors/warnings",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal mobile: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal mobile: nav toggle opens menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "journal mobile: nav toggle label stays upright when open",
+      "ok": true,
+      "detail": "{\"text\":\"目录\",\"transform\":\"none\"}"
+    },
+    {
+      "name": "en journal mobile: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "contact mobile: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "home (en, 390px): topbar fits and menu is available",
+      "ok": true,
+      "detail": "{\"sw\":390,\"iw\":390,\"actionsRight\":376,\"menuDisplay\":\"flex\"}"
+    },
+    {
+      "name": "admin mobile: dashboard has no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin mobile: no topbar; menu button sits in the content corner",
+      "ok": true,
+      "detail": "{\"topbar\":false,\"menuX\":16,\"menuY\":14,\"viewPadTop\":\"66px\"}"
+    },
+    {
+      "name": "admin mobile: sidebar opens",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin mobile: message detail + back action work",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "admin mobile: back returns to message list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "whole run: zero browser console errors or warnings",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
