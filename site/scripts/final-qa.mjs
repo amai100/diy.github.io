@@ -522,7 +522,7 @@ for (const [w, h, tag] of [
     bar: getComputedStyle(document.querySelector(".fp-hud__bar")).display,
     exit: getComputedStyle(document.querySelector(".fp-touch__exit")).display,
   }));
-  check("mobile: enters FP with joystick + buttons (keyboard bar hidden)", mFp.fp && mFp.body && mFp.touch !== "none" && mFp.bar === "none" && mFp.exit !== "none", JSON.stringify(mFp));
+  check("mobile: enters FP with joystick + buttons; separate overview button hidden (keyboard bar hidden)", mFp.fp && mFp.body && mFp.touch !== "none" && mFp.bar === "none" && mFp.exit === "none", JSON.stringify(mFp));
   const mStick = await page.locator('[data-ref="fpStick"]').boundingBox();
   const mBefore = await page.evaluate(() => window.__workshopDebug.camera.position.toArray().map((v) => +v.toFixed(2)));
   await page.mouse.move(mStick.x + mStick.width / 2, mStick.y + mStick.height / 2);
@@ -553,14 +553,14 @@ for (const [w, h, tag] of [
   await page.waitForTimeout(330);
   const mJump = await page.evaluate(() => +window.__workshopDebug.camera.position.y.toFixed(2));
   check("mobile: jump button hops", mJump > 2.1, `y=${mJump}`);
-  await page.locator(".fp-touch__exit").click();
+  await page.locator(".brand").click();
   await page.waitForTimeout(1100);
   const mExit = await page.evaluate(() => ({
     fp: window.__workshopDebug.firstPerson,
     body: document.body.classList.contains("is-fp"),
     hero: !document.querySelector(".hero").classList.contains("is-hidden"),
   }));
-  check("mobile: exit button returns to the 3D overview", !mExit.fp && !mExit.body && mExit.hero, JSON.stringify(mExit));
+  check("mobile: brand mark returns to the 3D overview (no separate mobile exit button)", !mExit.fp && !mExit.body && mExit.hero, JSON.stringify(mExit));
   check("mobile run: zero console errors/warnings", logs.length === 0, logs.slice(0, 4).join(" | "));
   await ctx.close();
 }

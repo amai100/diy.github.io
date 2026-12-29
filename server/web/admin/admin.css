@@ -1408,28 +1408,34 @@ input[type="password"]::-ms-clear {
   align-items: stretch;
 }
 
-.dashboard-col {
+.dashboard-panel {
   display: flex;
   flex-direction: column;
-  gap: 18px;
   min-width: 0;
 }
 
-.dashboard-col:first-child .tip-card {
+.dashboard-panel > .a-panel__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-panel--messages .a-panel__body > .recent-note,
+.dashboard-panel--articles .a-panel__body > .recent-article {
   flex: 1;
   align-items: center;
 }
 
-.dashboard-col:last-child > .a-panel:last-child {
-  flex: 1;
+.dashboard-columns > .tip-card {
+  align-items: center;
 }
 
-.dashboard-col:last-child .quick-actions {
+.dashboard-panel--quick .quick-actions {
+  flex: 1;
   align-content: center;
 }
 
-.dashboard-columns > *,
-.dashboard-side > * {
+.dashboard-columns > * {
   min-width: 0;
 }
 
@@ -2932,10 +2938,20 @@ body.modal-open {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dashboard-col {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+  .dashboard-panel--messages {
+    order: 1;
+  }
+
+  .dashboard-columns > .tip-card {
+    order: 2;
+  }
+
+  .dashboard-panel--articles {
+    order: 3;
+  }
+
+  .dashboard-panel--quick {
+    order: 4;
   }
 
   .inbox {
@@ -3040,9 +3056,6 @@ body.modal-open {
     min-height: 240px;
   }
 
-  .dashboard-col {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 640px) {

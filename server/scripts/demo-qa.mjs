@@ -1980,26 +1980,36 @@ try {
     await page.waitForSelector(".dashboard-columns .a-panel");
     await page.waitForTimeout(350);
     const dashLayout = await page.evaluate(() => {
-      const cols = [...document.querySelectorAll(".dashboard-columns > .dashboard-col")];
-      const quick = [...document.querySelectorAll(".dashboard-col")].findIndex((col) => col.textContent.includes("快捷操作"));
-      const tip = [...document.querySelectorAll(".dashboard-col")].findIndex((col) => col.querySelector(".tip-card"));
-      const titles = [...document.querySelectorAll(".dashboard-col .a-panel__title")].map((node) => node.textContent.trim());
+      const rect = (selector) => {
+        const node = document.querySelector(selector);
+        if (!node) return null;
+        const box = node.getBoundingClientRect();
+        return { top: Math.round(box.top), bottom: Math.round(box.bottom), left: Math.round(box.left), right: Math.round(box.right), height: Math.round(box.height) };
+      };
       return {
-        columnBottoms: cols.map((col) => Math.round(col.getBoundingClientRect().bottom)),
-        columnHeights: cols.map((col) => Math.round(col.getBoundingClientRect().height)),
-        quickColumn: quick,
-        tipColumn: tip,
-        titles,
+        messages: rect(".dashboard-panel--messages"),
+        articles: rect(".dashboard-panel--articles"),
+        tip: rect(".dashboard-columns > .tip-card"),
+        quick: rect(".dashboard-panel--quick"),
+        titles: [...document.querySelectorAll(".dashboard-columns .a-panel__title")].map((node) => node.textContent.trim()),
       };
     });
     check(
-      "dashboard: privacy tip sits under recent messages, quick actions under recent articles, and both columns end level",
-      dashLayout.tipColumn === 0 &&
-        dashLayout.quickColumn === 1 &&
+      "dashboard: message/article panels and tip/quick panels share aligned bottoms and columns",
+      dashLayout.messages &&
+        dashLayout.articles &&
+        dashLayout.tip &&
+        dashLayout.quick &&
         dashLayout.titles.includes("最近的留言") &&
         dashLayout.titles.includes("快捷操作") &&
         dashLayout.titles.includes("最近的文章") &&
-        Math.abs(dashLayout.columnBottoms[0] - dashLayout.columnBottoms[1]) <= 2,
+        Math.abs(dashLayout.messages.bottom - dashLayout.articles.bottom) <= 2 &&
+        Math.abs(dashLayout.tip.bottom - dashLayout.quick.bottom) <= 2 &&
+        dashLayout.tip.top >= dashLayout.messages.bottom &&
+        dashLayout.quick.top >= dashLayout.articles.bottom &&
+        dashLayout.messages.left === dashLayout.tip.left &&
+        dashLayout.articles.left === dashLayout.quick.left &&
+        dashLayout.messages.left < dashLayout.articles.left,
       JSON.stringify(dashLayout),
     );
     await page.screenshot({ path: path.join(shotDir, "qa-21-dashboard-balanced.png") });

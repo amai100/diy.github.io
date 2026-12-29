@@ -103,6 +103,7 @@ export function renderHero(): string {
       <button type="button" class="btn btn--primary hero__cta-fp" data-action="fp-enter">
         <span>${esc(tr("走进工房", "Walk in"))}</span><span class="btn__tag">${esc(tr("第一人称", "First person"))}</span>${icon("arrowRight")}
       </button>
+      ${icon("noteArrow", "hero__fp-arrow")}
       <a class="btn btn--primary hero__cta-about" href="#workbench" data-action="nav" data-zone="workbench">
         <span>${esc(tr("进工房看看", "Step inside"))}</span>${icon("arrowRight")}
       </a>
@@ -149,7 +150,7 @@ export function renderMenu(): string {
       </div>
       <nav class="menu__list" aria-label="${esc(tr("站点导航", "Site navigation"))}">${menuLinks()}${extraLinks}</nav>
       <div class="menu__foot">
-        <button type="button" class="menu__foot-btn" data-action="overview">${icon("home")}<span>${esc(tr("回全景", "Overview"))}</span></button>
+        <button type="button" class="menu__foot-btn menu__foot-btn--overview" data-action="overview">${icon("home")}<span>${esc(tr("回全景", "Overview"))}</span></button>
 <button type="button" class="menu__foot-btn" data-action="sound-toggle" data-ref="menuSoundBtn" aria-pressed="true">
 <span data-ref="menuSoundIcon">${icon("soundOn")}</span><span data-ref="menuSoundLabel">${esc(tr("声音：开", "Sound: on"))}</span>
         </button>

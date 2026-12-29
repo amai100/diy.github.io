@@ -39,7 +39,7 @@ export const siteContentEn: SiteContent = {
     hint: "Drag to look around · Click objects · Esc back to overview",
     // Kept short so the hand-drawn arrow lands under the “Walk in” button,
     // matching the Chinese layout instead of pointing at empty space.
-    annotation: "The lights are still on. Come in.",
+    annotation: "The lights are still on.",
   },
 
   stats: [

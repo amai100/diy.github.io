@@ -1048,35 +1048,31 @@
         </a>
       </div>
       <div class="dashboard-columns">
-        <div class="dashboard-col">
-          <div class="a-panel">
-            <div class="a-panel__head">
-              <h2 class="a-panel__title">最近的留言</h2>
-              <a class="a-panel__link" href="#/messages">全部留言 →</a>
-            </div>
-            <div class="a-panel__body">${recentMessages}</div>
+        <div class="a-panel dashboard-panel dashboard-panel--messages">
+          <div class="a-panel__head">
+            <h2 class="a-panel__title">最近的留言</h2>
+            <a class="a-panel__link" href="#/messages">全部留言 →</a>
           </div>
-          <div class="tip-card">
-            <span class="tip-card__mark" aria-hidden="true">i</span>
-            <div><strong>留言是私密的。</strong>访客不用登录；提交后只会拿到一个回执编号，内容不会出现在公开页面、不会出现在页面源码或接口里，只有这里看得到。</div>
-          </div>
+          <div class="a-panel__body">${recentMessages}</div>
         </div>
-        <div class="dashboard-col dashboard-side">
-          <div class="a-panel">
-            <div class="a-panel__head">
-              <h2 class="a-panel__title">最近的文章</h2>
-              <a class="a-panel__link" href="#/articles">全部文章 →</a>
-            </div>
-            <div class="a-panel__body">${recentArticles}</div>
+        <div class="a-panel dashboard-panel dashboard-panel--articles">
+          <div class="a-panel__head">
+            <h2 class="a-panel__title">最近的文章</h2>
+            <a class="a-panel__link" href="#/articles">全部文章 →</a>
           </div>
-          <div class="a-panel">
-            <div class="a-panel__head"><h2 class="a-panel__title">快捷操作</h2></div>
-            <div class="quick-actions">
-              <a class="quick-action" href="#/articles/new">${icon("plus")}写新文章</a>
-              <a class="quick-action" href="#/messages">${icon("mail")}查看留言</a>
-              <a class="quick-action" href="/contact" target="_blank" rel="noopener">${icon("external")}打开留言页</a>
-              <a class="quick-action" href="/articles" target="_blank" rel="noopener">${icon("file")}看工房日志</a>
-            </div>
+          <div class="a-panel__body">${recentArticles}</div>
+        </div>
+        <div class="tip-card">
+          <span class="tip-card__mark" aria-hidden="true">i</span>
+          <div><strong>留言是私密的。</strong>访客不用登录；提交后只会拿到一个回执编号，内容不会出现在公开页面、不会出现在页面源码或接口里，只有这里看得到。</div>
+        </div>
+        <div class="a-panel dashboard-panel dashboard-panel--quick">
+          <div class="a-panel__head"><h2 class="a-panel__title">快捷操作</h2></div>
+          <div class="quick-actions">
+            <a class="quick-action" href="#/articles/new">${icon("plus")}写新文章</a>
+            <a class="quick-action" href="#/messages">${icon("mail")}查看留言</a>
+            <a class="quick-action" href="/contact" target="_blank" rel="noopener">${icon("external")}打开留言页</a>
+            <a class="quick-action" href="/articles" target="_blank" rel="noopener">${icon("file")}看工房日志</a>
           </div>
         </div>
       </div>`;

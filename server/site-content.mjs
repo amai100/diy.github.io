@@ -28,7 +28,7 @@ export const DEFAULT_SITE_SETTINGS = {
       leadEn:
         "One person, one workshop. From mechanics and circuits to code, I take the ideas in my head and turn them, step by step, into real things that run and move. When something works, I film it; when I hit a snag, I write it down, so whoever comes next makes a few fewer wrong turns.",
       annotationZh: "灯还亮着，进来看看。",
-      annotationEn: "The lights are still on. Come in.",
+      annotationEn: "The lights are still on.",
       hintZh: "拖动环视 · 点击物件 · Esc 回全景",
       hintEn: "Drag to look around · Click objects · Esc back to overview",
     },
