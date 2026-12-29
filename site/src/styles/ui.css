@@ -373,19 +373,6 @@
   color: var(--amber);
 }
 
-/* Mobile-only arrow placed right beside the “Walk in / First person” button,
-   mirror-flipped so it points back at the button. */
-.hero__fp-arrow {
-  display: none;
-  flex: none;
-  width: 30px;
-  height: 30px;
-  align-self: center;
-  color: var(--amber);
-  opacity: 0.9;
-  transform: scaleX(-1) translateY(3px);
-}
-
 .hero__hint {
   display: inline-flex;
   align-items: center;
@@ -3059,15 +3046,35 @@
   }
 
   .hero__actions {
-    gap: 8px;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 6px;
     margin-bottom: 10px;
   }
 
+  /* Both CTAs share one row on phones; the hand-drawn arrow below is part
+     of the handwritten note and points up at the primary button. */
   .hero__actions .btn {
+    flex: 0 1 auto;
+    min-width: 0;
     min-height: 44px;
-    padding: 0 14px;
-    font-size: 12.5px;
-    gap: 7px;
+    padding: 0 10px;
+    font-size: 12px;
+    gap: 5px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .hero__actions .btn .icon {
+    flex: none;
+    width: 14px;
+    height: 14px;
+  }
+
+  .hero__actions .btn__tag {
+    padding: 1px 4px;
+    font-size: 7px;
+    letter-spacing: 0.04em;
   }
 
   .hero__note {
@@ -3084,16 +3091,6 @@
     height: 30px;
     margin-left: 0;
     transform: translateY(3px);
-  }
-
-  .hero__note .hero__note-arrow {
-    display: none;
-  }
-
-  .hero__fp-arrow {
-    display: inline-flex;
-    width: 28px;
-    height: 28px;
   }
 
   .hero__hint {
@@ -4342,6 +4339,27 @@ html[lang="en"] .hero__note-arrow {
   html[lang="en"] .brand__logo {
     width: 32px;
     height: 32px;
+  }
+}
+
+/* Very narrow phones (<= 359px): trim the CTA row so both buttons and their
+   labels still fit side by side without clipping. */
+@media (max-width: 359px) {
+  .hero__actions {
+    gap: 5px;
+  }
+
+  .hero__actions .btn {
+    padding: 0 7px;
+    font-size: 10.5px;
+    gap: 4px;
+    letter-spacing: 0;
+  }
+
+  .hero__actions .btn__tag {
+    padding: 1px 3px;
+    font-size: 6.5px;
+    letter-spacing: 0.02em;
   }
 }
 

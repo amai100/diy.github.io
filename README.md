@@ -72,7 +72,7 @@ npm start
 ## 验收
 
 - 全栈完整版验收：`cd server; npm run qa`（使用独立 4198 端口和独立数据目录，不影响本机 `server/data/`）。报告：`deliverables/demo/qa-report.json` —— **184/184 通过，控制台错误/警告 0**。
-- 3D 站回归：`cd site; $env:BASE_URL='http://127.0.0.1:4188/'; node scripts/final-qa.mjs` —— **77/77 通过，控制台错误/警告 0**。
+- 3D 站回归：`cd site; $env:BASE_URL='http://127.0.0.1:4188/'; node scripts/final-qa.mjs` —— **78/78 通过，控制台错误/警告 0**。
 - GitHub Pages 静态构建：`cd site; npm run build`，构建产物在 `site/dist/`；`site/public/404.html` 与 `site/public/api/site-content.js` 会一起进入 `dist/`。
 
 ## GitHub Pages 自动部署

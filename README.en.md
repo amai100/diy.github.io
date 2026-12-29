@@ -72,7 +72,7 @@ See [server/README.md](server/README.md) for operations, data reset, backup and 
 ## Verification
 
 - Full-stack QA: `cd server; npm run qa` (uses port 4198 and a separate data directory, leaving local `server/data/` untouched). Report: `deliverables/demo/qa-report.json` — **184/184 passed, 0 console errors/warnings**.
-- 3D site regression: `cd site; $env:BASE_URL='http://127.0.0.1:4188/'; node scripts/final-qa.mjs` — **77/77 passed, 0 console errors/warnings**.
+- 3D site regression: `cd site; $env:BASE_URL='http://127.0.0.1:4188/'; node scripts/final-qa.mjs` — **78/78 passed, 0 console errors/warnings**.
 - Static Pages build: `cd site; npm run build` → `site/dist/`; `site/public/404.html` and `site/public/api/site-content.js` are copied into `dist/`.
 
 ## GitHub Pages auto-deploy

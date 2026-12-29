@@ -103,7 +103,6 @@ export function renderHero(): string {
       <button type="button" class="btn btn--primary hero__cta-fp" data-action="fp-enter">
         <span>${esc(tr("走进工房", "Walk in"))}</span><span class="btn__tag">${esc(tr("第一人称", "First person"))}</span>${icon("arrowRight")}
       </button>
-      ${icon("noteArrow", "hero__fp-arrow")}
       <a class="btn btn--primary hero__cta-about" href="#workbench" data-action="nav" data-zone="workbench">
         <span>${esc(tr("进工房看看", "Step inside"))}</span>${icon("arrowRight")}
       </a>

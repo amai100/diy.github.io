@@ -513,6 +513,42 @@ for (const [w, h, tag] of [
     about: getComputedStyle(document.querySelector(".hero__cta-about")).display,
   }));
   check("mobile: hero offers first-person entry", mHero.fp !== "none" && mHero.about === "none", JSON.stringify(mHero));
+  const mHeroRow = await page.evaluate(() => {
+    const box = (n) => {
+      if (!n) return null;
+      const b = n.getBoundingClientRect();
+      return { top: Math.round(b.top), bottom: Math.round(b.bottom), left: Math.round(b.left), right: Math.round(b.right), width: Math.round(b.width), height: Math.round(b.height) };
+    };
+    const buttons = [...document.querySelectorAll(".hero__actions .btn")].filter((n) => getComputedStyle(n).display !== "none");
+    const rects = buttons.map(box);
+    const note = box(document.querySelector(".hero__note"));
+    const arrowEl = document.querySelector(".hero__note .hero__note-arrow");
+    const arrow = box(arrowEl);
+    const arrowStyle = arrowEl ? getComputedStyle(arrowEl) : null;
+    return {
+      rects,
+      sameRow: rects.length === 2 && Math.abs(rects[0].top - rects[1].top) <= 2,
+      sideBySide: rects.length === 2 && rects[0].right <= rects[1].left + 1,
+      inViewport: rects.every((r) => r.left >= 0 && r.right <= window.innerWidth),
+      clipped: buttons.filter((n) => n.scrollWidth > n.clientWidth + 1).length,
+      arrowVisible: !!arrowStyle && arrowStyle.display !== "none" && arrowStyle.visibility !== "hidden" && arrow.right > arrow.left,
+      arrowInsideNote: !!(note && arrow && arrow.left >= note.left - 2 && arrow.right <= note.right + 2 && arrow.top >= note.top - 8 && arrow.bottom <= note.bottom + 8),
+      arrowUnderPrimary: !!(rects[1] && arrow && arrow.left >= rects[1].left - 4 && arrow.right <= rects[1].right + 4),
+      orphanArrow: !!document.querySelector(".hero__fp-arrow"),
+    };
+  });
+  check(
+    "mobile: both hero CTAs share one row; arrow stays with the handwritten note and points at the primary button",
+    mHeroRow.sameRow &&
+      mHeroRow.sideBySide &&
+      mHeroRow.inViewport &&
+      mHeroRow.clipped === 0 &&
+      mHeroRow.arrowVisible &&
+      mHeroRow.arrowInsideNote &&
+      mHeroRow.arrowUnderPrimary &&
+      !mHeroRow.orphanArrow,
+    JSON.stringify(mHeroRow),
+  );
   await page.locator('[data-action="fp-enter"]').click();
   await page.waitForTimeout(1100);
   const mFp = await page.evaluate(() => ({
